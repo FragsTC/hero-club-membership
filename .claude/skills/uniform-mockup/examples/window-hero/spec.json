@@ -1,0 +1,84 @@
+{
+  "title": "Window Hero crew uniforms",
+  "brand": {
+    "name": "Window Hero",
+    "colors": {
+      "brave-navy": "#003b64",
+      "iconic-indigo": "#0075aa",
+      "perfect-day-yellow": "#fcaf17",
+      "sidekick-blue": "#009bd8",
+      "mighty-gray": "#dfe5ee"
+    }
+  },
+  "logos": {
+    "wordmark": {
+      "file": "logo-white.png",
+      "description": "Window Hero wordmark",
+      "tints": { "white": "#ffffff", "navy": "#003b64" }
+    }
+  },
+  "fonts": [
+    { "family": "Barlow", "file": "barlow-latin-700-normal.woff2", "weight": 700 }
+  ],
+  "garments": [
+    {
+      "id": "polo",
+      "type": "polo",
+      "color": { "hex": "#003b64", "name": "navy" },
+      "style": "Moisture-wicking performance polo",
+      "placements": [
+        { "spot": "left_chest", "logo": "wordmark", "width_in": 3.5, "method": "embroidery" },
+        { "spot": "right_chest", "text": "ALEX", "letter_height_in": 0.4,
+          "font": "Barlow", "method": "embroidery" },
+        { "spot": "upper_back", "logo": "wordmark", "width_in": 9, "method": "screen_print" }
+      ]
+    },
+    {
+      "id": "crew-tee",
+      "type": "tee",
+      "color": { "hex": "#0075aa", "name": "royal blue" },
+      "trim": { "hex": "#003b64", "name": "navy" },
+      "placements": [
+        { "spot": "left_chest", "logo": "wordmark", "width_in": 3.5, "method": "screen_print" },
+        { "spot": "full_back", "logo": "wordmark", "width_in": 11, "method": "screen_print" }
+      ]
+    },
+    {
+      "id": "softshell",
+      "type": "softshell",
+      "color": { "hex": "#1f2a36", "name": "charcoal" },
+      "trim": { "hex": "#003b64", "name": "navy" },
+      "placements": [
+        { "spot": "left_chest", "logo": "wordmark", "width_in": 4, "method": "embroidery" },
+        { "spot": "left_sleeve", "logo": "wordmark", "width_in": 3, "method": "embroidery" }
+      ]
+    },
+    {
+      "id": "cap",
+      "type": "cap",
+      "color": { "hex": "#003b64", "name": "navy" },
+      "trim": { "hex": "#fcaf17", "name": "yellow" },
+      "placements": [
+        { "spot": "cap_front", "logo": "wordmark", "width_in": 4, "method": "embroidery" }
+      ]
+    },
+    {
+      "id": "hi-vis",
+      "type": "hi_vis_vest",
+      "color": { "hex": "#d7f20f", "name": "fluorescent yellow-green" },
+      "notes": "For ladder and street-side work. Buy ANSI/ISEA 107 Class 2 certified blanks.",
+      "placements": [
+        { "spot": "left_chest", "logo": "wordmark", "width_in": 2, "method": "heat_transfer" },
+        { "spot": "full_back", "logo": "wordmark", "width_in": 8, "method": "heat_transfer" }
+      ]
+    }
+  ],
+  "roles": [
+    { "name": "Window technician", "headcount": 8,
+      "garments": ["crew-tee", "polo", "cap", "hi-vis"],
+      "notes": "Tees for routine days, polo for commercial and storefront accounts." },
+    { "name": "Estimator / sales", "headcount": 2,
+      "garments": ["polo", "softshell"] },
+    { "name": "Office", "headcount": 2, "garments": ["polo"] }
+  ]
+}
