@@ -167,14 +167,14 @@
 
   /* ── STEP CARDS ── */
   form { display: flex; flex-direction: column; gap: 22px; }
-  .card { background: var(--surface); border-radius: 26px; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0; box-shadow: var(--rim), 0 18px 40px -24px rgba(0,0,0,0.8); }
+  .card { background: radial-gradient(120% 70% at 50% 0%, rgba(0,155,216,0.10), transparent 60%), linear-gradient(180deg, #04294a 0%, var(--surface) 46%); border-radius: 28px; padding: 22px 18px 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0; box-shadow: var(--rim), inset 0 1px 0 rgba(255,255,255,0.10), 0 30px 60px -30px rgba(0,0,0,0.9), 0 2px 6px rgba(0,0,0,0.3); }
   .card h2 { font-size: 1.6rem; font-weight: 700; text-transform: uppercase; }
-  .step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-3); }
+  .step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-3); }
   /* six ticks, filled up to this step */
-  .step::after { content: ''; flex: none; width: 96px; height: 5px; border-radius: 3px;
-    background:
-      repeating-linear-gradient(90deg, transparent 0 13px, var(--surface) 13px 16.6px),
-      linear-gradient(90deg, var(--mighty-gray) calc(var(--n) / 6 * 100%), rgba(223,229,238,0.2) 0); }
+  .step::after { content: ''; flex: none; width: 108px; height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, #ffd06b, var(--perfect-day-yellow)) 0 0 / calc(var(--n) / 6 * 100%) 100% no-repeat, rgba(223,229,238,0.16);
+    -webkit-mask: repeating-linear-gradient(90deg, #000 0 14.4px, transparent 14.4px 18.72px); mask: repeating-linear-gradient(90deg, #000 0 14.4px, transparent 14.4px 18.72px);
+    filter: drop-shadow(0 0 5px rgba(252,175,23,0.45)); }
   .hint { font-size: 0.875rem; color: var(--text-3); }
   .card[data-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
 
@@ -219,26 +219,41 @@
   }
 
   /* home size */
-  .forwho { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+  .eyebrow { margin: 0 0 -6px; font-family: var(--font-display); font-weight: 600; font-size: 0.8125rem; letter-spacing: 1.6px; text-transform: uppercase; color: var(--text-3); }
+  .forwho { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px; margin-bottom: 14px; border-radius: 22px; background: var(--field); box-shadow: inset 0 0 0 1px rgba(223,229,238,0.12), inset 0 2px 8px rgba(0,0,0,0.5); }
   .forwho label { cursor: pointer; display: block; }
   .forwho input { position: absolute; opacity: 0; pointer-events: none; }
-  .forwho span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 10px; text-align: center; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.22); font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.15; color: var(--text-2); transition: background 0.2s, color 0.2s, border-color 0.2s; }
-  .forwho input:checked + span { background: var(--perfect-day-yellow); border-color: var(--perfect-day-yellow); color: #00263f; }
-  .forwho input:focus-visible + span { outline: 3px solid var(--perfect-day-yellow); outline-offset: 3px; }
+  .forwho .who { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 9px; height: 100%; min-height: 60px; padding: 9px 8px 9px 12px; border-radius: 17px; border: 1.5px solid transparent; color: var(--text-3); transition: background 0.25s, box-shadow 0.25s, color 0.25s, transform 0.15s; }
+  .forwho svg { grid-row: 1 / span 2; width: 26px; height: 26px; transition: color 0.25s; }
+  .forwho b { align-self: end; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; line-height: 1.1; letter-spacing: 0.3px; text-transform: uppercase; color: var(--text-2); transition: color 0.25s; }
+  .forwho small { align-self: start; font-size: 0.75rem; line-height: 1.25; color: var(--text-3); }
+  .forwho label:active .who { transform: scale(0.98); }
+  .forwho input:checked + .who { background: linear-gradient(180deg, #0a4775, #00355a) padding-box, var(--lit) border-box; box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), -8px 10px 24px -14px rgba(252,175,23,0.7), 8px 10px 24px -14px rgba(0,155,216,0.6); }
+  .forwho input:checked + .who svg { color: var(--perfect-day-yellow); }
+  .forwho input:checked + .who b { color: var(--white); }
+  .forwho input:checked + .who small { color: var(--text-2); }
+  .forwho input:focus-visible + .who { outline: 3px solid var(--perfect-day-yellow); outline-offset: 3px; }
   .self-only { display: none !important; }
   .self-order .self-only { display: revert !important; }
   .self-order .gift-only { display: none !important; }
   .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .seg label, .plans label { cursor: pointer; display: block; }
   .seg input, .plans input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg .opt { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; height: 100%; min-height: 104px; text-align: center; padding: 12px 4px 12px; border-radius: 18px;
-    border: 1.5px solid transparent; background: linear-gradient(var(--field), var(--field)) padding-box, linear-gradient(var(--line), var(--line)) border-box;
-    font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.15; transition: transform 0.15s, box-shadow 0.2s; }
-  .seg svg { width: var(--w); height: auto; margin-bottom: 6px; color: var(--text-3); transition: color 0.2s; }
-  .seg small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.75rem; color: var(--text-3); }
+  .seg .opt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-height: 136px; text-align: center; padding: 14px 4px 13px; border-radius: 20px;
+    border: 1.5px solid transparent; background: linear-gradient(180deg, #032641, var(--field)) padding-box, linear-gradient(180deg, rgba(223,229,238,0.3), rgba(223,229,238,0.1)) border-box;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); transition: transform 0.15s, box-shadow 0.25s; }
+  .seg svg { width: 100%; max-width: 78px; height: auto; margin-bottom: 8px; color: var(--text-3); transition: color 0.25s; }
+  .seg svg .acc { transition: stroke 0.25s; }
+  .seg em { font-style: normal; font-size: 0.6875rem; line-height: 1.2; letter-spacing: 1px; text-transform: uppercase; color: var(--text-3); }
+  .seg b { font-family: var(--font-display); font-weight: 700; font-size: 1.55rem; line-height: 1.05; letter-spacing: 0.2px; color: var(--white); }
+  .seg small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.75rem; line-height: 1.2; color: var(--text-3); }
+  .seg .opt::after { content: ''; position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; border-radius: 50%; opacity: 0; transform: scale(0.5); transition: opacity 0.2s, transform 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+    background: var(--perfect-day-yellow) center / 12px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300263f' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  .seg input:checked + .opt::after { opacity: 1; transform: none; }
   .seg label:active .opt { transform: scale(0.98); }
-  .seg input:checked + .opt { background: linear-gradient(#00355a, #00355a) padding-box, var(--lit) border-box; box-shadow: -8px 10px 26px -12px rgba(252,175,23,0.6), 8px 10px 26px -12px rgba(0,155,216,0.5); }
-  .seg input:checked + .opt svg { color: var(--perfect-day-yellow); }
+  .seg input:checked + .opt { background: linear-gradient(180deg, #0a4775, #00355a) padding-box, var(--lit) border-box; box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), -8px 12px 28px -12px rgba(252,175,23,0.65), 8px 12px 28px -12px rgba(0,155,216,0.55); }
+  .seg input:checked + .opt svg { color: var(--white); }
+  .seg input:checked + .opt svg .acc { stroke: var(--perfect-day-yellow); }
   .seg input:focus-visible + .opt, .plans input:focus-visible + .plan, a:focus-visible, button:focus-visible, #agree:focus-visible { outline: 3px solid var(--perfect-day-yellow); outline-offset: 3px; }
 
   /* plans: each opens with a photo, like the signup page */
@@ -313,12 +328,15 @@
     max-width: 616px; margin: 0 auto; background: #3a1410; border: 1.5px solid var(--error); border-radius: 14px; padding: 12px 14px; color: #ffffff; box-shadow: 0 10px 28px rgba(0,0,0,0.6); }
   .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 62px; padding: 12px 24px; background: var(--perfect-day-yellow); color: var(--navy-dark); border: 0; border-radius: 999px;
     font-family: var(--font-display); font-size: 1.1875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; cursor: pointer; transition: transform 0.15s, filter 0.15s; }
+  .btn { background: linear-gradient(180deg, #ffc64f 0%, var(--perfect-day-yellow) 52%, #f3a30c 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -2px 0 rgba(0,38,63,0.16), 0 16px 30px -14px rgba(252,175,23,0.6); }
   .btn svg { width: 20px; height: 20px; }
+  #btnNext { position: relative; }
+  #btnNext svg { position: absolute; right: 9px; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 12px; border-radius: 50%; background: var(--navy-dark); color: var(--perfect-day-yellow); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14); }
   .btn:hover { filter: brightness(1.06); } .btn:active { transform: scale(0.985); }
   .btn:disabled { opacity: 0.6; cursor: default; }
   .btn.start { margin-top: 20px; text-decoration: none; }
   html { scroll-behavior: smooth; } 
-  .btn.second { background: transparent; color: var(--white); border: 1.5px solid var(--line); min-height: 52px; }
+  .btn.second { background: rgba(255,255,255,0.04); box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); color: var(--white); border: 1.5px solid rgba(223,229,238,0.32); min-height: 52px; }
   .fine { text-align: center; font-size: 0.875rem; color: var(--text-3); margin-top: -6px; }
 
   /* sent */
@@ -418,15 +436,16 @@
     <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
     <section class="card reveal" id="sizeCard" aria-labelledby="hSize">
-      <div class="forwho" id="forWho" role="radiogroup" aria-label="Who is this plan for?">
-        <label><input type="radio" name="order-for" value="A gift" checked><span>A gift for someone</span></label>
-        <label><input type="radio" name="order-for" value="For me"><span>This one is for me</span></label>
+      <p class="eyebrow" id="whoLabel">Who is this plan for?</p>
+      <div class="forwho" id="forWho" role="radiogroup" aria-labelledby="whoLabel">
+        <label><input type="radio" name="order-for" value="A gift" checked><span class="who"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5h19v10a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2zM3 8.5h22v4H3zM14 8.5v16"/><path d="M14 8.5S12.4 3.5 9.4 3.5a2.5 2.5 0 0 0 0 5zM14 8.5s1.600-5 4.600-5a2.5 2.5 0 0 1 0 5z"/></svg><b>A gift</b><small>For someone</small></span></label>
+        <label><input type="radio" name="order-for" value="For me"><span class="who"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.500 13 14 4l10.500 9M6.500 11v11.500a1.500 1.500 0 0 0 1.500 1.500h12a1.500 1.500 0 0 0 1.500-1.500V11"/><path d="M14 20.500s-3.600-2.100-3.600-4.500a2 2 0 0 1 3.600-1.200 2 2 0 0 1 3.600 1.200c0 2.400-3.600 4.500-3.600 4.500z"/></svg><b>For me</b><small>For my home</small></span></label>
       </div>
       <h2 id="hSize"><span class="step" style="--n:1">Step 1 of 6</span><span data-self="How big is your home?">How big is their home?</span></h2>
       <div class="seg" id="segSize" role="radiogroup" aria-labelledby="hSize">
-        <label><input type="radio" name="size-choice" value="s"><span class="opt"><svg style="--w:26px" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1 1 10.2l1.6 1.9L4 11v9a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1v-9l1.4 1.1 1.6-1.9z"/></svg>Up to 2,500<small>sq ft</small></span></label>
-        <label><input type="radio" name="size-choice" value="m"><span class="opt"><svg style="--w:34px" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1 1 10.2l1.6 1.9L4 11v9a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1v-9l1.4 1.1 1.6-1.9z"/></svg>2,501 to 3,500<small>sq ft</small></span></label>
-        <label><input type="radio" name="size-choice" value="l"><span class="opt"><svg style="--w:42px" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1 1 10.2l1.6 1.9L4 11v9a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1v-9l1.4 1.1 1.6-1.9z"/></svg>Over 3,500<small>sq ft</small></span></label>
+        <label><input type="radio" name="size-choice" value="s"><span class="opt"><svg viewBox="0 0 78 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 24 39 12l14 12M29 22v20h20V22M12 42h54"/><path class="acc" d="M36 42v-9h6v9"/></svg><em>Up to</em><b>2,500</b><small>sq ft</small></span></label>
+        <label><input type="radio" name="size-choice" value="m"><span class="opt"><svg viewBox="0 0 78 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 23 39 6l22 17M22 20v22h34V20M50 14V8h4v9M6 42h66"/><path d="M27 27h6v6h-6zM45 27h6v6h-6z"/><path class="acc" d="M36 42V31h6v11"/></svg><em>2,501 to</em><b>3,500</b><small>sq ft</small></span></label>
+        <label><input type="radio" name="size-choice" value="l"><span class="opt"><svg viewBox="0 0 78 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19 39 4l17 15M26 16v26h26V16M26 26H8v16M52 26h18v16M4 26l4-4h14M74 26l-4-4H56M2 42h74"/><path d="M13 31h6v5h-6zM59 31h6v5h-6zM36 13h6v5h-6z"/><path class="acc" d="M35 42V29h8v13"/></svg><em>Over</em><b>3,500</b><small>sq ft</small></span></label>
       </div>
       <p class="hint" id="sizeNote">Not sure? Pick your best guess. We verify the square footage before we send your invoice.</p>
     </section>
