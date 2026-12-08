@@ -42,7 +42,7 @@ to until the delivery date.
 1. Look at the recipient's address. Is it somewhere you service, and a home
    you can do? If not, call the buyer before anything else. Cancel the order, or let them
    place a new one for a different home. Nothing has been paid.
-2. Verify the home's square footage (county records or a listing site).
+2. Verify the home's square footage.
    Do not ask the recipient. If it puts the home in a different size from
    the one on the order, the invoice is for the verified size: tell the
    buyer the new price before you send it.
