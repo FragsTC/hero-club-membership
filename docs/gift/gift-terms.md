@@ -33,12 +33,8 @@ before that review; have it checked when the membership agreement is.
 - **There is no deadline to start a gift.** A gift that has not been started
   can be started at any time. Once started, it runs for 12 months.
 - **A gift can be moved** to another home Window Hero services, including
-  the buyer's own, at any time before the first visit. If the new home is in
-  a different size band, the next two points apply.
-- If the home turns out to be in a larger size band than was bought, the
-  buyer pays the difference before the first visit.
-- If the home turns out to be in a smaller size band, the difference becomes
-  a credit toward additional services at that home. It is not refunded.
+  the buyer's own, at any time before the first visit.
+- **Window Hero verifies the home's square footage before it sends the invoice.** The invoice is for the plan at the verified size, which can differ from the price shown when the order was placed.
 - If Window Hero is unable to provide the service at all, it returns what
   was paid for the part it did not provide. This is the only case in which
   money is returned.

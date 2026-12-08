@@ -42,14 +42,18 @@ to until the delivery date.
 1. Look at the recipient's address. Is it somewhere you service, and a home
    you can do? If not, call the buyer before anything else. Offer to move
    the gift to another home, or cancel the order. Nothing has been paid.
-2. For a home over 3,500 sq ft, call the buyer with a price first.
-3. In ServiceMinder, create the buyer as a contact if they are not one. Send
-   them an invoice for the gift price shown on the order, for a service named
+2. Verify the home's square footage (county records or a listing site).
+   Do not ask the recipient. If it puts the home in a different size from
+   the one on the order, the invoice is for the verified size: tell the
+   buyer the new price before you send it.
+3. For a home over 3,500 sq ft, call the buyer with a price first.
+4. In ServiceMinder, create the buyer as a contact if they are not one. Send
+   them an invoice for the gift price at the verified size, for a service named
    `Hero Club Gift` with the plan in the description. Put the recipient's
    name and address in the invoice notes.
-4. On the invoice or in the email with it, include: "Gift memberships are
+5. On the invoice or in the email with it, include: "Gift memberships are
    non-refundable."
-5. Move the Hub item to **Waiting** and set **Ball is with** to Customer.
+6. Move the Hub item to **Waiting** and set **Ball is with** to Customer.
 
 How ServiceMinder best handles someone paying for work at another address
 has not been confirmed. The simple way, above, is two contacts: the buyer,
@@ -77,20 +81,9 @@ The buyer already has a printable announcement from the gift page.
 1. Create the recipient as a contact in ServiceMinder, at the gift address.
 2. Send them the welcome email for their plan: `hero-club-gift-welcome-bronze`,
    `-silver` or `-gold`. Fill in the giver's name.
-3. Call them. Confirm they are happy to accept, confirm the size of the
-   home, and book the first visit. Their 12 months start today: note the
+3. Call them. Confirm they are happy to accept and book the first visit. Their 12 months start today: note the
    date on the Hub item.
 4. Schedule the year's visits on the recipient's contact at no charge.
-
-If the home is in a different size band from the one bought:
-
-- **Larger:** call the buyer, not the recipient. The buyer pays the
-  difference before the first visit. If they would rather not, offer the
-  plan their payment does cover at the larger size, with any amount left
-  over as a credit toward extras, or offer to move the gift to another
-  home.
-- **Smaller:** the difference is a credit toward extra services at that
-  home. Note it on the recipient's contact.
 
 If the recipient does not want it or cannot be reached: tell the buyer. The
 gift can be moved to another home, including the buyer's own. It is not
