@@ -11,7 +11,7 @@ before that review; have it checked when the membership agreement is.
 - Twelve months of the Hero Club plan the buyer chose, for one home.
 - The same services, scheduling, reminders, visit summaries and 7-day
   make-it-right guarantee as any member on that plan.
-- Priority scheduling, and the member discount on any add-on the recipient
+- First-in-line scheduling, and the member discount on any add-on the recipient
   asks for. Add-ons are billed to the recipient.
 
 ## Price and payment
