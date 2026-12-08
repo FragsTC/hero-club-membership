@@ -39,6 +39,17 @@
   .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,17,29,0.6) 0%, rgba(0,17,29,0) 26%, rgba(0,17,29,0) 52%, rgba(0,17,29,0.7) 100%); }
   .hero-in { max-width: 640px; margin: 0 auto; padding: 22px max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); }
   .logo { width: 132px; height: auto; display: block; }
+  .hero-in header { margin-top: 196px; }
+  /* Christmas lights along the top, only while the holiday offer runs */
+  .lights { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 48px; overflow: hidden; display: flex; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='264' height='48' viewBox='0 0 264 48'%3E%3Cpath d='M0 2Q132 38 264 2' fill='none' stroke='%230c3b26' stroke-width='2.2'/%3E%3C/svg%3E") 0 0 repeat-x; }
+  .lights i { flex: 0 0 44px; position: relative; height: 0; }
+  .lights i::before { content: ''; position: absolute; left: 19px; top: var(--y); width: 6px; height: 5px; border-radius: 1.5px; background: #0c3b26; }
+  .lights i::after { content: ''; position: absolute; left: 16px; top: calc(var(--y) + 4px); width: 12px; height: 16px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: radial-gradient(circle at 38% 30%, #fff 0, var(--c) 42%); box-shadow: 0 0 12px 3px var(--c), 0 0 26px 8px color-mix(in srgb, var(--c) 45%, transparent); }
+  .holiday .hero-in { padding-top: 54px; }
+  .holiday .hero-in header { margin-top: 172px; }
+  .merry { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.25rem; color: var(--white); }
+  .merry svg { width: 46px; height: auto; flex: none; }
   .tag { display: inline-flex; align-items: center; gap: 8px; margin-top: 196px; padding: 8px 14px 8px 11px; border-radius: 999px; background: rgba(0,17,29,0.72); box-shadow: inset 0 0 0 1.5px rgba(223,229,238,0.5);
     font-family: var(--font-display); font-weight: 600; font-size: 0.875rem; line-height: 1; color: var(--white); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
   .tag svg { width: 16px; height: 16px; color: var(--white); }
@@ -50,11 +61,13 @@
   main { max-width: 640px; margin: 0 auto; padding: 26px max(18px, env(safe-area-inset-right)) 56px max(18px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 22px; }
 
   /* ── OFFER: a wrapped present. Navy paper, gold ribbon, and the lid lifts when it comes into view ── */
-  .offer { --ribbon: linear-gradient(90deg, #d98f00 0%, #fcaf17 28%, #ffe08a 50%, #fcaf17 72%, #d98f00 100%); position: relative; margin-top: 44px; color: var(--white); filter: drop-shadow(0 22px 30px rgba(0,0,0,0.55)); }
+  .offer { --ribbon: linear-gradient(90deg, #8f0d1a 0%, #d4172a 28%, #ff7a7a 50%, #d4172a 72%, #8f0d1a 100%); position: relative; margin-top: 44px; color: var(--white); filter: drop-shadow(0 22px 30px rgba(0,0,0,0.55)); }
   .offer-lid { position: relative; z-index: 1; height: 30px; margin: 0 -7px; border-radius: 10px 10px 5px 5px; background: #00497c; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -8px 12px -8px rgba(0,17,29,0.6), 0 6px 10px -4px rgba(0,17,29,0.7); transform-origin: 20% 100%; }
   .offer-lid::before, .offer-box::before { content: ''; position: absolute; top: 0; bottom: 0; left: 47px; width: 30px; background: var(--ribbon); background-size: 100% 100%; box-shadow: 0 0 0 1px rgba(0,17,29,0.18); }
   .offer-lid::before { left: 54px; }
-  .bow { position: absolute; left: 69px; bottom: 8px; width: 132px; height: auto; transform: translateX(-50%); transform-origin: 50% 90%; filter: drop-shadow(0 6px 6px rgba(0,17,29,0.45)); }
+  .offer-lid::after { content: ''; position: absolute; left: -3px; right: -3px; top: -8px; height: 17px; border-radius: 11px 11px 0 0; background: linear-gradient(#ffffff, #dbe7f2);
+    -webkit-mask: radial-gradient(14px 17px at 50% 0, #000 96%, transparent 100%) 0 0 / 26px 100% repeat-x; mask: radial-gradient(14px 17px at 50% 0, #000 96%, transparent 100%) 0 0 / 26px 100% repeat-x; filter: drop-shadow(0 1px 0 rgba(0,17,29,0.3)); }
+  .bow { z-index: 2; position: absolute; left: 69px; bottom: 8px; width: 132px; height: auto; transform: translateX(-50%); transform-origin: 50% 90%; filter: drop-shadow(0 6px 6px rgba(0,17,29,0.45)); }
   .offer-box { position: relative; overflow: hidden; border-radius: 0 0 22px 22px; padding: 18px 18px 22px 98px; display: flex; flex-direction: column; gap: 2px;
     background:
       radial-gradient(circle, rgba(252,175,23,0.28) 1.2px, transparent 1.7px) 0 0 / 26px 26px,
@@ -79,6 +92,8 @@
     .anim .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) !important; }
     .anim .reveal.in { opacity: 1; transform: none; }
     /* the present is always there; only its lid moves */
+    .anim .lights i::after { animation: twinkle 2.4s ease-in-out infinite; animation-delay: inherit; }
+    @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; filter: saturate(0.7); } }
     .anim .offer.reveal { opacity: 1; transform: none; }
     .anim .offer.in .offer-lid { animation: lid 1.5s cubic-bezier(0.3, 0.6, 0.3, 1) 0.35s both; }
     .anim .offer.in .bow { animation: bow 1.5s ease-out 0.35s both; }
@@ -282,7 +297,7 @@
     .hero-photo { left: 50%; right: auto; width: min(100%, 1280px); transform: translateX(-50%);
       -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 56%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in;
       mask-image: linear-gradient(180deg, #000 0%, #000 56%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; }
-    .hero-in { padding-top: 30px; } .btn.start { width: auto; display: inline-flex; padding: 12px 34px; } .logo { width: 150px; } .tag { margin-top: 250px; }
+    .hero-in { padding-top: 30px; } .btn.start { width: auto; display: inline-flex; padding: 12px 34px; } .logo { width: 150px; } .hero-in header { margin-top: 250px; }
     .card { padding: 26px 26px 28px; } .plan-photo { height: 140px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
@@ -293,22 +308,20 @@
   <div class="hero-photo" aria-hidden="true"></div>
   <div class="hero-in">
     <img class="logo" src="icons/window-hero-logo-white.png" alt="Window Hero" width="132">
-    <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM2.5 7h19v4h-19zM12 7v14M12 7S10.5 2.5 7.8 2.5a2.2 2.2 0 0 0 0 4.5zM12 7s1.5-4.5 4.2-4.5a2.2 2.2 0 0 1 0 4.5z"/></svg>Hero Club gift membership</p>
     <header>
       <h1><em>Give a year of</em> a home, <b>handled</b></h1>
     </header>
     <p class="lede" id="intro">A Hero Club gift membership is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill for it.</p>
-    <a class="btn start" id="btnStart" href="#giftForm">Start your gift<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
 </div>
 <main class="print-root">
   <div class="offer reveal" id="offer" hidden>
     <div class="offer-lid" aria-hidden="true">
       <svg class="bow" viewBox="0 0 132 70">
-        <path d="M66 46C50 16 16 2 9 18c-7 17 26 30 57 28z" fill="#fcaf17"/><path d="M66 46c16-30 50-44 57-28 7 17-26 30-57 28z" fill="#fcaf17"/>
-        <path d="M66 46C48 30 28 22 17 25c5 11 26 20 49 21z" fill="#d98f00"/><path d="M66 46c18-16 38-24 49-21-5 11-26 20-49 21z" fill="#d98f00"/>
-        <path d="M60 44 44 68l11-3 5 5 8-24z" fill="#e39a05"/><path d="M72 44l16 24-11-3-5 5-8-24z" fill="#e39a05"/>
-        <rect x="55" y="34" width="22" height="19" rx="7" fill="#ffd56b"/>
+        <path d="M66 46C50 16 16 2 9 18c-7 17 26 30 57 28z" fill="#d4172a"/><path d="M66 46c16-30 50-44 57-28 7 17-26 30-57 28z" fill="#d4172a"/>
+        <path d="M66 46C48 30 28 22 17 25c5 11 26 20 49 21z" fill="#a30f1f"/><path d="M66 46c18-16 38-24 49-21-5 11-26 20-49 21z" fill="#a30f1f"/>
+        <path d="M60 44 44 68l11-3 5 5 8-24z" fill="#b8121f"/><path d="M72 44l16 24-11-3-5 5-8-24z" fill="#b8121f"/>
+        <rect x="55" y="34" width="22" height="19" rx="7" fill="#ff6b6b"/>
       </svg>
     </div>
     <div class="offer-box">
@@ -471,6 +484,7 @@
   </section>
 
   <footer class="foot">
+    <p class="merry" id="merry" hidden><svg viewBox="0 0 48 34" aria-hidden="true"><path d="M23 20C12 22 5 16 2 8c4 1 6 0 8-3 2 4 5 5 8 3 0 5 3 9 5 12z" fill="#1c8a4b"/><path d="M25 20c11 2 18-4 21-12-4 1-6 0-8-3-2 4-5 5-8 3 0 5-3 9-5 12z" fill="#157a40"/><circle cx="20" cy="24" r="5" fill="#d4172a"/><circle cx="29" cy="25" r="5" fill="#e5252a"/><circle cx="24.5" cy="18" r="4.5" fill="#c21226"/></svg>Merry Christmas from all of us at Window Hero</p>
     <img src="icons/window-hero-logo-white.png" alt="" width="104">
     <p>Questions about a gift? Call or text us at <a href="tel:+19197464485" style="white-space:nowrap">919-746-4485</a>.</p>
   </footer>
@@ -679,7 +693,7 @@ form.addEventListener('submit', function(e) {
   send().then(function() {
     setSending(false);
     HeroGift.render($('announcement'), { to: val('recName'), from: val('buyName'), plan: picked('plan-choice'), message: val('giftMessage'), kind: 'announcement' });
-    form.hidden = true; $('intro').hidden = true; $('btnStart').hidden = true; $('how').hidden = true; $('offer').hidden = true;
+    form.hidden = true; $('intro').hidden = true; $('how').hidden = true; $('offer').hidden = true;
     $('done').hidden = false;
     window.scrollTo(0, 0);
     $('hDone').focus({ preventScroll: true });
@@ -730,6 +744,18 @@ form.addEventListener('submit', function(e) {
 (function holiday() {
   if (!offerOn()) return;
   document.body.classList.add('holiday');
+  $('merry').hidden = false;
+  var now = new Date();
+  if (now.getMonth() === 11 && now.getDate() <= 25) document.querySelector('h1 em').textContent = 'This Christmas, give a year of';
+  var string = document.createElement('div'), COLORS = ['#e5252a', '#fcaf17', '#1faa59', '#009bd8', '#ffffff'];
+  string.className = 'lights'; string.setAttribute('aria-hidden', 'true');
+  for (var k = 0; k < 48; k++) {
+    var bulb = document.createElement('i'), t = (22 + 44 * (k % 6)) / 264;
+    bulb.style.setProperty('--y', (2 + 72 * t * (1 - t)).toFixed(1) + 'px'); bulb.style.setProperty('--c', COLORS[k % 5]);
+    bulb.style.animationDelay = (-(k * 0.37) % 2.4).toFixed(2) + 's';
+    string.appendChild(bulb);
+  }
+  document.querySelector('.hero').appendChild(string);
   if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('anim');
   var seen = new IntersectionObserver(function(list) {
@@ -742,10 +768,10 @@ form.addEventListener('submit', function(e) {
   if (!x) return;
   c.className = 'snow'; c.setAttribute('aria-hidden', 'true'); hero.appendChild(c);
   var W = 0, H = 0, d = Math.min(window.devicePixelRatio || 1, 2), flakes = [], on = false, last = 0;
-  function make(anywhere) { var z = Math.random(); return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8, r: 0.8 + z * 2.1, v: 14 + z * 34, s: Math.random() * 6.28, w: 0.4 + Math.random() * 0.9, a: 0.25 + z * 0.6 }; }
+  function make(anywhere) { var z = Math.random(); return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8, r: 0.9 + z * 2.9, v: 14 + z * 34, s: Math.random() * 6.28, w: 0.4 + Math.random() * 0.9, a: 0.25 + z * 0.6 }; }
   function size() {
     W = hero.clientWidth; H = hero.clientHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
-    var n = Math.round(Math.max(36, Math.min(110, W / 9)));
+    var n = Math.round(Math.max(70, Math.min(190, W / 4.5)));
     while (flakes.length < n) flakes.push(make(true));
     flakes.length = n;
   }

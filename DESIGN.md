@@ -143,9 +143,12 @@ a licence plate, another location's phone number, or a customer's face.
   Step labels, progress bars, timeline dots and small icons are white or gray.
 - **Only the form cards are numbered** ("Step 1 of 6"). "How it works" is two
   unnumbered groups: the buyer's part, then Window Hero's.
-- **Holiday dressing stays inside the brand colours:** navy wrapping paper, a
-  perfect-day-yellow ribbon and bow, white snow. No red or green. The offer is
-  a wrapped present whose lid lifts once when it scrolls into view.
+- **Holiday dressing is full Christmas (owner's call, December 2026):** a
+  string of red, yellow, green, blue and white lights across the top photo,
+  heavy white snow, a navy present with a Christmas-red ribbon and bow and
+  snow on its lid, and a holly "Merry Christmas" line in the footer. Red and
+  green appear only in this dressing, never in buttons, prices or form states.
+  The present's lid lifts once when it scrolls into view.
 - **Holiday dressing ends with the offer.** Snow, the present and the scroll
   animations run only while `OFFER.ends` is ahead, and never under
   `prefers-reduced-motion`.
