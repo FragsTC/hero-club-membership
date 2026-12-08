@@ -878,7 +878,7 @@ GIFT_TERMS = ("Gift memberships are prepaid for the year and non-refundable. The
 
 # Holiday offer: 10% off the year's total, for gifts ordered by December 31, 2026.
 GIFT_OFF = 10
-GIFT_OFFER = "10% off every gift membership ordered by December 31"
+GIFT_OFFER = "10% off when you order your gift by December 31"
 
 
 def money(n):
