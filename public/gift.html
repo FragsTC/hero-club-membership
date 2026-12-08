@@ -34,7 +34,7 @@
 
   /* ── HERO: a photo of the thing being given, fading into navy ── */
   .hero { position: relative; isolation: isolate; }
-  .hero-photo { position: absolute; z-index: -1; inset: 0 0 auto 0; height: 400px; background: url('photos/bg-addons.jpg') 38% 30% / cover no-repeat;
+  .hero-photo { position: absolute; z-index: -1; inset: 0 0 auto 0; height: 400px; background: url('photos/gift-hero-squeegee.jpg') 52% 30% / cover no-repeat;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 56%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 56%, transparent 100%); }
   .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,17,29,0.6) 0%, rgba(0,17,29,0) 26%, rgba(0,17,29,0) 52%, rgba(0,17,29,0.7) 100%); }
   .hero-in { max-width: 640px; margin: 0 auto; padding: 22px max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); }
@@ -187,9 +187,9 @@
   .foot img { width: 104px; height: auto; opacity: 0.85; }
 
   @media (min-width: 700px) {
-    .hero-photo { height: 520px; background-position: 50% 40%; }
+    .hero-photo { height: 520px; background-position: 50% 35%; }
     /* never stretch the photo past its own width: centre it and fade the sides */
-    .hero-photo { left: 50%; right: auto; width: min(100%, 1100px); transform: translateX(-50%);
+    .hero-photo { left: 50%; right: auto; width: min(100%, 1280px); transform: translateX(-50%);
       -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 56%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in;
       mask-image: linear-gradient(180deg, #000 0%, #000 56%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; }
     .hero-in { padding-top: 30px; } .logo { width: 150px; } .tag { margin-top: 250px; }
