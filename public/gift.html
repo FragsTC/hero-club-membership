@@ -59,6 +59,10 @@
   .how-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--text-2); }
   .how-steps strong { color: var(--white); }
   .how-steps .n { width: 32px; height: 32px; border-radius: 16px; background: var(--perfect-day-yellow); color: var(--navy-dark); font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; }
+  .how-note { font-size: 0.9375rem; color: var(--text-3); }
+  .after { background: #002a47; border: 1.5px solid var(--perfect-day-yellow); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .after strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); }
+  .after p { color: var(--text-2); }
   .step { display: block; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--perfect-day-yellow); margin-bottom: 4px; }
   .offer { background: var(--perfect-day-yellow); color: var(--navy-dark); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
   .offer .big { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1.05; text-transform: uppercase; color: var(--navy-dark); }
@@ -104,11 +108,14 @@
   <section class="how" id="how" aria-labelledby="hHow">
     <h2 id="hHow">How it works</h2>
     <ol class="how-steps">
-      <li><span class="n">1</span><span><strong>Fill in this page.</strong> Choose their plan and tell us who it is for. It takes about three minutes, and nothing is charged today.</span></li>
-      <li><span class="n">2</span><span><strong>Pay your invoice.</strong> We email it within one business day.</span></li>
-      <li><span class="n">3</span><span><strong>Get the gift certificate.</strong> We email it as soon as you have paid, ready to print or forward.</span></li>
-      <li><span class="n">4</span><span><strong>We take it from there.</strong> After the date you choose, we welcome them and book their first visit.</span></li>
+      <li><span class="n">1</span><span><strong>Choose the gift.</strong> Pick the size of their home and the plan you want to give.</span></li>
+      <li><span class="n">2</span><span><strong>Tell us who it is for.</strong> Their name and home address, your details, and the date you want to give it.</span></li>
+      <li><span class="n">3</span><span><strong>Send your order.</strong> Nothing is charged today.</span></li>
+      <li><span class="n">4</span><span><strong>We email your invoice within one business day.</strong> It goes to the email address you give us, and you pay it online.</span></li>
+      <li><span class="n">5</span><span><strong>We email your gift certificate.</strong> It arrives as soon as the invoice is paid, ready to print or forward.</span></li>
+      <li><span class="n">6</span><span><strong>We take it from there.</strong> After the date you choose, we welcome them and book their first visit.</span></li>
     </ol>
+    <p class="how-note">Steps 1 to 3 are this page and take about three minutes.</p>
   </section>
 
   <form id="giftForm" name="hero-club-gift" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:22px">
@@ -195,17 +202,21 @@
       </div>
       <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span>I understand that a gift membership is non-refundable.</span></label>
       <p class="error" id="formError" role="alert" tabindex="-1" hidden></p>
+      <div class="after" id="afterSend">
+        <strong>What happens when you send this</strong>
+        <p>We email your invoice within one business day. Nothing is charged today.</p>
+        <p>Your gift certificate follows by email as soon as the invoice is paid. Orders placed after December 23 are invoiced when our office reopens after Christmas.</p>
+      </div>
       <button type="submit" class="btn" id="btnSend">Send my gift order</button>
-      <p class="hint">Nothing is charged today. We email your invoice within one business day, and your certificate as soon as it is paid. Orders placed after December 23 are invoiced when our office reopens after Christmas.</p>
     </section>
   </form>
 
   <section class="card print-keep" id="done" aria-labelledby="hDone" hidden>
     <h2 id="hDone" class="no-print" tabindex="-1">Your gift order is in</h2>
-    <p class="no-print"><strong>Step 1 is done.</strong> Here is what happens next:</p>
-    <ol class="next no-print" start="2">
-      <li><strong>Pay your invoice.</strong> We check that we can service the home, then email your invoice within one business day. Orders placed after December 23 are invoiced when our office reopens after Christmas.</li>
-      <li><strong>Get the gift certificate.</strong> We email it as soon as the invoice is paid.</li>
+    <p class="no-print"><strong>Steps 1 to 3 are done.</strong> We will email your invoice within one business day. Here is what happens next:</p>
+    <ol class="next no-print" start="4">
+      <li><strong>We email your invoice within one business day.</strong> We check that we can service the home first. Pay it online from the email. Orders placed after December 23 are invoiced when our office reopens after Christmas.</li>
+      <li><strong>We email your gift certificate.</strong> It arrives as soon as the invoice is paid.</li>
       <li><strong>We take it from there.</strong> After the delivery date, we welcome them and book their first visit.</li>
     </ol>
     <p class="no-print">Need something to hand over today? Print this announcement.</p>

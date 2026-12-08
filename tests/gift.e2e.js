@@ -64,9 +64,10 @@ async function fill(page, over = {}) {
     assert.strictEqual(await page.inputValue('#deliverOn'), expectedDate, 'delivery defaults to Christmas Day while it is ahead');
     // The page says how it works up front and numbers each step of the form.
     const how = await page.locator('#how li').allInnerTexts();
-    assert.strictEqual(how.length, 4);
-    assert.match(how[0], /nothing is charged today/i);
-    assert.match(how[1], /invoice/i); assert.match(how[2], /certificate/i); assert.match(how[3], /first visit/i);
+    assert.strictEqual(how.length, 6);
+    assert.match(how[2], /nothing is charged today/i);
+    assert.match(how[3], /invoice within one business day/i); assert.match(how[4], /certificate/i); assert.match(how[5], /first visit/i);
+    assert.match(await page.locator('#afterSend').innerText(), /invoice within one business day/i);
     assert.deepStrictEqual(await page.locator('#giftForm .step').allInnerTexts(), [1, 2, 3, 4, 5, 6].map((n) => 'STEP ' + n + ' OF 6'));
     console.log('ok   prices follow the home size');
     await ctx.close();
@@ -89,7 +90,7 @@ async function fill(page, over = {}) {
     const card = await page.locator('#announcement').innerText();
     for (const t of ['Sam Parent', 'Pat Buyer', 'Silver', 'Merry Christmas, Mom!']) assert.ok(card.toLowerCase().includes(t.toLowerCase()), 'announcement shows ' + t);
     assert.match(await page.locator('#done').innerText(), /invoice/i);
-    assert.match(await page.locator('#done').innerText(), /Step 1 is done/);
+    assert.match(await page.locator('#done').innerText(), /Steps 1 to 3 are done\. We will email your invoice within one business day/);
     assert.strictEqual(await page.locator('#how').isHidden(), true, 'the how-it-works list is replaced by the next steps');
     assert.deepStrictEqual(state.errors, []);
     console.log('ok   a complete order is sent and announced');
