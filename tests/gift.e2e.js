@@ -90,7 +90,7 @@ async function fill(page, over = {}) {
     const card = await page.locator('#announcement').innerText();
     for (const t of ['Sam Parent', 'Pat Buyer', 'Silver', 'Merry Christmas, Mom!']) assert.ok(card.toLowerCase().includes(t.toLowerCase()), 'announcement shows ' + t);
     assert.match(await page.locator('#done').innerText(), /invoice/i);
-    assert.match(await page.locator('#done').innerText(), /Steps 1 to 3 are done\. We will email your invoice within one business day/);
+    assert.match(await page.locator('#done').innerText(), /Your part is done\. We will email your invoice within one business day/);
     assert.strictEqual(await page.locator('#how').isHidden(), true, 'the how-it-works list is replaced by the next steps');
     assert.deepStrictEqual(state.errors, []);
     console.log('ok   a complete order is sent and announced');

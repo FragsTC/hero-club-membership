@@ -41,7 +41,7 @@
   .logo { width: 132px; height: auto; display: block; }
   .tag { display: inline-flex; align-items: center; gap: 8px; margin-top: 196px; padding: 8px 14px 8px 11px; border-radius: 999px; background: rgba(0,17,29,0.72); box-shadow: inset 0 0 0 1.5px rgba(223,229,238,0.5);
     font-family: var(--font-display); font-weight: 600; font-size: 0.875rem; line-height: 1; color: var(--white); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .tag svg { width: 16px; height: 16px; color: var(--perfect-day-yellow); }
+  .tag svg { width: 16px; height: 16px; color: var(--white); }
   h1 { margin-top: 16px; font-size: clamp(2.7rem, 12.5vw, 4.25rem); font-weight: 700; text-transform: uppercase; letter-spacing: -0.5px; line-height: 0.95; }
   h1 em { display: block; font-weight: 500; font-style: italic; text-transform: none; letter-spacing: 0; font-size: 0.5em; line-height: 1.2; color: var(--white); }
   h1 b { color: var(--perfect-day-yellow); font-weight: 700; }
@@ -65,25 +65,25 @@
   .how { display: flex; flex-direction: column; padding: 6px 2px 0; }
   .how h2 { font-size: 1.75rem; text-transform: uppercase; }
   .phase { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 20px 0 12px; font-family: var(--font-display); }
-  .phase b { white-space: nowrap; font-style: italic; font-weight: 500; font-size: 1.3rem; color: var(--perfect-day-yellow); }
+  .phase b { white-space: nowrap; font-style: italic; font-weight: 500; font-size: 1.3rem; color: var(--white); }
   .phase span { font-family: var(--font-body); font-size: 0.875rem; color: var(--text-3); }
   .how-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-  .how-steps li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; color: var(--text-2); }
-  .how-steps li:not(:last-child)::before { content: ''; position: absolute; left: 16px; top: 38px; bottom: -10px; width: 2px; border-radius: 1px; background: rgba(252,175,23,0.4); }
-  .how-steps strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1.25; color: var(--white); padding-top: 5px; }
-  .how-steps .n { width: 34px; height: 34px; border-radius: 50%; background: var(--perfect-day-yellow); color: var(--navy-dark); font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
-  .how-steps.ours .n { background: var(--ink); color: var(--perfect-day-yellow); box-shadow: inset 0 0 0 2px var(--perfect-day-yellow); }
+  .how-steps li { position: relative; display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 14px; align-items: start; color: var(--text-2); }
+  .how-steps li:not(:last-child)::before { content: ''; position: absolute; left: 7px; top: 26px; bottom: -16px; width: 2px; border-radius: 1px; background: rgba(223,229,238,0.28); }
+  .how-steps strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1.25; color: var(--white); }
+  .how-steps .dot { width: 16px; height: 16px; margin-top: 4px; border-radius: 50%; background: var(--white); }
+  .how-steps.ours .dot { background: var(--ink); box-shadow: inset 0 0 0 2.5px var(--white); }
 
   /* ── STEP CARDS ── */
   form { display: flex; flex-direction: column; gap: 22px; }
   .card { background: var(--surface); border-radius: 26px; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0; box-shadow: var(--rim), 0 18px 40px -24px rgba(0,0,0,0.8); }
   .card h2 { font-size: 1.6rem; font-weight: 700; text-transform: uppercase; }
-  .step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--perfect-day-yellow); }
+  .step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-3); }
   /* six ticks, filled up to this step */
   .step::after { content: ''; flex: none; width: 96px; height: 5px; border-radius: 3px;
     background:
       repeating-linear-gradient(90deg, transparent 0 13px, var(--surface) 13px 16.6px),
-      linear-gradient(90deg, var(--perfect-day-yellow) calc(var(--n) / 6 * 100%), rgba(223,229,238,0.2) 0); }
+      linear-gradient(90deg, var(--mighty-gray) calc(var(--n) / 6 * 100%), rgba(223,229,238,0.2) 0); }
   .hint { font-size: 0.875rem; color: var(--text-3); }
   .card[data-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
 
@@ -130,7 +130,7 @@
   .plan-what { display: grid; gap: 5px; padding-top: 10px; border-top: 1px solid rgba(223,229,238,0.14); font-size: 0.9375rem; color: var(--text-2); }
   .plan-what span { position: relative; display: block; padding-left: 24px; }
   .plan-what span::before { content: ''; position: absolute; left: 1px; top: 0.36em; width: 14px; height: 14px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcaf17' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239db3c7' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
   @media (min-width: 560px) { .plan-what { grid-template-columns: 1fr 1fr; column-gap: 16px; } .plan-photo { height: 128px; } }
 
   /* fields */
@@ -146,27 +146,27 @@
   textarea.field { min-height: 5.5em; resize: vertical; line-height: 1.45; }
   .field[aria-invalid="true"] { border-color: var(--error); }
   .note { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--field); font-size: 0.875rem; color: var(--text-2); }
-  .note svg { width: 20px; height: 20px; margin-top: 1px; color: var(--perfect-day-yellow); }
+  .note svg { width: 20px; height: 20px; margin-top: 1px; color: var(--text-3); }
 
   /* confirm */
   .summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 16px 18px; border: 1.5px solid transparent; border-radius: 20px;
     background: linear-gradient(var(--raised), var(--raised)) padding-box, var(--lit) border-box; box-shadow: -12px 14px 40px -16px rgba(252,175,23,0.55), 12px 14px 40px -16px rgba(0,155,216,0.45); }
-  .summary .sum-kicker { grid-column: 1 / -1; font-family: var(--font-display); font-style: italic; font-weight: 500; color: var(--perfect-day-yellow); }
+  .summary .sum-kicker { grid-column: 1 / -1; font-family: var(--font-display); font-style: italic; font-weight: 500; color: var(--text-2); }
   .summary .sum-plan { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.1; text-transform: uppercase; color: var(--white); }
   .summary .sum-price { grid-row: span 2; align-self: center; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--white); font-variant-numeric: tabular-nums; }
   .summary .sum-price.is-text { font-size: 1rem; max-width: 9ch; }
   .summary .sum-price small { display: block; margin-top: 5px; font-family: var(--font-body); font-weight: 400; font-size: 0.8125rem; color: var(--text-3); }
   .summary .sum-who { font-size: 0.875rem; color: var(--text-2); overflow-wrap: anywhere; }
-  .terms { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 2px 16px; border-left: 3px solid var(--perfect-day-yellow); font-size: 0.9375rem; }
+  .terms { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 2px 16px; border-left: 3px solid var(--line); font-size: 0.9375rem; }
   .terms p { color: var(--text-2); }
   .terms p:first-child { font-family: var(--font-display); font-size: 1.125rem; color: var(--white); }
   .agree { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; cursor: pointer; }
   .agree:has(:checked) { box-shadow: inset 0 0 0 1.5px var(--perfect-day-yellow); }
   #agree { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--perfect-day-yellow); }
   .after { display: flex; flex-direction: column; gap: 10px; }
-  .after > strong { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; color: var(--perfect-day-yellow); }
+  .after > strong { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; color: var(--white); }
   .after p { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; color: var(--text-2); font-size: 0.9375rem; }
-  .after svg { width: 20px; height: 20px; margin-top: 2px; color: var(--perfect-day-yellow); }
+  .after svg { width: 20px; height: 20px; margin-top: 2px; color: var(--text-3); }
   /* The message stays on screen while the page scrolls to the problem. */
   .error { position: fixed; z-index: 20; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
     max-width: 616px; margin: 0 auto; background: #3a1410; border: 1.5px solid var(--error); border-radius: 14px; padding: 12px 14px; color: #ffffff; box-shadow: 0 10px 28px rgba(0,0,0,0.6); }
@@ -175,6 +175,8 @@
   .btn svg { width: 20px; height: 20px; }
   .btn:hover { filter: brightness(1.06); } .btn:active { transform: scale(0.985); }
   .btn:disabled { opacity: 0.6; cursor: default; }
+  .btn.start { margin-top: 20px; text-decoration: none; }
+  html { scroll-behavior: smooth; } #sizeCard { scroll-margin-top: 16px; }
   .btn.second { background: transparent; color: var(--white); border: 1.5px solid var(--line); min-height: 52px; }
   .fine { text-align: center; font-size: 0.875rem; color: var(--text-3); margin-top: -6px; }
 
@@ -192,10 +194,10 @@
     .hero-photo { left: 50%; right: auto; width: min(100%, 1280px); transform: translateX(-50%);
       -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 56%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); -webkit-mask-composite: source-in;
       mask-image: linear-gradient(180deg, #000 0%, #000 56%, transparent 100%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%); mask-composite: intersect; }
-    .hero-in { padding-top: 30px; } .logo { width: 150px; } .tag { margin-top: 250px; }
+    .hero-in { padding-top: 30px; } .btn.start { width: auto; display: inline-flex; padding: 12px 34px; } .logo { width: 150px; } .tag { margin-top: 250px; }
     .card { padding: 26px 26px 28px; } .plan-photo { height: 140px; }
   }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -208,6 +210,7 @@
       <h1><em>Give a year of</em> a home, <b>handled</b></h1>
     </header>
     <p class="lede" id="intro">A Hero Club gift membership is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill for it.</p>
+    <a class="btn start" id="btnStart" href="#sizeCard">Start your gift<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
 </div>
 <main class="print-root">
@@ -222,17 +225,17 @@
   <section class="how" id="how" aria-labelledby="hHow">
     <h2 id="hHow">How it works</h2>
     <p class="phase"><b>Your part, today</b><span>about three minutes on this page</span></p>
-    <ol class="how-steps">
-      <li><span class="n">1</span><span><strong>Choose the gift.</strong> Pick the size of their home and the plan you want to give.</span></li>
-      <li><span class="n">2</span><span><strong>Tell us who it is for.</strong> Their name and home address, your details, and the date you want to give it.</span></li>
-      <li><span class="n">3</span><span><strong>Send your order.</strong> Nothing is charged today.</span></li>
-    </ol>
+    <ul class="how-steps">
+      <li><span class="dot" aria-hidden="true"></span><span><strong>Choose the gift.</strong> Pick the size of their home and the plan you want to give.</span></li>
+      <li><span class="dot" aria-hidden="true"></span><span><strong>Tell us who it is for.</strong> Their name and home address, your details, and the date you want to give it.</span></li>
+      <li><span class="dot" aria-hidden="true"></span><span><strong>Send your order.</strong> Nothing is charged today.</span></li>
+    </ul>
     <p class="phase"><b>Then it is on us</b></p>
-    <ol class="how-steps ours" start="4">
-      <li><span class="n">4</span><span><strong>We email your invoice within one business day.</strong> It goes to the email address you give us, and you pay it online.</span></li>
-      <li><span class="n">5</span><span><strong>We email your gift certificate.</strong> It arrives as soon as the invoice is paid, ready to print or forward.</span></li>
-      <li><span class="n">6</span><span><strong>We take it from there.</strong> After the date you choose, we welcome them and book their first visit.</span></li>
-    </ol>
+    <ul class="how-steps ours">
+      <li><span class="dot" aria-hidden="true"></span><span><strong>We email your invoice within one business day.</strong> It goes to the email address you give us, and you pay it online.</span></li>
+      <li><span class="dot" aria-hidden="true"></span><span><strong>We email your gift certificate.</strong> It arrives as soon as the invoice is paid, ready to print or forward.</span></li>
+      <li><span class="dot" aria-hidden="true"></span><span><strong>We take it from there.</strong> After the date you choose, we welcome them and book their first visit.</span></li>
+    </ul>
   </section>
 
   <form id="giftForm" name="hero-club-gift" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -338,8 +341,8 @@
   <section class="card print-keep" id="done" aria-labelledby="hDone" hidden>
     <span class="done-mark no-print" aria-hidden="true"></span>
     <h2 id="hDone" class="no-print" tabindex="-1">Your gift order is in</h2>
-    <p class="no-print"><strong>Steps 1 to 3 are done.</strong> We will email your invoice within one business day. Here is what happens next:</p>
-    <ol class="next no-print" start="4">
+    <p class="no-print"><strong>Your part is done.</strong> We will email your invoice within one business day. Here is what happens next:</p>
+    <ol class="next no-print">
       <li><strong>We email your invoice within one business day.</strong> We check that we can service the home first. Pay it online from the email. Orders placed after December 23 are invoiced when our office reopens after Christmas.</li>
       <li><strong>We email your gift certificate.</strong> It arrives as soon as the invoice is paid.</li>
       <li><strong>We take it from there.</strong> After the delivery date, we welcome them and book their first visit.</li>
@@ -525,7 +528,7 @@ form.addEventListener('submit', function(e) {
   send().then(function() {
     setSending(false);
     HeroGift.render($('announcement'), { to: val('recName'), from: val('buyName'), plan: picked('plan-choice'), message: val('giftMessage'), kind: 'announcement' });
-    form.hidden = true; $('intro').hidden = true; $('how').hidden = true; $('offer').hidden = true;
+    form.hidden = true; $('intro').hidden = true; $('btnStart').hidden = true; $('how').hidden = true; $('offer').hidden = true;
     $('done').hidden = false;
     window.scrollTo(0, 0);
     $('hDone').focus({ preventScroll: true });
