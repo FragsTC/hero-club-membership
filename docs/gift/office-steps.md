@@ -40,8 +40,8 @@ to until the delivery date.
 ## 2. Check the home, then invoice the buyer
 
 1. Look at the recipient's address. Is it somewhere you service, and a home
-   you can do? If not, call the buyer before anything else. Offer to move
-   the gift to another home, or cancel the order. Nothing has been paid.
+   you can do? If not, call the buyer before anything else. Cancel the order, or let them
+   place a new one for a different home. Nothing has been paid.
 2. Verify the home's square footage (county records or a listing site).
    Do not ask the recipient. If it puts the home in a different size from
    the one on the order, the invoice is for the verified size: tell the
@@ -86,8 +86,8 @@ The buyer already has a printable announcement from the gift page.
 4. Schedule the year's visits on the recipient's contact at no charge.
 
 If the recipient does not want it or cannot be reached: tell the buyer. The
-gift can be moved to another home, including the buyer's own. It is not
-refunded, and there is no deadline to start it.
+gift cannot be moved to another home and is not refunded. It can be held:
+there is no deadline to start it.
 
 If the buyer gave no phone or email for the recipient, ask the buyer for one
 on the delivery date, or post the welcome letter to the gift address.
@@ -116,7 +116,7 @@ Put the end date on the Hub item's **Due date** when the year starts, less
 ## Refund requests
 
 Gift memberships are non-refundable, and the buyer ticked a box saying so
-before ordering. Offer to move the gift to another home, or to hold it until
+before ordering. A gift cannot be moved to another home. Offer to hold it until
 they are ready: there is no deadline to start it.
 
 The terms name one case where money is returned: Window Hero is unable to
