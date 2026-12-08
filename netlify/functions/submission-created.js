@@ -76,6 +76,26 @@ function buildGiftItem(d, now) {
   const dated = /^\d{4}-\d{2}-\d{2}$/.test(date);
   const contact = cut(d['recipient-contact'], 120);
   const size = cut(d['home-size'], 60);
+  // "This one is for me" on the gift page: the buyer's own home, so there is
+  // no recipient, no surprise and no certificate.
+  if (clean(d['order-for']) === 'For me') {
+    const own = [
+      'HOLIDAY OFFER ORDER FOR THE BUYER\'S OWN HOME. Not a gift: no certificate and no surprise.',
+      'Next: confirm we can service the home, then send the buyer an invoice' + (price ? ' for ' + price : '') + '.',
+      'Home: ' + (homeLine(d) || 'not given'),
+      'Plan: ' + joined([plan || 'not chosen', size && 'home ' + size], ', '),
+    ];
+    if (dated) own.push('Start on or after: ' + date);
+    const ownNotes = cut(d.notes, 500);
+    if (ownNotes) own.push('Buyer notes: ' + ownNotes);
+    const who = buyer || recipient;
+    return {
+      title: ('Holiday plan: ' + (plan || 'plan not chosen') + (who ? ' for ' + who : '') + ' (own home)').slice(0, MAX_TITLE),
+      contact: joined([who, cut(d['buyer-phone'], 30), cut(d['buyer-email'], 120)], ', ').slice(0, MAX_CONTACT),
+      details: own.join('\n').slice(0, MAX_DETAILS),
+      due: nextBusinessDay(now),
+    };
+  }
   const lines = [
     dated ? 'GIFT ORDER. Do not contact the recipient before ' + date + '.'
           : 'GIFT ORDER. Delivery date not given: ask the buyer before contacting the recipient.',

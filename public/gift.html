@@ -218,6 +218,15 @@
   }
 
   /* home size */
+  .forwho { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+  .forwho label { cursor: pointer; display: block; }
+  .forwho input { position: absolute; opacity: 0; pointer-events: none; }
+  .forwho span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 10px; text-align: center; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.22); font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.15; color: var(--text-2); transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .forwho input:checked + span { background: var(--perfect-day-yellow); border-color: var(--perfect-day-yellow); color: #00263f; }
+  .forwho input:focus-visible + span { outline: 3px solid var(--perfect-day-yellow); outline-offset: 3px; }
+  .self-only { display: none !important; }
+  .self-order .self-only { display: revert !important; }
+  .self-order .gift-only { display: none !important; }
   .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .seg label, .plans label { cursor: pointer; display: block; }
   .seg input, .plans input { position: absolute; opacity: 0; pointer-events: none; }
@@ -408,7 +417,11 @@
     <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
     <section class="card reveal" id="sizeCard" aria-labelledby="hSize">
-      <h2 id="hSize"><span class="step" style="--n:1">Step 1 of 6</span>How big is their home?</h2>
+      <div class="forwho" id="forWho" role="radiogroup" aria-label="Who is this plan for?">
+        <label><input type="radio" name="order-for" value="A gift" checked><span>A gift for someone</span></label>
+        <label><input type="radio" name="order-for" value="For me"><span>This one is for me</span></label>
+      </div>
+      <h2 id="hSize"><span class="step" style="--n:1">Step 1 of 6</span><span data-self="How big is your home?">How big is their home?</span></h2>
       <div class="seg" id="segSize" role="radiogroup" aria-labelledby="hSize">
         <label><input type="radio" name="size-choice" value="s"><span class="opt"><svg style="--w:26px" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1 1 10.2l1.6 1.9L4 11v9a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1v-9l1.4 1.1 1.6-1.9z"/></svg>Up to 2,500<small>sq ft</small></span></label>
         <label><input type="radio" name="size-choice" value="m"><span class="opt"><svg style="--w:34px" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1 1 10.2l1.6 1.9L4 11v9a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1v-9l1.4 1.1 1.6-1.9z"/></svg>2,501 to 3,500<small>sq ft</small></span></label>
@@ -418,17 +431,17 @@
     </section>
 
     <section class="card reveal" id="planCard" aria-labelledby="hPlan">
-      <h2 id="hPlan"><span class="step" style="--n:2">Step 2 of 6</span>Choose their plan</h2>
+      <h2 id="hPlan"><span class="step" style="--n:2">Step 2 of 6</span><span data-self="Choose your plan">Choose their plan</span></h2>
       <div class="plans" id="plans" role="radiogroup" aria-labelledby="hPlan"></div>
       <p class="hint">One payment covers the whole year. Every plan includes first-in-line scheduling, reminders, a photo summary after each visit and our 7-day make-it-right guarantee.</p>
     </section>
 
     <section class="card reveal" aria-labelledby="hFor">
-      <h2 id="hFor"><span class="step" style="--n:3">Step 3 of 6</span>Who is it for?</h2>
+      <h2 id="hFor"><span class="step" style="--n:3">Step 3 of 6</span><span data-self="Where is your home?">Who is it for?</span></h2>
       <div class="fields">
-        <div class="group"><label for="recName">Their name</label>
+        <div class="group"><label for="recName" data-self="Your name">Their name</label>
           <input class="field" id="recName" name="recipient-name" type="text" maxlength="80" autocomplete="off" autocapitalize="words" aria-required="true"></div>
-        <div class="group"><label for="recAddress">Their home's street address</label>
+        <div class="group"><label for="recAddress" data-self="Your home's street address">Their home's street address</label>
           <input class="field" id="recAddress" name="address" type="text" maxlength="150" autocomplete="off" autocapitalize="words" aria-required="true"></div>
         <div class="group"><label for="recCity">City</label>
           <input class="field" id="recCity" name="city" type="text" maxlength="80" autocomplete="off" autocapitalize="words" aria-required="true"></div>
@@ -438,58 +451,59 @@
           <div class="group half"><label for="recZip">ZIP <span class="optional">(optional)</span></label>
             <input class="field" id="recZip" name="zip" type="text" maxlength="10" inputmode="numeric" autocomplete="off"></div>
         </div>
-        <div class="group"><label for="recContact">Their phone or email <span class="optional">(optional)</span></label>
+        <div class="group gift-only"><label for="recContact">Their phone or email <span class="optional">(optional)</span></label>
           <input class="field" id="recContact" name="recipient-contact" type="text" maxlength="120" autocomplete="off" aria-describedby="recHint">
           <span class="hint" id="recHint">We will not contact them before the delivery date you choose below.</span></div>
       </div>
     </section>
 
     <section class="card reveal" aria-labelledby="hFrom">
-      <h2 id="hFrom"><span class="step" style="--n:4">Step 4 of 6</span>Your details</h2>
+      <h2 id="hFrom"><span class="step" style="--n:4">Step 4 of 6</span><span data-self="How do we reach you?">Your details</span></h2>
       <div class="fields">
-        <div class="group"><label for="buyName">Your name</label>
+        <div class="group gift-only"><label for="buyName">Your name</label>
           <input class="field" id="buyName" name="buyer-name" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-required="true"></div>
         <div class="group"><label for="buyPhone">Your phone</label>
           <input class="field" id="buyPhone" name="buyer-phone" type="tel" inputmode="tel" maxlength="25" autocomplete="tel" aria-required="true"></div>
         <div class="group"><label for="buyEmail">Your email</label>
           <input class="field" id="buyEmail" name="buyer-email" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="none" aria-required="true" aria-describedby="emailHint">
-          <span class="hint" id="emailHint">Your invoice and the gift certificate are sent here.</span></div>
+          <span class="hint" id="emailHint" data-self="Your invoice is sent here.">Your invoice and the gift certificate are sent here.</span></div>
       </div>
     </section>
 
     <section class="card reveal" aria-labelledby="hWhen">
-      <h2 id="hWhen"><span class="step" style="--n:5">Step 5 of 6</span>When should they get it?</h2>
+      <h2 id="hWhen"><span class="step" style="--n:5">Step 5 of 6</span><span data-self="When should we start?">When should they get it?</span></h2>
       <div class="fields">
-        <div class="group"><label for="deliverOn">Give it on</label>
+        <div class="group"><label for="deliverOn" data-self="Start on or after">Give it on</label>
           <input class="field" id="deliverOn" name="deliver-on" type="date" aria-required="true" aria-describedby="whenHint">
-          <span class="hint" id="whenHint">We keep it a surprise until this date. After it, we welcome them and book their first visit.</span></div>
-        <div class="group"><label for="giftMessage">A message for the card <span class="optional">(optional)</span></label>
+          <span class="hint" id="whenHint" data-self="We book your first visit on or after this date.">We keep it a surprise until this date. After it, we welcome them and book their first visit.</span></div>
+        <div class="group gift-only"><label for="giftMessage">A message for the card <span class="optional">(optional)</span></label>
           <textarea class="field" id="giftMessage" name="gift-message" maxlength="200" placeholder="Happy holidays! Enjoy a year of a cared-for home."></textarea></div>
         <div class="group"><label for="giftNotes">Anything we should know? <span class="optional">(optional)</span></label>
           <textarea class="field" id="giftNotes" name="notes" maxlength="400"></textarea></div>
       </div>
-      <p class="note" id="orderBy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. Ordering later? You can print a gift announcement the moment you order.</span></p>
+      <p class="note gift-only" id="orderBy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. Ordering later? You can print a gift announcement the moment you order.</span></p>
     </section>
 
     <section class="card reveal" aria-labelledby="hTerms">
       <h2 id="hTerms"><span class="step" style="--n:6">Step 6 of 6</span>Confirm and send</h2>
       <div class="summary" id="summary" hidden>
-        <span class="sum-kicker"><svg viewBox="0 0 132 70" aria-hidden="true"><path d="M66 46C50 16 16 2 9 18c-7 17 26 30 57 28zM66 46c16-30 50-44 57-28 7 17-26 30-57 28zM60 44 44 68l11-3 5 5 8-24zM72 44l16 24-11-3-5 5-8-24z" fill="currentColor"/></svg>Your gift</span>
+        <span class="sum-kicker"><svg viewBox="0 0 132 70" aria-hidden="true"><path d="M66 46C50 16 16 2 9 18c-7 17 26 30 57 28zM66 46c16-30 50-44 57-28 7 17-26 30-57 28zM60 44 44 68l11-3 5 5 8-24zM72 44l16 24-11-3-5 5-8-24z" fill="currentColor"/></svg><span data-self="Your plan">Your gift</span></span>
         <span class="sum-plan" id="sumPlan"></span>
         <span class="sum-price" id="sumPrice"></span>
         <span class="sum-who" id="sumWho"></span>
       </div>
       <div class="terms" id="terms">
-        <p><strong>A gift is for the home in this order and cannot be moved to another home. Gifts are non-refundable and cannot be redeemed for cash.</strong></p>
+        <p class="gift-only"><strong>A gift is for the home in this order and cannot be moved to another home. Gifts are non-refundable and cannot be redeemed for cash.</strong></p>
+        <p class="self-only"><strong>This plan is prepaid for the year. It is for the home in this order and cannot be moved to another home. It is non-refundable and cannot be redeemed for cash.</strong></p>
         <p>We verify the home's square footage before we send your invoice. Your invoice is for the plan at the verified size, so it can differ from the price shown here.</p>
-        <p>There is no deadline to start a gift. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
-        <p><a href="gift-terms.html" target="_blank" rel="noopener">Read the full gift terms</a></p>
+        <p data-self="Once started, your plan runs for 12 months, and visits not used in that time do not carry over.">There is no deadline to start a gift. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
+        <p><a href="gift-terms.html" target="_blank" rel="noopener" data-self="Read the full terms">Read the full gift terms</a></p>
       </div>
-      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span>I understand that a gift cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify the home's square footage and invoice me for the plan at that size.</span></label>
+      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span data-self="I understand that this plan is prepaid, cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify my home's square footage and invoice me for the plan at that size.">I understand that a gift cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify the home's square footage and invoice me for the plan at that size.</span></label>
       <div class="after" id="afterSend">
         <strong>What happens when you send this</strong>
         <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>We email your invoice within one business day. Nothing is charged today.</span></p>
-        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM2.5 7h19v4h-19zM12 7v14M12 7S10.5 2.5 7.8 2.5a2.2 2.2 0 0 0 0 4.5zM12 7s1.5-4.5 4.2-4.5a2.2 2.2 0 0 1 0 4.5z"/></svg><span>Your gift certificate follows by email as soon as the invoice is paid. Orders placed after December 23 are invoiced when our office reopens after Christmas.</span></p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM2.5 7h19v4h-19zM12 7v14M12 7S10.5 2.5 7.8 2.5a2.2 2.2 0 0 0 0 4.5zM12 7s1.5-4.5 4.2-4.5a2.2 2.2 0 0 1 0 4.5z"/></svg><span data-self="Orders placed after December 23 are invoiced when our office reopens after Christmas.">Your gift certificate follows by email as soon as the invoice is paid. Orders placed after December 23 are invoiced when our office reopens after Christmas.</span></p>
       </div>
       <button type="submit" class="btn" id="btnSend">Send my gift order</button>
       <p class="fine">Nothing is charged today.</p>
@@ -503,16 +517,16 @@
 
   <section class="card print-keep" id="done" aria-labelledby="hDone" hidden>
     <span class="done-mark no-print" aria-hidden="true"></span>
-    <h2 id="hDone" class="no-print" tabindex="-1">Your gift order is in</h2>
+    <h2 id="hDone" class="no-print" tabindex="-1" data-self="Your order is in">Your gift order is in</h2>
     <p class="no-print"><strong>Your part is done.</strong> We will email your invoice within one business day. Here is what happens next:</p>
     <ol class="next no-print">
       <li><strong>We email your invoice within one business day.</strong> We check that we can service the home first. Pay it online from the email. Orders placed after December 23 are invoiced when our office reopens after Christmas.</li>
-      <li><strong>We email your gift certificate.</strong> It arrives as soon as the invoice is paid.</li>
-      <li><strong>We take it from there.</strong> After the delivery date, we welcome them and book their first visit.</li>
+      <li class="gift-only"><strong>We email your gift certificate.</strong> It arrives as soon as the invoice is paid.</li>
+      <li><strong>We take it from there.</strong> <span data-self="On or after your start date, we welcome you and book your first visit.">After the delivery date, we welcome them and book their first visit.</span></li>
     </ol>
-    <p class="no-print">Need something to hand over today? Print this announcement.</p>
-    <div id="announcement"></div>
-    <button type="button" class="btn second no-print" id="btnPrint">Print the announcement</button>
+    <p class="no-print gift-only">Need something to hand over today? Print this announcement.</p>
+    <div id="announcement" class="gift-only"></div>
+    <button type="button" class="btn second no-print gift-only" id="btnPrint">Print the announcement</button>
   </section>
 
   <footer class="foot">
@@ -599,7 +613,7 @@ function showSummary() {
   var size = picked('size-choice'), id = picked('plan-choice');
   $('summary').hidden = !(size && id);
   if (!size || !id) return;
-  var full = GIFT[id][size], who = val('recName'), price = $('sumPrice');
+  var full = GIFT[id][size], who = isSelf() ? '' : val('recName'), price = $('sumPrice');
   $('sumPlan').textContent = GIFT[id].name + ' plan';
   $('sumWho').textContent = (who ? 'For ' + who + ', home ' : 'Home ') + SIZES[size];
   price.textContent = full ? money(giftPrice(full)) : 'Price to be quoted';
@@ -628,14 +642,35 @@ if (offerOn() && $('sizeNote')) $('intro').textContent += ' Order by ' + OFFER.e
   if (today > '2026-12-22') $('orderBy').hidden = true;
 })();
 
+// Each entry: field, what to ask for on a gift, an optional check, and what
+// to ask for when the buyer is ordering for their own home.
 var REQUIRED = [
-  ['recName', 'their name'], ['recAddress', "their home's street address"], ['recCity', 'their city'],
-  ['recState', 'their state, like NC', function(v) { return /^[A-Za-z]{2}$/.test(v); }],
+  ['recName', 'their name', null, 'your name'], ['recAddress', "their home's street address", null, "your home's street address"], ['recCity', 'their city', null, 'your city'],
+  ['recState', 'their state, like NC', function(v) { return /^[A-Za-z]{2}$/.test(v); }, 'your state, like NC'],
   ['buyName', 'your name'],
   ['buyPhone', 'your phone number with area code', function(v) { var d = v.replace(/\D/g, ''); return d.length >= 10 && d.length <= 15; }],
   ['buyEmail', 'your email address', function(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
-  ['deliverOn', 'a delivery date that is today or later', function(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= isoDate(new Date()); }]
+  ['deliverOn', 'a delivery date that is today or later', function(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= isoDate(new Date()); }, 'a start date that is today or later']
 ];
+
+// "This one is for me": the buyer is ordering for their own home, so the
+// gift-only parts step aside and the wording turns from "their" to "your".
+function isSelf() { return picked('order-for') === 'For me'; }
+var dateTouched = false;
+$('deliverOn').addEventListener('input', function() { dateTouched = true; });
+function showFor() {
+  var self = isSelf();
+  document.body.classList.toggle('self-order', self);
+  document.querySelectorAll('[data-self]').forEach(function(el) {
+    if (!el.hasAttribute('data-gift')) el.setAttribute('data-gift', el.textContent);
+    el.textContent = el.getAttribute(self ? 'data-self' : 'data-gift');
+  });
+  $('btnSend').textContent = self ? 'Send my order' : 'Send my gift order';
+  if (!dateTouched) { var today = isoDate(new Date()); $('deliverOn').value = (!self && today <= '2026-12-25') ? '2026-12-25' : today; }
+  showSummary();
+}
+document.querySelectorAll('input[name="order-for"]').forEach(function(r) { r.addEventListener('change', showFor); });
+showFor();
 
 // The message is fixed to the bottom of the window, so it is readable while
 // the page scrolls to the first thing that needs fixing.
@@ -653,17 +688,18 @@ function problems(only) {
   function at(el) { return +el.closest('.card').getAttribute('data-step'); }
   if (!only || only === 1) {
     var noSize = !picked('size-choice'); $('sizeCard').setAttribute('data-invalid', String(noSize));
-    if (noSize) { out.push('the size of their home'); first = first || document.querySelector('input[name="size-choice"]'); card = card || $('sizeCard'); }
+    if (noSize) { out.push(isSelf() ? 'the size of your home' : 'the size of their home'); first = first || document.querySelector('input[name="size-choice"]'); card = card || $('sizeCard'); }
   }
   if (!only || only === 2) {
     var noPlan = !picked('plan-choice'); $('planCard').setAttribute('data-invalid', String(noPlan));
     if (noPlan) { out.push('a plan'); first = first || document.querySelector('input[name="plan-choice"]'); card = card || $('planCard'); }
   }
   REQUIRED.forEach(function(f) {
-    var el = $(f[0]);
+    var el = $(f[0]), self = isSelf();
     if (only && at(el) !== only) return;
+    if (self && f[0] === 'buyName') { el.removeAttribute('aria-invalid'); return; }
     var v = val(f[0]), ok = v !== '' && (!f[2] || f[2](v));
-    if (ok) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); out.push(f[1]); first = first || el; }
+    if (ok) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); out.push((self && f[3]) || f[1]); first = first || el; }
   });
   return { list: out, first: first, card: card, step: first ? at(first) : 0 };
 }
@@ -701,7 +737,7 @@ function send() {
           function(err) { clearTimeout(timer); throw err; });
 }
 
-function setSending(on) { sending = on; $('btnSend').disabled = on; $('btnSend').textContent = on ? 'Sending…' : 'Send my gift order'; }
+function setSending(on) { sending = on; $('btnSend').disabled = on; $('btnSend').textContent = on ? 'Sending…' : (isSelf() ? 'Send my order' : 'Send my gift order'); }
 
 form.addEventListener('submit', function(e) {
   e.preventDefault();
@@ -711,7 +747,7 @@ form.addEventListener('submit', function(e) {
   if (step < LAST) { nextStep(); return; }
   var p = problems();
   if (p.list.length) { goStep(p.step, true); showError('Please add ' + p.list.join(', ') + '.', p.first, p.card); return; }
-  if (!$('agree').checked) { showError('Please tick the box to confirm you understand a gift is non-refundable.', $('agree')); return; }
+  if (!$('agree').checked) { showError('Please tick the box to confirm you understand ' + (isSelf() ? 'this plan' : 'a gift') + ' is non-refundable.', $('agree')); return; }
 
   var size = picked('size-choice'), plan = GIFT[picked('plan-choice')], full = plan[size], price = full ? giftPrice(full) : 0;
   $('recState').value = val('recState').toUpperCase();
@@ -719,12 +755,16 @@ form.addEventListener('submit', function(e) {
   $('fieldHomeSize').value = SIZES[size];
   $('fieldPrice').value = !price ? (offerOn() ? 'To be quoted, less ' + OFFER.percent + '% holiday offer' : 'To be quoted')
     : money(price) + ' one-time' + (offerOn() ? ' (' + OFFER.percent + '% holiday offer, regularly ' + money(full) + ')' : '');
-  $('fieldSubject').value = 'New Hero Club gift order: ' + plan.name + ' for ' + val('recName') + ' (from ' + val('buyName') + ')';
+  var self = isSelf();
+  // Ordering for their own home: one name, and nothing gift-only is sent.
+  if (self) { $('buyName').value = val('recName'); $('recContact').value = ''; $('giftMessage').value = ''; }
+  $('fieldSubject').value = self ? 'New Hero Club order: ' + plan.name + ' for ' + val('recName') + ' (their own home)'
+    : 'New Hero Club gift order: ' + plan.name + ' for ' + val('recName') + ' (from ' + val('buyName') + ')';
 
   setSending(true);
   send().then(function() {
     setSending(false);
-    HeroGift.render($('announcement'), { to: val('recName'), from: val('buyName'), plan: picked('plan-choice'), message: val('giftMessage'), kind: 'announcement' });
+    if (!self) HeroGift.render($('announcement'), { to: val('recName'), from: val('buyName'), plan: picked('plan-choice'), message: val('giftMessage'), kind: 'announcement' });
     form.hidden = true; $('intro').hidden = true; $('how').hidden = true; $('offer').hidden = true;
     $('done').hidden = false; celebrate();
     window.scrollTo(0, 0);

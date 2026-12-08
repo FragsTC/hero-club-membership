@@ -52,6 +52,17 @@ test('a gift order becomes a Hero Hub item with the surprise warning first', () 
   }
 });
 
+test('an order for the buyer\'s own home is not treated as a gift', () => {
+  const it = fn.buildGiftItem({ ...GIFT, 'order-for': 'For me', 'recipient-name': 'Pat Buyer', 'recipient-contact': '', 'gift-message': '' }, TUESDAY);
+  assert.strictEqual(it.title, 'Holiday plan: Silver for Pat Buyer (own home)');
+  assert.strictEqual(it.contact, 'Pat Buyer, (919) 555-0100, pat@example.com');
+  const lines = it.details.split('\n');
+  assert.match(lines[0], /OWN HOME\. Not a gift/);
+  assert.ok(lines.includes('Home: 9 Oak Hollow Ct, Durham, NC 27701'));
+  assert.ok(lines.includes('Start on or after: 2026-12-25'));
+  assert.ok(!it.details.includes('Do not contact the recipient'));
+});
+
 test('a gift order with gaps warns about the missing date', () => {
   const it = fn.buildGiftItem({ ...GIFT, 'deliver-on': 'soon', 'gift-message': '', notes: '', 'recipient-contact': '' }, TUESDAY);
   assert.strictEqual(it.details.split('\n')[0], 'GIFT ORDER. Delivery date not given: ask the buyer before contacting the recipient.');

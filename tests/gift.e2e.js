@@ -192,6 +192,39 @@ async function fill(page, over = {}, stopAt = 6) {
     console.log('ok   a past delivery date is refused');
     await ctx.close();
 
+    // "This one is for me": the buyer orders for their own home.
+    ({ ctx, page, state } = await open(browser, server.origin));
+    await page.check('input[name="order-for"][value="For me"]', { force: true });
+    assert.match(await page.locator('#hSize').innerText(), /How big is your home\?/i);
+    await page.check('input[name="size-choice"][value="s"]', { force: true });
+    await page.click('#btnNext'); await onStep(page, 2);
+    await page.check('input[name="plan-choice"][value="gold"]', { force: true });
+    await page.click('#btnNext'); await onStep(page, 3);
+    assert.ok(!(await page.isVisible('#recContact')), 'no recipient contact when it is for the buyer');
+    await page.fill('#recName', 'Pat Buyer'); await page.fill('#recAddress', '9 Oak Hollow Ct'); await page.fill('#recCity', 'Durham');
+    await page.click('#btnNext'); await onStep(page, 4);
+    assert.ok(!(await page.isVisible('#buyName')), 'the name is asked once');
+    await page.fill('#buyPhone', '(919) 555-0100'); await page.fill('#buyEmail', 'pat@example.com');
+    await page.click('#btnNext'); await onStep(page, 5);
+    assert.ok(!(await page.isVisible('#giftMessage')), 'no card message');
+    await page.click('#btnNext'); await onStep(page, 6);
+    assert.match(await page.locator('#terms').innerText(), /This plan is prepaid/);
+    assert.doesNotMatch(await page.locator('#terms').innerText(), /A gift is for the home/);
+    await page.check('#agree', { force: true });
+    await page.click('#btnSend');
+    await page.waitForSelector('#done:not([hidden])');
+    assert.strictEqual(state.posts.length, 1);
+    assert.strictEqual(state.posts[0].get('order-for'), 'For me');
+    assert.strictEqual(state.posts[0].get('buyer-name'), 'Pat Buyer');
+    assert.strictEqual(state.posts[0].get('recipient-name'), 'Pat Buyer');
+    assert.strictEqual(state.posts[0].get('gift-message'), '');
+    assert.match(state.posts[0].get('subject'), /their own home/);
+    assert.match(await page.locator('#hDone').innerText(), /^Your order is in$/i);
+    assert.ok(!(await page.isVisible('#btnPrint')), 'no gift announcement to print');
+    assert.deepStrictEqual(state.errors, []);
+    console.log('ok   this one is for me');
+    await ctx.close();
+
     // The terms a buyer agrees to are on the page and on their own page.
     ({ ctx, page, state } = await open(browser, server.origin));
     const onPage = await page.locator('#terms').innerText();
