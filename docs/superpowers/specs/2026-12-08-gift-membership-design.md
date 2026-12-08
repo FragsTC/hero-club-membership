@@ -163,14 +163,27 @@ on it.
   without listing them. The office needs the same eight prices that Schedule
   A of the membership agreement is still waiting for.
 
-## Open with the owner
+## Answered by the owner, 2026-12-08
 
-- How bulk email is sent and to whom (ServiceMinder's campaign feature or
-  another tool; all past customers or a subset).
-- Approval of the gift rules above, and whether they go public before a
-  lawyer has seen them.
-- Which days the office works from December 21 to 25, and the order-by date
-  to promise.
+- **Email:** the campaign goes out through ServiceMinder, so all five emails
+  are ServiceMinder templates.
+- **Office days:** December 21, 22 and 23. The order-by date for a
+  certificate before Christmas is therefore Tuesday December 22.
+- **Legal review:** the owner is comfortable going public before a lawyer
+  has seen the gift rules.
+- **No refunds.** Gift memberships are not refundable. This replaces the
+  "Refunds" paragraph above and the anti-goal about a buyer losing money.
+  To keep that fair and defensible, the builder has added:
+  - the office confirms the home is one Window Hero can service **before**
+    sending the invoice, so nobody pays for a home that cannot be done;
+  - a gift never expires and can be transferred to another home Window Hero
+    services, including the buyer's own;
+  - if the home is in a smaller size band than was bought, the difference
+    becomes a credit toward extra services, not a refund; if larger, the
+    buyer pays the difference;
+  - "non-refundable" is stated on the gift page beside the order button,
+    with a box the buyer must tick, and on the terms.
+- The design was approved with that change.
 
 ## Left to the builder
 
