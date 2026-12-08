@@ -134,3 +134,20 @@ a licence plate, another location's phone number, or a customer's face.
 - The confirmation promises contact within 1 business day. Change it on the
   page if that stops being true.
 - Never invent prices, claims or testimonials.
+
+## Hero Club gift page
+
+`public/gift.html`. Same tokens, type and dark surfaces as the membership page.
+
+- **Yellow is for the offer, savings, the chosen option, links and buttons.**
+  Step labels, progress bars, timeline dots and small icons are white or gray.
+- **Only the form cards are numbered** ("Step 1 of 6"). "How it works" is two
+  unnumbered groups: the buyer's part, then Window Hero's.
+- **Holiday dressing stays inside the brand colours:** navy wrapping paper, a
+  perfect-day-yellow ribbon and bow, white snow. No red or green. The offer is
+  a wrapped present whose lid lifts once when it scrolls into view.
+- **Holiday dressing ends with the offer.** Snow, the present and the scroll
+  animations run only while `OFFER.ends` is ahead, and never under
+  `prefers-reduced-motion`.
+- **The top photo is never stretched** past its own width; on wide screens it
+  is centred and fades at the sides.

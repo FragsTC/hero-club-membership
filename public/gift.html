@@ -49,17 +49,48 @@
 
   main { max-width: 640px; margin: 0 auto; padding: 26px max(18px, env(safe-area-inset-right)) 56px max(18px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 22px; }
 
-  /* ── OFFER: a ticket, torn at the perforation ── */
-  .offer { position: relative; display: grid; grid-template-columns: 108px minmax(0, 1fr); background: var(--perfect-day-yellow); color: var(--navy-dark); border-radius: 20px;
-    box-shadow: 0 18px 40px -18px rgba(252,175,23,0.55); }
-  .offer::before, .offer::after { content: ''; position: absolute; left: 99px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); }
-  .offer::before { top: -9px; } .offer::after { bottom: -9px; }
-  .offer-stub { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 0; border-right: 2px dashed rgba(0,38,63,0.5); font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: 0.9; }
-  .offer-stub b { font-size: 3rem; letter-spacing: -1px; }
-  .offer-stub span { font-size: 1.15rem; letter-spacing: 0.32em; margin-right: -0.32em; margin-top: 4px; }
-  .offer-body { padding: 16px 18px 17px 20px; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
-  .offer .big { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.05; text-transform: uppercase; }
-  .offer p { color: var(--navy-dark); font-size: 0.9375rem; line-height: 1.4; }
+  /* ── OFFER: a wrapped present. Navy paper, gold ribbon, and the lid lifts when it comes into view ── */
+  .offer { --ribbon: linear-gradient(90deg, #d98f00 0%, #fcaf17 28%, #ffe08a 50%, #fcaf17 72%, #d98f00 100%); position: relative; margin-top: 44px; color: var(--white); filter: drop-shadow(0 22px 30px rgba(0,0,0,0.55)); }
+  .offer-lid { position: relative; z-index: 1; height: 30px; margin: 0 -7px; border-radius: 10px 10px 5px 5px; background: #00497c; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -8px 12px -8px rgba(0,17,29,0.6), 0 6px 10px -4px rgba(0,17,29,0.7); transform-origin: 20% 100%; }
+  .offer-lid::before, .offer-box::before { content: ''; position: absolute; top: 0; bottom: 0; left: 47px; width: 30px; background: var(--ribbon); background-size: 100% 100%; box-shadow: 0 0 0 1px rgba(0,17,29,0.18); }
+  .offer-lid::before { left: 54px; }
+  .bow { position: absolute; left: 69px; bottom: 8px; width: 132px; height: auto; transform: translateX(-50%); transform-origin: 50% 90%; filter: drop-shadow(0 6px 6px rgba(0,17,29,0.45)); }
+  .offer-box { position: relative; overflow: hidden; border-radius: 0 0 22px 22px; padding: 18px 18px 22px 98px; display: flex; flex-direction: column; gap: 2px;
+    background:
+      radial-gradient(circle, rgba(252,175,23,0.28) 1.2px, transparent 1.7px) 0 0 / 26px 26px,
+      radial-gradient(circle, rgba(255,255,255,0.16) 1px, transparent 1.5px) 13px 13px / 26px 26px,
+      linear-gradient(160deg, #00497c 0%, var(--brave-navy) 55%, #002f50 100%);
+    box-shadow: inset 0 0 0 1px rgba(223,229,238,0.14); }
+  /* light sliding down the ribbon */
+  .offer-box::after { content: ''; position: absolute; left: 47px; width: 30px; top: -40%; height: 40%; background: linear-gradient(180deg, transparent, rgba(255,255,255,0.75), transparent); }
+  .offer .big { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; line-height: 1.2; color: var(--white); }
+  .offer-pct { font-family: var(--font-display); font-weight: 700; font-size: 3.4rem; line-height: 0.95; letter-spacing: -1px; text-transform: uppercase; color: var(--perfect-day-yellow); text-shadow: 0 2px 14px rgba(0,17,29,0.5); }
+  .offer-box p:last-child { margin-top: 8px; font-size: 0.9375rem; line-height: 1.4; color: var(--white); }
+  @media (min-width: 560px) { .offer-box { padding-left: 110px; } .offer-pct { font-size: 4rem; } }
+
+  /* ── HOLIDAY: snow over the photo, things arriving as you scroll. All of it is off under reduced motion. ── */
+  .snow { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .holiday h1 b { background: linear-gradient(100deg, var(--perfect-day-yellow) 0%, var(--perfect-day-yellow) 40%, #fff3cf 50%, var(--perfect-day-yellow) 60%, var(--perfect-day-yellow) 100%) 100% 0 / 260% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: glint 6s ease-in-out 1.2s infinite; }
+    @keyframes glint { 0%, 55% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+    .hero-in > * { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .hero-in > :nth-child(2) { animation-delay: 0.08s; } .hero-in > :nth-child(3) { animation-delay: 0.16s; } .hero-in > :nth-child(4) { animation-delay: 0.26s; } .hero-in > :nth-child(5) { animation-delay: 0.36s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    .anim .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) !important; }
+    .anim .reveal.in { opacity: 1; transform: none; }
+    /* the present is always there; only its lid moves */
+    .anim .offer.reveal { opacity: 1; transform: none; }
+    .anim .offer.in .offer-lid { animation: lid 1.5s cubic-bezier(0.3, 0.6, 0.3, 1) 0.35s both; }
+    .anim .offer.in .bow { animation: bow 1.5s ease-out 0.35s both; }
+    .anim .offer.in .offer-pct { animation: pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.75s both; }
+    .offer-box::after { animation: sheen 5.5s ease-in-out 2.4s infinite; }
+    @keyframes lid { 0% { transform: none; } 28% { transform: translateY(-14px) rotate(-2deg); } 52% { transform: translateY(0) rotate(0); } 66% { transform: translateY(-4px) rotate(-0.6deg); } 80%, 100% { transform: none; } }
+    @keyframes bow { 0%, 20% { transform: translateX(-50%); } 34% { transform: translateX(-50%) rotate(6deg) scale(1.05); } 56% { transform: translateX(-50%) rotate(-4deg); } 74% { transform: translateX(-50%) rotate(2deg); } 100% { transform: translateX(-50%); } }
+    @keyframes pop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
+    @keyframes sheen { 0%, 70% { top: -40%; } 100% { top: 110%; } }
+    .btn.start svg { animation: nudge 2.2s ease-in-out 1.6s infinite; }
+    @keyframes nudge { 0%, 60%, 100% { transform: none; } 78% { transform: translateY(4px); } }
+  }
 
   /* ── HOW IT WORKS: one line through six steps, yours then ours ── */
   .how { display: flex; flex-direction: column; padding: 6px 2px 0; }
@@ -151,6 +182,7 @@
   /* confirm */
   .summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 16px 18px; border: 1.5px solid transparent; border-radius: 20px;
     background: linear-gradient(var(--raised), var(--raised)) padding-box, var(--lit) border-box; box-shadow: -12px 14px 40px -16px rgba(252,175,23,0.55), 12px 14px 40px -16px rgba(0,155,216,0.45); }
+  .summary .sum-kicker svg { width: 26px; height: auto; margin-right: 8px; vertical-align: -2px; color: var(--perfect-day-yellow); }
   .summary .sum-kicker { grid-column: 1 / -1; font-family: var(--font-display); font-style: italic; font-weight: 500; color: var(--text-2); }
   .summary .sum-plan { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.1; text-transform: uppercase; color: var(--white); }
   .summary .sum-price { grid-row: span 2; align-self: center; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--white); font-variant-numeric: tabular-nums; }
@@ -214,15 +246,23 @@
   </div>
 </div>
 <main class="print-root">
-  <div class="offer" id="offer" hidden>
-    <div class="offer-stub" aria-hidden="true"><b>10%</b><span>off</span></div>
-    <div class="offer-body">
-      <span class="big">Holiday gift offer</span>
-      <p>Take 10% off every gift membership ordered by December 31. The saving is already in the prices below.</p>
+  <div class="offer reveal" id="offer" hidden>
+    <div class="offer-lid" aria-hidden="true">
+      <svg class="bow" viewBox="0 0 132 70">
+        <path d="M66 46C50 16 16 2 9 18c-7 17 26 30 57 28z" fill="#fcaf17"/><path d="M66 46c16-30 50-44 57-28 7 17-26 30-57 28z" fill="#fcaf17"/>
+        <path d="M66 46C48 30 28 22 17 25c5 11 26 20 49 21z" fill="#d98f00"/><path d="M66 46c18-16 38-24 49-21-5 11-26 20-49 21z" fill="#d98f00"/>
+        <path d="M60 44 44 68l11-3 5 5 8-24z" fill="#e39a05"/><path d="M72 44l16 24-11-3-5 5-8-24z" fill="#e39a05"/>
+        <rect x="55" y="34" width="22" height="19" rx="7" fill="#ffd56b"/>
+      </svg>
+    </div>
+    <div class="offer-box">
+      <span class="big">Our holiday gift to you</span>
+      <span class="offer-pct">10% off</span>
+      <p>Every gift membership ordered by December 31. The saving is already in the prices below.</p>
     </div>
   </div>
 
-  <section class="how" id="how" aria-labelledby="hHow">
+  <section class="how reveal" id="how" aria-labelledby="hHow">
     <h2 id="hHow">How it works</h2>
     <p class="phase"><b>Your part, today</b><span>about three minutes on this page</span></p>
     <ul class="how-steps">
@@ -247,7 +287,7 @@
     <input type="hidden" name="price" id="fieldPrice">
     <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
-    <section class="card" id="sizeCard" aria-labelledby="hSize">
+    <section class="card reveal" id="sizeCard" aria-labelledby="hSize">
       <h2 id="hSize"><span class="step" style="--n:1">Step 1 of 6</span>How big is their home?</h2>
       <div class="seg" id="segSize" role="radiogroup" aria-labelledby="hSize">
         <label><input type="radio" name="size-choice" value="s"><span class="opt"><svg style="--w:26px" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1 1 10.2l1.6 1.9L4 11v9a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1v-9l1.4 1.1 1.6-1.9z"/></svg>Up to 2,500<small>sq ft</small></span></label>
@@ -257,13 +297,13 @@
       <p class="hint" id="sizeNote">Not sure? Pick your best guess. We confirm the size with them before the first visit.</p>
     </section>
 
-    <section class="card" id="planCard" aria-labelledby="hPlan">
+    <section class="card reveal" id="planCard" aria-labelledby="hPlan">
       <h2 id="hPlan"><span class="step" style="--n:2">Step 2 of 6</span>Choose their plan</h2>
       <div class="plans" id="plans" role="radiogroup" aria-labelledby="hPlan"></div>
       <p class="hint">One payment covers the whole year. Every plan includes priority scheduling, reminders, a photo summary after each visit and our 7-day make-it-right guarantee.</p>
     </section>
 
-    <section class="card" aria-labelledby="hFor">
+    <section class="card reveal" aria-labelledby="hFor">
       <h2 id="hFor"><span class="step" style="--n:3">Step 3 of 6</span>Who is it for?</h2>
       <div class="fields">
         <div class="group"><label for="recName">Their name</label>
@@ -284,7 +324,7 @@
       </div>
     </section>
 
-    <section class="card" aria-labelledby="hFrom">
+    <section class="card reveal" aria-labelledby="hFrom">
       <h2 id="hFrom"><span class="step" style="--n:4">Step 4 of 6</span>Your details</h2>
       <div class="fields">
         <div class="group"><label for="buyName">Your name</label>
@@ -297,7 +337,7 @@
       </div>
     </section>
 
-    <section class="card" aria-labelledby="hWhen">
+    <section class="card reveal" aria-labelledby="hWhen">
       <h2 id="hWhen"><span class="step" style="--n:5">Step 5 of 6</span>When should they get it?</h2>
       <div class="fields">
         <div class="group"><label for="deliverOn">Give it on</label>
@@ -311,10 +351,10 @@
       <p class="note" id="orderBy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. Ordering later? You can print a gift announcement the moment you order.</span></p>
     </section>
 
-    <section class="card" aria-labelledby="hTerms">
+    <section class="card reveal" aria-labelledby="hTerms">
       <h2 id="hTerms"><span class="step" style="--n:6">Step 6 of 6</span>Confirm and send</h2>
       <div class="summary" id="summary" hidden>
-        <span class="sum-kicker">Your gift</span>
+        <span class="sum-kicker"><svg viewBox="0 0 132 70" aria-hidden="true"><path d="M66 46C50 16 16 2 9 18c-7 17 26 30 57 28zM66 46c16-30 50-44 57-28 7 17-26 30-57 28zM60 44 44 68l11-3 5 5 8-24zM72 44l16 24-11-3-5 5-8-24z" fill="currentColor"/></svg>Your gift</span>
         <span class="sum-plan" id="sumPlan"></span>
         <span class="sum-price" id="sumPrice"></span>
         <span class="sum-who" id="sumWho"></span>
@@ -537,6 +577,49 @@ form.addEventListener('submit', function(e) {
     showError("We couldn't send your order just now. Your details are still here: please try again, or call or text us at " + PHONE + ' and we will take it by phone.');
   });
 });
+
+// Holiday dressing: runs while the offer does, and never under reduced motion.
+(function holiday() {
+  if (!offerOn()) return;
+  document.body.classList.add('holiday');
+  if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('anim');
+  var seen = new IntersectionObserver(function(list) {
+    list.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function(el) { seen.observe(el); });
+
+  // Snow over the top photo. It stops when the photo is off screen.
+  var hero = document.querySelector('.hero'), c = document.createElement('canvas'), x = c.getContext('2d');
+  if (!x) return;
+  c.className = 'snow'; c.setAttribute('aria-hidden', 'true'); hero.appendChild(c);
+  var W = 0, H = 0, d = Math.min(window.devicePixelRatio || 1, 2), flakes = [], on = false, last = 0;
+  function make(anywhere) { var z = Math.random(); return { x: Math.random() * W, y: anywhere ? Math.random() * H : -8, r: 0.8 + z * 2.1, v: 14 + z * 34, s: Math.random() * 6.28, w: 0.4 + Math.random() * 0.9, a: 0.25 + z * 0.6 }; }
+  function size() {
+    W = hero.clientWidth; H = hero.clientHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+    var n = Math.round(Math.max(36, Math.min(110, W / 9)));
+    while (flakes.length < n) flakes.push(make(true));
+    flakes.length = n;
+  }
+  function tick(t) {
+    if (!on) return;
+    var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+    x.clearRect(0, 0, W, H); x.fillStyle = '#ffffff';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v * dt; f.s += f.w * dt; f.x += Math.sin(f.s) * 12 * dt;
+      if (f.y > H + 8) f = flakes[i] = make(false);
+      x.globalAlpha = f.a * Math.max(0, Math.min(1, (H - f.y) / 160));
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.2832); x.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  size(); window.addEventListener('resize', size);
+  new IntersectionObserver(function(list) {
+    var now = list[0].isIntersecting && !document.hidden;
+    if (now && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); } else if (!now) on = false;
+  }).observe(hero);
+})();
 
 $('btnPrint').addEventListener('click', function() {
   document.body.classList.add('printing-card');
