@@ -48,8 +48,8 @@
   .lights.pine.strand { margin: 0 -18px -40px; }
   .lights i::before { content: ''; position: absolute; left: -3px; top: var(--y); width: 6px; height: 5px; border-radius: 1.5px; background: #0c3b26; }
   .lights i::after { content: ''; position: absolute; left: -6px; top: calc(var(--y) + 4px); width: 12px; height: 16px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: radial-gradient(circle at 38% 30%, #fff 0, var(--c) 42%); box-shadow: 0 0 12px 3px var(--c), 0 0 26px 8px color-mix(in srgb, var(--c) 45%, transparent); }
-  .holiday .hero-in { padding-top: 84px; }
-  .holiday .hero-in header { margin-top: 142px; }
+  .holiday .hero-in { padding-top: 40px; }
+  .holiday .hero-in header { margin-top: 186px; }
   .merry { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; text-align: center; padding-bottom: 6px; }
   .merry .garland { width: min(100%, 300px); height: auto; }
   .merry p { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.75rem; line-height: 1.1; color: var(--white); }
@@ -840,7 +840,7 @@ function celebrate() {
     el.className = 'lights ' + kind; el.setAttribute('aria-hidden', 'true'); el.appendChild(c);
     swags.push(function() {
       var W = el.clientWidth; if (!W || !x) return;
-      var PAD = flat ? -8 : pine ? 20 : 12, y0 = pine ? 26 : 10, S = flat ? 0 : Math.max(pine ? 54 : 30, Math.min(pine ? 120 : 64, W * (pine ? 0.17 : 0.1))), H = y0 + S + (pine ? 62 : 46), k = Math.min(window.devicePixelRatio || 1, 2);
+      var PAD = flat ? -8 : pine ? 20 : 12, y0 = flat ? 6 : pine ? 26 : 10, S = flat ? 0 : Math.max(pine ? 54 : 30, Math.min(pine ? 120 : 64, W * (pine ? 0.17 : 0.1))), H = y0 + S + (pine ? 62 : 46), k = Math.min(window.devicePixelRatio || 1, 2);
       function at(t) { return [PAD + (W - PAD * 2) * t, y0 + S * 4 * t * (1 - t)]; }
       function dir(t) { var p = at(t - 0.004), q = at(t + 0.004); return Math.atan2(q[1] - p[1], q[0] - p[0]); }
       var seed = 11 + shift; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
