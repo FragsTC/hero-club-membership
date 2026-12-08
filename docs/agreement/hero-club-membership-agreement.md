@@ -18,13 +18,13 @@ proposal you are accepting. Over your 12 months your plan includes:
 | First-in-line scheduling | 1 House Washing | 2 House Washings |
 | 5% off add-ons | Free gutter inspection | Free gutter inspection |
 | | Free screen detailing | Free screen detailing |
-| | Yearly gift certificate to give a friend or family member | Yearly gift certificate to give a friend or family member |
+| | $100 gift certificate to give a friend or family member | $100 gift certificate to give a friend or family member |
 | | First-in-line scheduling | First-in-line scheduling |
 | | 10% off add-ons | 15% off add-ons |
 
 First-in-line scheduling means members are booked ahead of non-members.
 
-Silver and Gold members get one gift certificate each plan year to give to a friend or family member.
+Silver and Gold members get one $100 gift certificate each plan year to give to a friend or family member. Members can give it whenever they want: they ask us for it, and we process it within 2 business days.
 
 Services you do not use within your 12 months do not carry over.
 
