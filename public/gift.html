@@ -107,7 +107,7 @@
   .how-bars .done i, .how-bars .on i { width: 100%; }
   .how.auto .how-bars .on i { animation: fill var(--dur, 5.5s) linear both; }
   @keyframes fill { from { width: 0; } to { width: 100%; } }
-  .how-track { position: relative; list-style: none; margin: 0 -18px; padding: 0 18px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .how-track { position: relative; list-style: none; margin: 0 -18px; padding: 0 18px; display: flex; gap: 48px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .how-track::-webkit-scrollbar { display: none; }
   .how-track li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-content: start; min-height: 190px; padding: 4px 2px 0; color: var(--text-2); }
   .how-when { grid-column: 1 / -1; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; line-height: 1.2; color: var(--perfect-day-yellow); }
@@ -144,6 +144,7 @@
   .wiz-nav .btn[hidden] { display: none; }
   .card h2:focus { outline: none; }
   .wiz-nav { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 5; margin: 0 -8px -8px; padding: 8px; border-radius: 999px; background: rgba(0,17,29,0.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 -10px 24px -14px rgba(0,0,0,0.7); }
+  .wiz-nav.still { position: static; margin: 0; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .wiz .error { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 88px); }
   .wiz .plans { gap: 10px; }
   .wiz .plan-photo { height: 58px; padding-bottom: 6px; }
@@ -631,7 +632,7 @@ function goStep(n, stay) {
   step = n;
   cards.forEach(function(c, i) { c.classList.toggle('current', i + 1 === step); });
   cards[step - 1].appendChild($('wizNav'));
-  $('wizNav').appendChild($('btnSend'));
+  $('wizNav').appendChild($('btnSend')); $('wizNav').classList.toggle('still', step === 1);
   $('wizNav').hidden = false; $('btnBack').hidden = step === 1; $('btnNext').hidden = step === LAST; $('btnSend').hidden = step !== LAST;
   clearError();
   if (!stay) { form.scrollIntoView({ block: 'start' }); cards[step - 1].querySelector('h2').focus({ preventScroll: true }); }
@@ -706,7 +707,8 @@ form.addEventListener('submit', function(e) {
     queue();
   }
   function go(i) { i = (i + n) % n; mark(i); track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: still ? 'auto' : 'smooth' }); }
-  function stop() { playing = false; queue(); }
+  /* touching it only restarts the wait: it keeps turning by itself */
+  function stop() { queue(); }
   track.addEventListener('scroll', function() {
     clearTimeout(settle);
     settle = setTimeout(function() {
