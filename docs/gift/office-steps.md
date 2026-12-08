@@ -76,11 +76,15 @@ also works.
 Orders that arrive after December 23 are invoiced when the office reopens.
 The buyer already has a printable announcement from the gift page.
 
-## 4. On or after the delivery date
+## 4. On the delivery date
+
+The gift page promises the gift is delivered to the recipient's email on the
+day the buyer chose, so step 2 is done that day, not later.
 
 1. Create the recipient as a contact in ServiceMinder, at the gift address.
 2. Send them the welcome email for their plan: `hero-club-gift-welcome-bronze`,
-   `-silver` or `-gold`. Fill in the giver's name.
+   `-silver` or `-gold`, with their gift certificate attached. Fill in the
+   giver's name. Send it on the delivery date itself.
 3. Call them. Confirm they are happy to accept and book the first visit. Their 12 months start today: note the
    date on the Hub item.
 4. Schedule the year's visits on the recipient's contact at no charge.

@@ -154,9 +154,9 @@
   .how-track::-webkit-scrollbar { display: none; }
   .how-track li { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-content: start; min-height: 190px; padding: 4px 2px 0; color: var(--text-2); }
   .how-when { grid-column: 1 / -1; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; line-height: 1.2; color: var(--perfect-day-yellow); }
-  .how-track strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 7.6vw, 2.2rem); line-height: 1.02; text-transform: uppercase; color: var(--white); text-wrap: balance; }
+  .how-track strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem, 7.6vw, 2.2rem); line-height: 1.02; text-transform: uppercase; color: var(--white); text-wrap: balance; grid-column: 1 / -1; }
   .how-track p { grid-column: 1; margin-top: 4px; font-size: 1rem; max-width: 30em; }
-  .how-art { grid-row: 2 / span 2; grid-column: 2; align-self: start; width: 76px; height: 76px; color: var(--white); opacity: 0.9; }
+  .how-art { grid-row: 3; grid-column: 2; align-self: start; width: 76px; height: 76px; color: var(--white); opacity: 0.9; }
   @media (min-width: 700px) { .how-track { margin: 0; padding: 0; scroll-padding: 0; } .how-track li { min-height: 170px; } .how-art { width: 96px; height: 96px; } }
   @media (prefers-reduced-motion: no-preference) {
     .how-track li > * { transition: opacity 0.5s ease-out, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -402,7 +402,7 @@
         <span class="how-when">On the day you choose</span>
         <strong>They get their gift</strong>
         <svg class="how-art" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 30 32 9l24 21M14 26v26a3 3 0 0 0 3 3h30a3 3 0 0 0 3-3V26"/><path d="m24 40 6 6 11-12" stroke="#fcaf17"/></svg>
-        <p>Give them the certificate yourself, or leave it to us: we contact them on the date you pick and book their first visit.</p>
+        <p>Give them the certificate yourself, or leave it to us: we make sure it is delivered to their email on the day you choose.</p>
       </li>
     </ol>
   </section>
@@ -453,7 +453,7 @@
         </div>
         <div class="group gift-only"><label for="recContact">Their phone or email <span class="optional">(optional)</span></label>
           <input class="field" id="recContact" name="recipient-contact" type="text" maxlength="120" autocomplete="off" aria-describedby="recHint">
-          <span class="hint" id="recHint">We will not contact them before the delivery date you choose below.</span></div>
+          <span class="hint" id="recHint">Add their email and we deliver the gift there on the day you choose. We will not contact them before then.</span></div>
       </div>
     </section>
 
