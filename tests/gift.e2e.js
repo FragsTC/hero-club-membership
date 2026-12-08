@@ -62,6 +62,12 @@ async function fill(page, over = {}) {
     const today = await page.evaluate(() => { const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); });
     const expectedDate = today <= '2026-12-25' ? '2026-12-25' : today;
     assert.strictEqual(await page.inputValue('#deliverOn'), expectedDate, 'delivery defaults to Christmas Day while it is ahead');
+    // The page says how it works up front and numbers each step of the form.
+    const how = await page.locator('#how li').allInnerTexts();
+    assert.strictEqual(how.length, 4);
+    assert.match(how[0], /nothing is charged today/i);
+    assert.match(how[1], /invoice/i); assert.match(how[2], /certificate/i); assert.match(how[3], /first visit/i);
+    assert.deepStrictEqual(await page.locator('#giftForm .step').allInnerTexts(), [1, 2, 3, 4, 5, 6].map((n) => 'STEP ' + n + ' OF 6'));
     console.log('ok   prices follow the home size');
     await ctx.close();
 
@@ -72,7 +78,7 @@ async function fill(page, over = {}) {
     await page.waitForSelector('#done:not([hidden])');
     assert.strictEqual(state.posts.length, 1);
     const p = state.posts[0];
-    const offerNow = await page.locator('#offer').isVisible();
+    const offerNow = (await page.evaluate(() => { const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })) <= '2026-12-31';
     const want = { 'form-name': 'hero-club-gift', plan: 'Silver', 'home-size': 'up to 2,500 sq ft',
       price: offerNow ? '$1,116 one-time (10% holiday offer, regularly $1,240)' : '$1,240 one-time',
       'buyer-name': 'Pat Buyer', 'buyer-phone': '(919) 555-0100', 'buyer-email': 'pat@example.com', 'recipient-name': 'Sam Parent',
@@ -83,6 +89,8 @@ async function fill(page, over = {}) {
     const card = await page.locator('#announcement').innerText();
     for (const t of ['Sam Parent', 'Pat Buyer', 'Silver', 'Merry Christmas, Mom!']) assert.ok(card.toLowerCase().includes(t.toLowerCase()), 'announcement shows ' + t);
     assert.match(await page.locator('#done').innerText(), /invoice/i);
+    assert.match(await page.locator('#done').innerText(), /Step 1 is done/);
+    assert.strictEqual(await page.locator('#how').isHidden(), true, 'the how-it-works list is replaced by the next steps');
     assert.deepStrictEqual(state.errors, []);
     console.log('ok   a complete order is sent and announced');
     await ctx.close();

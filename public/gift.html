@@ -57,6 +57,12 @@
   .plan-was { grid-column: 1 / -1; font-size: 0.9rem; color: var(--text-2); text-align: right; margin-top: -2px; }
   .plan-was strong { color: var(--perfect-day-yellow); font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.3px; }
   .plan-what { grid-column: 1 / -1; font-size: 0.9rem; color: var(--text-2); }
+  .how { display: flex; flex-direction: column; gap: 12px; }
+  .how-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .how-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--text-2); }
+  .how-steps strong { color: var(--white); }
+  .how-steps .n { width: 32px; height: 32px; border-radius: 16px; background: var(--perfect-day-yellow); color: var(--navy-dark); font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; }
+  .step { display: block; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--perfect-day-yellow); margin-bottom: 4px; }
   .offer { background: var(--perfect-day-yellow); color: var(--navy-dark); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
   .offer .big { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1.05; text-transform: uppercase; color: var(--navy-dark); }
   .offer p { color: var(--navy-dark); font-weight: 600; }
@@ -98,6 +104,16 @@
     <p>Save 10% on every gift membership ordered by December 31. The saving is already taken off the prices below.</p>
   </div>
 
+  <section class="how" id="how" aria-labelledby="hHow">
+    <h2 id="hHow">How it works</h2>
+    <ol class="how-steps">
+      <li><span class="n">1</span><span><strong>Fill in this page.</strong> Choose their plan and tell us who it is for. It takes about three minutes, and nothing is charged today.</span></li>
+      <li><span class="n">2</span><span><strong>Pay your invoice.</strong> We email it within one business day.</span></li>
+      <li><span class="n">3</span><span><strong>Get the gift certificate.</strong> We email it as soon as you have paid, ready to print or forward.</span></li>
+      <li><span class="n">4</span><span><strong>We take it from there.</strong> After the date you choose, we welcome them and book their first visit.</span></li>
+    </ol>
+  </section>
+
   <form id="giftForm" name="hero-club-gift" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:22px">
     <input type="hidden" name="form-name" value="hero-club-gift">
     <!-- Netlify uses this as the notification email subject -->
@@ -108,7 +124,7 @@
     <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
     <fieldset class="card" id="sizeCard">
-      <legend>How big is their home?</legend>
+      <legend><span class="step">Step 1 of 6</span>How big is their home?</legend>
       <div class="seg" id="segSize">
         <label><input type="radio" name="size-choice" value="s"><span>Up to 2,500<small>sq ft</small></span></label>
         <label><input type="radio" name="size-choice" value="m"><span>2,501 to 3,500<small>sq ft</small></span></label>
@@ -118,13 +134,13 @@
     </fieldset>
 
     <fieldset class="card" id="planCard">
-      <legend>Choose their plan</legend>
+      <legend><span class="step">Step 2 of 6</span>Choose their plan</legend>
       <div class="plans" id="plans"></div>
       <p class="hint">One payment covers the whole year. Every plan includes priority scheduling, reminders, a photo summary after each visit and our 7-day make-it-right guarantee.</p>
     </fieldset>
 
     <section class="card" aria-labelledby="hFor">
-      <h2 id="hFor">Who is it for?</h2>
+      <h2 id="hFor"><span class="step">Step 3 of 6</span>Who is it for?</h2>
       <div class="fields">
         <div class="group"><label for="recName">Their name</label>
           <input class="field" id="recName" name="recipient-name" type="text" maxlength="80" autocomplete="off" autocapitalize="words" aria-required="true"></div>
@@ -145,7 +161,7 @@
     </section>
 
     <section class="card" aria-labelledby="hFrom">
-      <h2 id="hFrom">From you</h2>
+      <h2 id="hFrom"><span class="step">Step 4 of 6</span>Your details</h2>
       <div class="fields">
         <div class="group"><label for="buyName">Your name</label>
           <input class="field" id="buyName" name="buyer-name" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-required="true"></div>
@@ -158,7 +174,7 @@
     </section>
 
     <section class="card" aria-labelledby="hWhen">
-      <h2 id="hWhen">Delivery</h2>
+      <h2 id="hWhen"><span class="step">Step 5 of 6</span>When should they get it?</h2>
       <div class="fields">
         <div class="group"><label for="deliverOn">Give it on</label>
           <input class="field" id="deliverOn" name="deliver-on" type="date" aria-required="true" aria-describedby="whenHint">
@@ -172,7 +188,7 @@
     </section>
 
     <section class="card" aria-labelledby="hTerms">
-      <h2 id="hTerms">Before you order</h2>
+      <h2 id="hTerms"><span class="step">Step 6 of 6</span>Confirm and send</h2>
       <div class="terms" id="terms">
         <p><strong>Gift memberships are non-refundable.</strong></p>
         <p>There is no deadline to start a gift. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
@@ -189,10 +205,11 @@
 
   <section class="card print-keep" id="done" aria-labelledby="hDone" hidden>
     <h2 id="hDone" class="no-print" tabindex="-1">Your gift order is in</h2>
-    <ol class="next no-print">
-      <li>We check that we can service the home, then email your invoice within one business day. Orders placed after December 23 are invoiced when our office reopens after Christmas.</li>
-      <li>As soon as it is paid, we email you the official gift certificate.</li>
-      <li>After the delivery date, we welcome them and book their first visit.</li>
+    <p class="no-print"><strong>Step 1 is done.</strong> Here is what happens next:</p>
+    <ol class="next no-print" start="2">
+      <li><strong>Pay your invoice.</strong> We check that we can service the home, then email your invoice within one business day. Orders placed after December 23 are invoiced when our office reopens after Christmas.</li>
+      <li><strong>Get the gift certificate.</strong> We email it as soon as the invoice is paid.</li>
+      <li><strong>We take it from there.</strong> After the delivery date, we welcome them and book their first visit.</li>
     </ol>
     <p class="no-print">Need something to hand over today? Print this announcement.</p>
     <div id="announcement"></div>
@@ -347,7 +364,7 @@ form.addEventListener('submit', function(e) {
   send().then(function() {
     setSending(false);
     HeroGift.render($('announcement'), { to: val('recName'), from: val('buyName'), plan: picked('plan-choice'), message: val('giftMessage'), kind: 'announcement' });
-    form.hidden = true; $('intro').hidden = true;
+    form.hidden = true; $('intro').hidden = true; $('how').hidden = true; $('offer').hidden = true;
     $('done').hidden = false;
     window.scrollTo(0, 0);
     $('hDone').focus({ preventScroll: true });
