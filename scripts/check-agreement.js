@@ -15,7 +15,7 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const DOCS = path.join(root, 'docs', 'agreement');
-const OTHER_DOCS = ['referrals', 'sales'].map((d) => path.join(root, 'docs', d));
+const OTHER_DOCS = ['referrals', 'sales', 'gift'].map((d) => path.join(root, 'docs', d));
 const AGREEMENT = 'hero-club-membership-agreement.md';
 const ROUTINE = 'office-routine.md';
 const MONTHS = 12;
@@ -119,6 +119,19 @@ function main() {
       }
       console.log(`ok   ${path.basename(dir)}/${file}`);
     }
+  }
+
+  // The gift page sells a year for one payment: every figure on it must be a
+  // plan's year total, and all six must be there.
+  const giftPage = path.join(root, 'public', 'gift.html');
+  if (fs.existsSync(giftPage)) {
+    const gift = fs.readFileSync(giftPage, 'utf8');
+    const totals = new Set(rows.map((r) => r.total));
+    for (const n of amountsIn(gift)) assert(totals.has(n), `gift.html: quotes ${money(n)}, which is not a plan's year total`);
+    for (const r of rows) {
+      assert(new RegExp('\\b' + r.total + '\\b').test(gift), `gift.html: missing the ${r.name}, ${SIZE_LABEL[r.size]} year total ${money(r.total)}`);
+    }
+    console.log('ok   gift page prices');
   }
 
   const agreement = fs.readFileSync(path.join(DOCS, AGREEMENT), 'utf8');

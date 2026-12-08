@@ -1,0 +1,30 @@
+/* The gift card: used for the announcement on the gift page and for the
+   certificate the office makes. One design, two labels. */
+.gift-card {
+  --gc-navy: #003b64; --gc-navy-dark: #00263f; --gc-yellow: #fcaf17; --gc-gray: #dfe5ee;
+  background: #ffffff; color: var(--gc-navy); border-radius: 14px; overflow: hidden;
+  font-family: 'Noto Sans', Tahoma, sans-serif; text-align: center;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4); max-width: 640px; margin: 0 auto; width: 100%;
+}
+.gift-card .gc-top { background: var(--gc-navy); padding: 22px 20px 18px; border-bottom: 6px solid var(--gc-yellow); }
+.gift-card .gc-top img { display: block; margin: 0 auto; width: 190px; max-width: 60%; height: auto; }
+.gift-card .gc-kind { margin: 12px 0 0; font-family: 'Barlow', Tahoma, sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gc-yellow); }
+.gift-card .gc-body { padding: 26px 24px 22px; }
+.gift-card .gc-lead { margin: 0; font-family: 'Barlow', Tahoma, sans-serif; font-style: italic; font-weight: 500; font-size: 1.25rem; color: var(--gc-navy); }
+.gift-card .gc-plan { margin: 2px 0 0; font-family: 'Barlow', Tahoma, sans-serif; font-weight: 700; font-size: 2.1rem; line-height: 1.05; text-transform: uppercase; color: var(--gc-navy); }
+.gift-card .gc-plan span { color: #0075aa; }
+.gift-card .gc-who { margin: 20px auto 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; max-width: 420px; text-align: left; align-items: baseline; }
+.gift-card .gc-who dt { font-family: 'Barlow', Tahoma, sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #0075aa; margin: 0; }
+.gift-card .gc-who dd { margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--gc-navy); overflow-wrap: anywhere; border-bottom: 1px solid var(--gc-gray); padding-bottom: 3px; }
+.gift-card .gc-message { margin: 18px auto 0; max-width: 44ch; font-size: 1rem; line-height: 1.5; color: var(--gc-navy); overflow-wrap: anywhere; font-style: italic; }
+.gift-card .gc-includes { margin: 18px 0 0; font-size: 0.9rem; line-height: 1.5; color: #4f5b66; }
+.gift-card .gc-foot { background: var(--gc-gray); padding: 12px 20px; font-size: 0.82rem; line-height: 1.45; color: var(--gc-navy-dark); }
+
+@media print {
+  @page { margin: 0.5in; }
+  body.printing-card { background: #ffffff !important; }
+  body.printing-card > *:not(.print-root), body.printing-card .no-print { display: none !important; }
+  body.printing-card .print-root { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  body.printing-card .print-root > *:not(.print-keep) { display: none !important; }
+  .gift-card { box-shadow: none; border: 1.5pt solid #003b64; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

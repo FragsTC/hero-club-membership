@@ -1,0 +1,163 @@
+// Page test: the gift page takes an order, and the certificate maker makes a certificate.
+// Run: node tests/gift.e2e.js
+const assert = require('node:assert');
+const { chromium } = require('playwright');
+const { serve } = require('./serve');
+
+async function open(browser, origin, opts = {}) {
+  const ctx = await browser.newContext({ viewport: { width: 400, height: 850 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  const state = { posts: [], errors: [] };
+  page.on('pageerror', (e) => state.errors.push(e.message));
+  await page.route('**/*', (route) => {
+    const req = route.request();
+    if (req.method() !== 'POST') return route.continue();
+    state.posts.push(new URLSearchParams(req.postData()));
+    return opts.failPost ? route.abort() : route.fulfill({ status: 200, body: 'ok' });
+  });
+  await page.goto(origin + '/gift.html');
+  return { ctx, page, state };
+}
+
+async function fill(page, over = {}) {
+  const v = Object.assign({ size: 's', plan: 'silver', recName: 'Sam Parent', recAddress: '9 Oak Hollow Ct', recCity: 'Durham', recState: 'nc',
+    recZip: '27701', recContact: '919-555-0199', buyName: 'Pat Buyer', buyPhone: '(919) 555-0100', buyEmail: 'pat@example.com',
+    giftMessage: 'Merry Christmas, Mom!', giftNotes: 'Call me first', agree: true }, over);
+  if (v.size) await page.check('input[name="size-choice"][value="' + v.size + '"]', { force: true });
+  if (v.plan) await page.check('input[name="plan-choice"][value="' + v.plan + '"]', { force: true });
+  for (const id of ['recName', 'recAddress', 'recCity', 'recState', 'recZip', 'recContact', 'buyName', 'buyPhone', 'buyEmail', 'giftMessage', 'giftNotes']) {
+    await page.fill('#' + id, v[id]);
+  }
+  if (v.agree) await page.check('#agree', { force: true });
+}
+
+(async () => {
+  const server = await serve();
+  const browser = await chromium.launch();
+  try {
+    // Prices follow the home size.
+    let { ctx, page, state } = await open(browser, server.origin);
+    const prices = async () => (await page.locator('.plan-price').allInnerTexts()).map((t) => t.trim());
+    await page.check('input[name="size-choice"][value="s"]', { force: true });
+    assert.deepStrictEqual(await prices(), ['$718', '$1,068', '$1,668']);
+    await page.check('input[name="size-choice"][value="m"]', { force: true });
+    assert.deepStrictEqual(await prices(), ['$948', '$1,428', '$2,268']);
+    await page.check('input[name="size-choice"][value="l"]', { force: true });
+    for (const t of await prices()) assert.doesNotMatch(t, /\$/, 'no price is shown for a home over 3,500 sq ft');
+    assert.match(await page.locator('#sizeNote').innerText(), /call you with a price/i);
+    assert.strictEqual(await page.inputValue('#deliverOn'), '2026-12-25', 'delivery defaults to Christmas Day');
+    console.log('ok   prices follow the home size');
+    await ctx.close();
+
+    // A complete order is posted with every field, and the buyer gets an announcement.
+    ({ ctx, page, state } = await open(browser, server.origin));
+    await fill(page);
+    await page.click('#btnSend');
+    await page.waitForSelector('#done:not([hidden])');
+    assert.strictEqual(state.posts.length, 1);
+    const p = state.posts[0];
+    const want = { 'form-name': 'hero-club-gift', plan: 'Silver', 'home-size': 'up to 2,500 sq ft', price: '$1,068 one-time',
+      'buyer-name': 'Pat Buyer', 'buyer-phone': '(919) 555-0100', 'buyer-email': 'pat@example.com', 'recipient-name': 'Sam Parent',
+      'recipient-contact': '919-555-0199', address: '9 Oak Hollow Ct', city: 'Durham', state: 'NC', zip: '27701',
+      'deliver-on': '2026-12-25', 'gift-message': 'Merry Christmas, Mom!', notes: 'Call me first' };
+    for (const k of Object.keys(want)) assert.strictEqual(p.get(k), want[k], k);
+    assert.strictEqual(await page.locator('#giftForm').isHidden(), true);
+    const card = await page.locator('#announcement').innerText();
+    for (const t of ['Sam Parent', 'Pat Buyer', 'Silver', 'Merry Christmas, Mom!']) assert.ok(card.toLowerCase().includes(t.toLowerCase()), 'announcement shows ' + t);
+    assert.match(await page.locator('#done').innerText(), /invoice/i);
+    assert.deepStrictEqual(state.errors, []);
+    console.log('ok   a complete order is sent and announced');
+    await ctx.close();
+
+    // The non-refundable box must be ticked.
+    ({ ctx, page, state } = await open(browser, server.origin));
+    await fill(page, { agree: false });
+    await page.click('#btnSend');
+    await page.waitForSelector('#formError:not([hidden])');
+    assert.strictEqual(state.posts.length, 0, 'nothing is sent without the tick');
+    assert.match(await page.locator('#formError').innerText(), /non-refundable/i);
+    assert.match(await page.locator('#terms').innerText(), /non-refundable/i);
+    assert.match(await page.locator('#terms').innerText(), /never expires?/i);
+    console.log('ok   the non-refundable box is required');
+    await ctx.close();
+
+    // A missing field stops the order and is pointed out.
+    ({ ctx, page, state } = await open(browser, server.origin));
+    await fill(page, { recAddress: '', buyEmail: 'not-an-email' });
+    await page.click('#btnSend');
+    await page.waitForSelector('#formError:not([hidden])');
+    assert.strictEqual(state.posts.length, 0);
+    assert.strictEqual(await page.getAttribute('#recAddress', 'aria-invalid'), 'true');
+    assert.strictEqual(await page.getAttribute('#buyEmail', 'aria-invalid'), 'true');
+    assert.strictEqual(await page.evaluate(() => document.activeElement.id), 'recAddress', 'focus goes to the first problem');
+    await page.fill('#recAddress', '9 Oak Hollow Ct'); await page.fill('#buyEmail', 'pat@example.com');
+    ({ ctx, page, state } = { ctx, page, state });
+    await page.click('#btnSend');
+    await page.waitForSelector('#done:not([hidden])');
+    assert.strictEqual(state.posts.length, 1, 'it sends once the problems are fixed');
+    console.log('ok   missing details stop the order');
+    await ctx.close();
+
+    // No plan or size chosen.
+    ({ ctx, page, state } = await open(browser, server.origin));
+    await fill(page, { size: null, plan: null });
+    await page.click('#btnSend');
+    await page.waitForSelector('#formError:not([hidden])');
+    assert.strictEqual(state.posts.length, 0);
+    console.log('ok   a plan and home size are required');
+    await ctx.close();
+
+    // A home over 3,500 sq ft still orders, with the price to be quoted.
+    ({ ctx, page, state } = await open(browser, server.origin));
+    await fill(page, { size: 'l', plan: 'gold' });
+    await page.click('#btnSend');
+    await page.waitForSelector('#done:not([hidden])');
+    assert.strictEqual(state.posts[0].get('home-size'), 'over 3,500 sq ft');
+    assert.strictEqual(state.posts[0].get('price'), 'To be quoted');
+    assert.strictEqual(state.posts[0].get('plan'), 'Gold');
+    console.log('ok   a large home orders with the price to be quoted');
+    await ctx.close();
+
+    // The order cannot be sent: the buyer is told and keeps what they typed.
+    ({ ctx, page, state } = await open(browser, server.origin, { failPost: true }));
+    await fill(page);
+    await page.click('#btnSend');
+    await page.waitForSelector('#formError:not([hidden])');
+    assert.match(await page.locator('#formError').innerText(), /919-746-4485/);
+    assert.strictEqual(await page.locator('#done').isHidden(), true);
+    assert.strictEqual(await page.inputValue('#recName'), 'Sam Parent');
+    assert.strictEqual(await page.locator('#btnSend').isDisabled(), false, 'the button works again');
+    console.log('ok   a failed send keeps the order and says what to do');
+    await ctx.close();
+
+    // Markup and very long text are shown as text and do not break the card.
+    ({ ctx, page, state } = await open(browser, server.origin));
+    await fill(page, { recName: '<img src=x onerror=alert(1)>', giftMessage: 'W'.repeat(300) });
+    await page.click('#btnSend');
+    await page.waitForSelector('#done:not([hidden])');
+    assert.strictEqual(await page.locator('#announcement img[src="x"]').count(), 0);
+    assert.ok((await page.locator('#announcement').innerText()).includes('<img src=x'));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scrolling');
+    assert.deepStrictEqual(state.errors, []);
+    console.log('ok   typed text is never treated as markup');
+    await ctx.close();
+
+    // Certificate maker.
+    const ctx2 = await browser.newContext({ viewport: { width: 1100, height: 900 }, serviceWorkers: 'block' });
+    const cert = await ctx2.newPage();
+    const errs = []; cert.on('pageerror', (e) => errs.push(e.message));
+    await cert.goto(server.origin + '/gift-certificate.html');
+    assert.strictEqual(await cert.locator('meta[name="robots"]').getAttribute('content'), 'noindex, nofollow');
+    await cert.fill('#certTo', 'Sam Parent'); await cert.fill('#certFrom', 'Pat <b>Buyer</b>');
+    await cert.selectOption('#certPlan', 'gold'); await cert.fill('#certMessage', 'Enjoy a year of a cared-for home.');
+    const text = await cert.locator('#certificate').innerText();
+    for (const t of ['Sam Parent', 'Pat <b>Buyer</b>', 'Gold', 'Enjoy a year of a cared-for home.', 'Gift Certificate']) assert.ok(text.toLowerCase().includes(t.toLowerCase()), 'certificate shows ' + t);
+    assert.strictEqual(await cert.locator('#certificate b').count(), 0, 'typed markup stays text');
+    assert.deepStrictEqual(errs, []);
+    console.log('ok   certificate maker');
+    await ctx2.close();
+  } finally {
+    await browser.close();
+    server.close();
+  }
+})().catch((err) => { console.error('FAILED: ' + err.message); process.exit(1); });

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Give the Hero Club | Window Hero</title>
+<meta name="description" content="Give a year of home care from Window Hero. A Hero Club gift membership covers gutters, house washing and windows, scheduled for them.">
+<meta name="theme-color" content="#00111d">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="gift-cert.css">
+<style>
+  @font-face { font-family: 'Barlow'; src: url('fonts/barlow-latin-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Barlow'; src: url('fonts/barlow-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Barlow'; src: url('fonts/barlow-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Noto Sans'; src: url('fonts/noto-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Noto Sans'; src: url('fonts/noto-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  /* Window Hero tokens, as in DESIGN.md and index.html */
+  :root {
+    --brave-navy: #003b64; --perfect-day-yellow: #fcaf17; --mighty-gray: #dfe5ee; --white: #ffffff;
+    --navy-dark: #00263f; --ink: #00111d; --surface: #001d31; --field: #00172a; --line: #6f8ba3; --text-2: #dfe5ee; --text-3: #9db3c7;
+    --error: #ffb4a6;
+    --font-display: 'Barlow', Tahoma, sans-serif; --font-body: 'Noto Sans', Tahoma, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--ink); color: var(--white); font: 16px/1.5 var(--font-body); }
+  main { max-width: 640px; margin: 0 auto; padding: 28px max(18px, env(safe-area-inset-right)) 72px max(18px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 22px; }
+  .logo { width: 170px; height: auto; display: block; }
+  h1, h2 { font-family: var(--font-display); line-height: 1.08; margin: 0; text-wrap: balance; }
+  h1 { font-size: 2.6rem; font-weight: 700; text-transform: uppercase; }
+  h1 em { display: block; font-weight: 500; font-style: italic; text-transform: none; font-size: 1.6rem; color: var(--perfect-day-yellow); }
+  h2 { font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+  p { margin: 0; color: var(--text-2); }
+  .lede { font-size: 1.0625rem; }
+  .muted { color: var(--text-3); font-size: 0.9375rem; }
+  a { color: var(--perfect-day-yellow); text-underline-offset: 2px; }
+  ul.ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); }
+  ul.ticks li { padding-left: 26px; position: relative; }
+  ul.ticks li::before { content: '\2713'; position: absolute; left: 0; color: var(--perfect-day-yellow); font-weight: 700; }
+  .card { background: var(--surface); border-radius: 24px; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; border: 0; margin: 0; }
+  fieldset.card { min-inline-size: 0; }
+  legend { padding: 0; float: left; width: 100%; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; line-height: 1.1; margin-bottom: 14px; }
+  legend + * { clear: both; }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .seg label, .plans label { cursor: pointer; }
+  .seg input, .plans input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg span { display: block; text-align: center; padding: 12px 6px; border-radius: 14px; border: 1.5px solid var(--line); font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+  .seg small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.75rem; color: var(--text-3); }
+  .seg input:checked + span, .plans input:checked + .plan { border-color: var(--perfect-day-yellow); background: #002a47; box-shadow: inset 0 0 0 1px var(--perfect-day-yellow); }
+  .seg input:focus-visible + span, .plans input:focus-visible + .plan, a:focus-visible, button:focus-visible, .field:focus-visible, #agree:focus-visible { outline: 3px solid var(--perfect-day-yellow); outline-offset: 2px; }
+  .plans { display: flex; flex-direction: column; gap: 10px; }
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--line); }
+  .plan-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; }
+  .plan-price { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--perfect-day-yellow); text-align: right; font-variant-numeric: tabular-nums; }
+  .plan-price.is-text { font-size: 0.9rem; font-weight: 600; color: var(--text-2); max-width: 11ch; }
+  .plan-what { grid-column: 1 / -1; font-size: 0.9rem; color: var(--text-2); }
+  .fields { display: flex; flex-direction: column; gap: 14px; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .group { display: flex; flex-direction: column; gap: 6px; flex: 1 1 100%; min-width: 0; }
+  .group.half { flex: 1 1 110px; }
+  .group > label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-2); }
+  .optional { font-weight: 400; color: var(--text-3); text-transform: none; letter-spacing: 0; }
+  .field { font: 1rem var(--font-body); color: var(--white); background: var(--field); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; min-width: 0; }
+  textarea.field { min-height: 5.5em; resize: vertical; line-height: 1.45; }
+  .field[aria-invalid="true"] { border-color: var(--error); }
+  .hint { font-size: 0.875rem; color: var(--text-3); }
+  .terms { background: #002a47; border-left: 5px solid var(--perfect-day-yellow); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .terms p { color: var(--white); }
+  .agree { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; cursor: pointer; }
+  #agree { width: 24px; height: 24px; flex: none; margin: 1px 0 0; accent-color: var(--perfect-day-yellow); }
+  .error { background: #3a1410; border: 1.5px solid var(--error); border-radius: 14px; padding: 12px 14px; color: #ffffff; }
+  .btn { width: 100%; min-height: 60px; padding: 12px 24px; background: var(--perfect-day-yellow); color: var(--navy-dark); border: 0; border-radius: 999px;
+    font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; cursor: pointer; }
+  .btn:disabled { opacity: 0.6; cursor: default; }
+  .btn.second { background: transparent; color: var(--white); border: 1.5px solid var(--line); min-height: 52px; }
+  ol.next { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; color: var(--text-2); }
+</style>
+</head>
+<body>
+<main class="print-root">
+  <img class="logo" src="icons/window-hero-logo-white.png" alt="Window Hero" width="170">
+  <header>
+    <h1><em>Give a year of</em> a home, handled</h1>
+  </header>
+  <p class="lede" id="intro">A Hero Club gift membership is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill.</p>
+
+  <form id="giftForm" name="hero-club-gift" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:22px">
+    <input type="hidden" name="form-name" value="hero-club-gift">
+    <!-- Netlify uses this as the notification email subject -->
+    <input type="hidden" name="subject" id="fieldSubject" data-remove-prefix value="New Hero Club gift order">
+    <input type="hidden" name="plan" id="fieldPlan">
+    <input type="hidden" name="home-size" id="fieldHomeSize">
+    <input type="hidden" name="price" id="fieldPrice">
+    <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+    <fieldset class="card" id="sizeCard">
+      <legend>How big is their home?</legend>
+      <div class="seg" id="segSize">
+        <label><input type="radio" name="size-choice" value="s"><span>Up to 2,500<small>sq ft</small></span></label>
+        <label><input type="radio" name="size-choice" value="m"><span>2,501 to 3,500<small>sq ft</small></span></label>
+        <label><input type="radio" name="size-choice" value="l"><span>Over 3,500<small>sq ft</small></span></label>
+      </div>
+      <p class="hint" id="sizeNote">Not sure? Pick your best guess. We confirm the size with them before the first visit.</p>
+    </fieldset>
+
+    <fieldset class="card" id="planCard">
+      <legend>Choose their plan</legend>
+      <div class="plans" id="plans"></div>
+      <p class="hint">One payment covers the whole year. Every plan includes scheduling, reminders, a photo summary after each visit and our 7-day make-it-right guarantee.</p>
+    </fieldset>
+
+    <section class="card" aria-labelledby="hFor">
+      <h2 id="hFor">Who is it for?</h2>
+      <div class="fields">
+        <div class="group"><label for="recName">Their name</label>
+          <input class="field" id="recName" name="recipient-name" type="text" maxlength="80" autocomplete="off" autocapitalize="words" aria-required="true"></div>
+        <div class="group"><label for="recAddress">Their home's street address</label>
+          <input class="field" id="recAddress" name="address" type="text" maxlength="150" autocomplete="off" autocapitalize="words" aria-required="true"></div>
+        <div class="group"><label for="recCity">City</label>
+          <input class="field" id="recCity" name="city" type="text" maxlength="80" autocomplete="off" autocapitalize="words" aria-required="true"></div>
+        <div class="row">
+          <div class="group half"><label for="recState">State</label>
+            <input class="field" id="recState" name="state" type="text" maxlength="2" autocomplete="off" autocapitalize="characters" value="NC" aria-required="true"></div>
+          <div class="group half"><label for="recZip">ZIP <span class="optional">(optional)</span></label>
+            <input class="field" id="recZip" name="zip" type="text" maxlength="10" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <div class="group"><label for="recContact">Their phone or email <span class="optional">(optional)</span></label>
+          <input class="field" id="recContact" name="recipient-contact" type="text" maxlength="120" autocomplete="off" aria-describedby="recHint">
+          <span class="hint" id="recHint">We will not contact them before the delivery date you choose below.</span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="hFrom">
+      <h2 id="hFrom">From you</h2>
+      <div class="fields">
+        <div class="group"><label for="buyName">Your name</label>
+          <input class="field" id="buyName" name="buyer-name" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-required="true"></div>
+        <div class="group"><label for="buyPhone">Your phone</label>
+          <input class="field" id="buyPhone" name="buyer-phone" type="tel" inputmode="tel" maxlength="25" autocomplete="tel" aria-required="true"></div>
+        <div class="group"><label for="buyEmail">Your email</label>
+          <input class="field" id="buyEmail" name="buyer-email" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="none" aria-required="true" aria-describedby="emailHint">
+          <span class="hint" id="emailHint">Your invoice and the gift certificate are sent here.</span></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="hWhen">
+      <h2 id="hWhen">Delivery</h2>
+      <div class="fields">
+        <div class="group"><label for="deliverOn">Give it on</label>
+          <input class="field" id="deliverOn" name="deliver-on" type="date" aria-required="true" aria-describedby="whenHint">
+          <span class="hint" id="whenHint">We keep it a surprise until this date. After it, we welcome them and book their first visit.</span></div>
+        <div class="group"><label for="giftMessage">A message for the card <span class="optional">(optional)</span></label>
+          <textarea class="field" id="giftMessage" name="gift-message" maxlength="200" placeholder="Merry Christmas! Enjoy a year of a cared-for home."></textarea></div>
+        <div class="group"><label for="giftNotes">Anything we should know? <span class="optional">(optional)</span></label>
+          <textarea class="field" id="giftNotes" name="notes" maxlength="400"></textarea></div>
+      </div>
+      <p class="hint" id="orderBy">Order by Tuesday, December 22 to have the certificate in hand before Christmas. Ordering later? You can print a gift announcement the moment you order.</p>
+    </section>
+
+    <section class="card" aria-labelledby="hTerms">
+      <h2 id="hTerms">Before you order</h2>
+      <div class="terms" id="terms">
+        <p><strong>Gift memberships are non-refundable.</strong></p>
+        <p>A gift never expires, and it can be moved to another home we service, including your own. We confirm we can service the home before we send your invoice, so you never pay for a home we cannot do.</p>
+      </div>
+      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span>I understand that a gift membership is non-refundable.</span></label>
+      <p class="error" id="formError" role="alert" tabindex="-1" hidden></p>
+      <button type="submit" class="btn" id="btnSend">Send my gift order</button>
+      <p class="hint">Nothing is charged today. We email your invoice within one business day, and your certificate as soon as it is paid.</p>
+    </section>
+  </form>
+
+  <section class="card print-keep" id="done" aria-labelledby="hDone" hidden>
+    <h2 id="hDone" class="no-print" tabindex="-1">Your gift order is in</h2>
+    <ol class="next no-print">
+      <li>We check that we can service the home, then email your invoice within one business day.</li>
+      <li>As soon as it is paid, we email you the official gift certificate.</li>
+      <li>On the delivery date, we welcome them and book their first visit.</li>
+    </ol>
+    <p class="no-print">Need something to hand over today? Print this announcement.</p>
+    <div id="announcement"></div>
+    <button type="button" class="btn second no-print" id="btnPrint">Print the announcement</button>
+  </section>
+</main>
+
+<script src="gift-cert.js"></script>
+<script>
+// One-time gift prices: the plan's down payment plus 12 monthly charges, from
+// TIERS in index.html. scripts/check-agreement.js fails if these drift.
+var GIFT = {
+  bronze: { name: 'Bronze', s: 718, m: 948, what: '2 gutter cleanings, 1 house wash, 1 exterior window cleaning' },
+  silver: { name: 'Silver', s: 1068, m: 1428, what: '3 gutter cleanings, 1 house wash, 1 inside-and-outside window cleaning, 1 exterior window cleaning' },
+  gold:   { name: 'Gold',   s: 1668, m: 2268, what: '4 gutter cleanings, 2 house washes, 2 inside-and-outside window cleanings, 2 exterior window cleanings' }
+};
+var SIZES = { s: 'up to 2,500 sq ft', m: '2,501 to 3,500 sq ft', l: 'over 3,500 sq ft' };
+var PHONE = '919-746-4485';
+var SEND_TIMEOUT_MS = 10000;
+
+function $(id) { return document.getElementById(id); }
+function val(id) { return $(id).value.replace(/\s+/g, ' ').trim(); }
+function money(n) { return '$' + n.toLocaleString('en-US'); }
+function picked(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+
+var form = $('giftForm'), sending = false;
+
+// Plan cards
+(function buildPlans() {
+  ['bronze', 'silver', 'gold'].forEach(function(id) {
+    var label = document.createElement('label');
+    var input = document.createElement('input'); input.type = 'radio'; input.name = 'plan-choice'; input.value = id;
+    var box = document.createElement('span'); box.className = 'plan';
+    var name = document.createElement('span'); name.className = 'plan-name'; name.textContent = GIFT[id].name;
+    var price = document.createElement('span'); price.className = 'plan-price'; price.id = 'price-' + id;
+    var what = document.createElement('span'); what.className = 'plan-what'; what.textContent = GIFT[id].what;
+    box.appendChild(name); box.appendChild(price); box.appendChild(what);
+    label.appendChild(input); label.appendChild(box);
+    $('plans').appendChild(label);
+  });
+})();
+
+function showPrices() {
+  var size = picked('size-choice');
+  ['bronze', 'silver', 'gold'].forEach(function(id) {
+    var p = $('price-' + id), n = GIFT[id][size];
+    p.classList.toggle('is-text', !n);
+    p.textContent = n ? money(n) : (size === 'l' ? "We'll call with a price" : 'Choose a home size');
+  });
+  $('sizeNote').textContent = size === 'l'
+    ? 'Homes over 3,500 sq ft get a plan built for them. Send your order and we will call you with a price before anything is invoiced.'
+    : 'Not sure? Pick your best guess. We confirm the size with them before the first visit.';
+}
+document.querySelectorAll('input[name="size-choice"]').forEach(function(r) { r.addEventListener('change', showPrices); });
+showPrices();
+
+// Delivery date: Christmas Day while it is still ahead, otherwise today.
+(function setDates() {
+  var today = isoDate(new Date()), xmas = '2026-12-25';
+  $('deliverOn').min = today;
+  $('deliverOn').value = today <= xmas ? xmas : today;
+  if (today > '2026-12-22') $('orderBy').hidden = true;
+})();
+
+var REQUIRED = [
+  ['recName', 'their name'], ['recAddress', "their home's street address"], ['recCity', 'their city'],
+  ['recState', 'their state, like NC', function(v) { return /^[A-Za-z]{2}$/.test(v); }],
+  ['buyName', 'your name'],
+  ['buyPhone', 'your phone number with area code', function(v) { var d = v.replace(/\D/g, ''); return d.length >= 10 && d.length <= 15; }],
+  ['buyEmail', 'your email address', function(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
+  ['deliverOn', 'a delivery date', function(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v); }]
+];
+
+function showError(text, focusEl) {
+  var e = $('formError'); e.textContent = text; e.hidden = false;
+  (focusEl || e).focus({ preventScroll: true });
+  (focusEl || e).scrollIntoView({ block: 'center' });
+}
+
+// Returns the list of problems and marks the fields.
+function problems() {
+  var out = [], first = null;
+  if (!picked('size-choice')) { out.push('the size of their home'); first = first || document.querySelector('input[name="size-choice"]'); }
+  if (!picked('plan-choice')) { out.push('a plan'); first = first || document.querySelector('input[name="plan-choice"]'); }
+  REQUIRED.forEach(function(f) {
+    var el = $(f[0]), v = val(f[0]), ok = v !== '' && (!f[2] || f[2](v));
+    if (ok) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); out.push(f[1]); first = first || el; }
+  });
+  return { list: out, first: first };
+}
+
+function send() {
+  var body = new URLSearchParams(new FormData(form)).toString();
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = setTimeout(function() { if (ctrl) ctrl.abort(); }, SEND_TIMEOUT_MS);
+  return fetch(window.location.pathname, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body, signal: ctrl ? ctrl.signal : undefined })
+    .then(function(res) { clearTimeout(timer); if (!res.ok) throw new Error('HTTP ' + res.status); },
+          function(err) { clearTimeout(timer); throw err; });
+}
+
+function setSending(on) { sending = on; $('btnSend').disabled = on; $('btnSend').textContent = on ? 'Sending…' : 'Send my gift order'; }
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (sending) return;
+  $('formError').hidden = true;
+  var p = problems();
+  if (p.list.length) { showError('Please add ' + p.list.join(', ') + '.', p.first); return; }
+  if (!$('agree').checked) { showError('Please tick the box to confirm you understand a gift membership is non-refundable.', $('agree')); return; }
+
+  var size = picked('size-choice'), plan = GIFT[picked('plan-choice')], price = plan[size];
+  $('recState').value = val('recState').toUpperCase();
+  $('fieldPlan').value = plan.name;
+  $('fieldHomeSize').value = SIZES[size];
+  $('fieldPrice').value = price ? money(price) + ' one-time' : 'To be quoted';
+  $('fieldSubject').value = 'New Hero Club gift order: ' + plan.name + ' for ' + val('recName') + ' (from ' + val('buyName') + ')';
+
+  setSending(true);
+  send().then(function() {
+    setSending(false);
+    HeroGift.render($('announcement'), { to: val('recName'), from: val('buyName'), plan: picked('plan-choice'), message: val('giftMessage'), kind: 'announcement' });
+    form.hidden = true; $('intro').hidden = true;
+    $('done').hidden = false;
+    window.scrollTo(0, 0);
+    $('hDone').focus({ preventScroll: true });
+  }, function() {
+    setSending(false);
+    showError("We couldn't send your order just now. Your details are still here: please try again, or call or text us at " + PHONE + ' and we will take it by phone.');
+  });
+});
+
+$('btnPrint').addEventListener('click', function() {
+  document.body.classList.add('printing-card');
+  window.print();
+});
+window.addEventListener('afterprint', function() { document.body.classList.remove('printing-card'); });
+</script>
+</body>
+</html>
