@@ -38,10 +38,7 @@
   ul.ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); }
   ul.ticks li { padding-left: 26px; position: relative; }
   ul.ticks li::before { content: '\2713'; position: absolute; left: 0; color: var(--perfect-day-yellow); font-weight: 700; }
-  .card { background: var(--surface); border-radius: 24px; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; border: 0; margin: 0; }
-  fieldset.card { min-inline-size: 0; }
-  legend { padding: 0; float: left; width: 100%; font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; line-height: 1.1; margin-bottom: 14px; }
-  legend + * { clear: both; }
+  .card { background: var(--surface); border-radius: 24px; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .seg label, .plans label { cursor: pointer; }
   .seg input, .plans input { position: absolute; opacity: 0; pointer-events: none; }
@@ -123,21 +120,21 @@
     <input type="hidden" name="price" id="fieldPrice">
     <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
-    <fieldset class="card" id="sizeCard">
-      <legend><span class="step">Step 1 of 6</span>How big is their home?</legend>
-      <div class="seg" id="segSize">
+    <section class="card" id="sizeCard" aria-labelledby="hSize">
+      <h2 id="hSize"><span class="step">Step 1 of 6</span>How big is their home?</h2>
+      <div class="seg" id="segSize" role="radiogroup" aria-labelledby="hSize">
         <label><input type="radio" name="size-choice" value="s"><span>Up to 2,500<small>sq ft</small></span></label>
         <label><input type="radio" name="size-choice" value="m"><span>2,501 to 3,500<small>sq ft</small></span></label>
         <label><input type="radio" name="size-choice" value="l"><span>Over 3,500<small>sq ft</small></span></label>
       </div>
       <p class="hint" id="sizeNote">Not sure? Pick your best guess. We confirm the size with them before the first visit.</p>
-    </fieldset>
+    </section>
 
-    <fieldset class="card" id="planCard">
-      <legend><span class="step">Step 2 of 6</span>Choose their plan</legend>
-      <div class="plans" id="plans"></div>
+    <section class="card" id="planCard" aria-labelledby="hPlan">
+      <h2 id="hPlan"><span class="step">Step 2 of 6</span>Choose their plan</h2>
+      <div class="plans" id="plans" role="radiogroup" aria-labelledby="hPlan"></div>
       <p class="hint">One payment covers the whole year. Every plan includes priority scheduling, reminders, a photo summary after each visit and our 7-day make-it-right guarantee.</p>
-    </fieldset>
+    </section>
 
     <section class="card" aria-labelledby="hFor">
       <h2 id="hFor"><span class="step">Step 3 of 6</span>Who is it for?</h2>
