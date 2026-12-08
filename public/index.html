@@ -322,7 +322,12 @@
   .stage-cap { display: block; font-family: var(--font-display); font-weight: 600; font-style: italic; font-size: 1.0625rem; color: var(--mighty-gray); min-height: 1.3em; }
   .stage-num { display: block; font-family: var(--font-display); font-weight: 800; font-size: 3.75rem; line-height: 1; letter-spacing: -0.01em; color: var(--white); font-variant-numeric: tabular-nums; }
   .stage-num small { font-size: 0.3em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mighty-gray); margin-left: 8px; }
-  .stage:not(.has-size) .stage-num { font-size: 1.75rem; line-height: 2.1; font-weight: 600; text-transform: uppercase; color: var(--text-2); }
+  .stage:not(.has-size) .stage-read { min-height: 0; padding: 4px 0 2px; }
+  .stage:not(.has-size) .stage-cap, .stage:not(.has-size) .stage-from { display: none; }
+  .stage:not(.has-size) .stage-num { font-size: 1.375rem; line-height: 1.3; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; color: var(--mighty-gray); }
+  .stage:not(.has-size) .stage-num::after { content: ''; display: block; width: 10px; height: 10px; margin: 8px auto 0; border-right: 2.5px solid var(--perfect-day-yellow); border-bottom: 2.5px solid var(--perfect-day-yellow); transform: rotate(45deg); animation: nudge-down 1.6s ease-in-out infinite; }
+  @keyframes nudge-down { 0%, 100% { transform: translateY(0) rotate(45deg); } 50% { transform: translateY(5px) rotate(45deg); } }
+  @media (prefers-reduced-motion: reduce) { .stage:not(.has-size) .stage-num::after { animation: none; } }
   .stage-from { display: block; margin-top: 8px; font-size: 1rem; color: var(--text-2); min-height: 1.5em; }
   .stage-from b { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; color: var(--perfect-day-yellow); font-variant-numeric: tabular-nums; }
   .stage .seg--size { position: relative; max-width: none; margin: 16px 0 0; padding: 6px; background: rgba(0,17,29,0.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10), inset 0 6px 14px rgba(0,0,0,0.35); }
@@ -332,8 +337,10 @@
   .stage .seg--size.attention { animation: nudge 0.4s; box-shadow: inset 0 0 0 2px var(--error); }
   @keyframes nudge { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
   body[data-step="1"]:not(.size-chosen) #btnNext { background: var(--surface-up); color: var(--text-2); box-shadow: var(--rim); }
-  @media (max-width: 359px) { .stage { padding: 14px 12px 18px; } .stage-num { font-size: 3rem; } .stage .seg--size span { font-size: 0.8125rem; } .stage-art { height: 140px; } }
-  @media (max-height: 700px) and (max-width: 759px) { .stage-art { height: 128px; } .stage-read { min-height: 92px; } .stage-num { font-size: 3rem; } }
+  @media (max-width: 359px) { .stage { padding: 14px 12px 18px; } .stage-num { font-size: 3rem; } .stage .seg--size span { font-size: 0.8125rem; } }
+  /* phones: the house gives up height first, so the size switch always clears the fixed button */
+  @media (max-width: 759px) { .stage-art { height: clamp(112px, calc(100vh - 566px), 230px); height: clamp(112px, calc(100dvh - 566px), 230px); } }
+  @media (max-height: 700px) and (max-width: 759px) { .stage-read { min-height: 92px; } .stage-num { font-size: 3rem; } }
   @media (min-width: 760px) {
     #screen-size { max-width: 620px; }
     .stage { max-width: none; padding: 28px 32px 30px; margin-top: 30px; }
@@ -414,7 +421,9 @@
     padding: 14px 18px calc(var(--lap) + 12px);
   }
   .plan-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,17,29,0) 12%, rgba(0,17,29,0.10) 28%, rgba(0,17,29,0.30) 42%, rgba(0,17,29,0.58) 56%, rgba(0,17,29,0.82) 69%, rgba(0,17,29,0.95) 80%, var(--ink) 90%); }
-  .plan-photo .plan-top { position: relative; z-index: 1; }
+  .plan-photo .plan-top { position: static; }
+  .plan-photo .plan-save { position: relative; z-index: 1; }
+  .plan-photo .plan-tag { position: absolute; top: 12px; left: 12px; z-index: 1; margin: 0; }
   .plan-body { position: relative; z-index: 1; margin-top: -62px; padding: 14px 22px 24px; }
   .plan-body.swap-next { animation: swap-next 0.45s var(--ease-out) both; }
   .plan-body.swap-prev { animation: swap-prev 0.45s var(--ease-out) both; }
@@ -539,8 +548,8 @@
   /* ── DOCK ── */
   .dock {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-    padding: 28px 20px calc(18px + env(safe-area-inset-bottom));
-    background: linear-gradient(180deg, rgba(0,17,29,0) 0%, rgba(0,17,29,0.92) 38%, var(--ink) 100%);
+    padding: 46px 20px calc(18px + env(safe-area-inset-bottom));
+    background: linear-gradient(180deg, rgba(0,17,29,0) 0%, rgba(0,17,29,0.55) 22%, rgba(0,17,29,0.9) 42%, var(--ink) 70%);
     pointer-events: none;
   }
   .dock-inner { max-width: 480px; margin: 0 auto; pointer-events: auto; }
@@ -664,6 +673,8 @@
     .topbar { padding-top: 22px; }
     .topbar-logo { height: 58px; }
     .screen { max-width: 560px; margin: 0 auto; }
+    /* the send button lines up with the form above it */
+    body[data-step="4"]:not(.sent-state) .dock-inner { max-width: 560px; }
     #screen-tier { max-width: none; }
     .screen-title { font-size: 3rem; }
     .reel { --tile: 168px; }
@@ -724,6 +735,41 @@
     .sent-mark path { stroke-dashoffset: 0; }
     .reel-row { animation: none; }
   }
+  /* Desktop: tiles scale with the window so the strip fills it, and the type grows to match */
+  @media (min-width: 1100px) {
+    .reel { --tile: clamp(168px, min(11.5vw, 21vh), 290px); }
+    .reel-row { gap: 20px; margin-bottom: 20px; }
+    :root { --reel-h: min(56vh, 680px); }
+    .landing { max-width: none; padding-top: calc(var(--reel-h) - 168px); }
+    .landing .screen-title { white-space: nowrap; }
+    .landing .screen-sub { padding-bottom: 28px; }
+    .landing-logo { height: clamp(92px, 11vh, 132px); margin-bottom: 22px; }
+    .landing .screen-title { font-size: clamp(3.5rem, 6.6vh, 5rem); }
+    .landing-hook { font-size: clamp(1.375rem, 2.9vh, 2rem); margin-top: 18px; }
+    .landing .screen-sub { font-size: clamp(1rem, 2vh, 1.3125rem); max-width: 36ch; margin-top: 12px; }
+    body.on-landing .dock-inner { max-width: 460px; }
+    body.on-landing #btnNext { min-height: 64px; font-size: 1.125rem; }
+    /* inner screens: type and the house panel step up with the window */
+    .screen:not(.landing) .screen-title { font-size: 3.5rem; }
+    .screen:not(.landing) .screen-sub { font-size: 1.1875rem; max-width: 40ch; }
+    .addon-note { font-size: 1rem; padding: 10px 18px; }
+    .size-chip { font-size: 1rem; }
+    #screen-size { max-width: 780px; }
+    .stage { padding: 30px 40px 36px; }
+    .stage-art { height: clamp(240px, 36vh, 400px); }
+    .stage-num { font-size: 5.5rem; }
+    .stage-cap { font-size: 1.3125rem; }
+    .stage-from { font-size: 1.1875rem; }
+    .stage-from b { font-size: 1.625rem; }
+    .stage .seg--size span { min-height: 60px; font-size: 1.0625rem; }
+    .stage:not(.has-size) .stage-num { font-size: 1.625rem; }
+    .backdrop { height: 460px; }
+    .backdrop::before { background-position: center 42%; filter: blur(1.5px) saturate(1.05); opacity: 0.72; }
+    .backdrop::after { background: linear-gradient(180deg, rgba(0,17,29,0.30), rgba(0,17,29,0.62)); }
+    /* details: frame the photo so the technician sits clear of the form, to its right */
+    body[data-step="4"]:not(.sent-state) .backdrop::before { background-size: 140% auto; background-position: 100% 64%; }
+  }
+
 </style>
 </head>
 <body>
@@ -760,7 +806,7 @@
         </div>
         <div class="stage-read" aria-live="polite">
           <span class="stage-cap" id="stageCap"></span>
-          <span class="stage-num"><span id="stageNum">Choose a size</span><small id="stageUnit" hidden>sq ft</small></span>
+          <span class="stage-num"><span id="stageNum">Tap your size below</span><small id="stageUnit" hidden>sq ft</small></span>
           <span class="stage-from" id="stageFrom"></span>
         </div>
         <span class="visually-hidden" id="sizeLabel">Home size, in square feet</span>
@@ -952,14 +998,14 @@ var TIERS = {
       "2 Gutter Cleanings",
       "1 Exterior Window Cleaning",
       "1 House Washing",
-      "Priority scheduling",
+      "First-in-line scheduling",
       "5% off add-ons"
     ],
     "email": [
       "2 Gutter Cleanings",
       "1 Exterior Window Cleaning",
       "1 House Washing",
-      "Priority scheduling",
+      "First-in-line scheduling",
       "5% off add-ons"
     ]
   },
@@ -987,7 +1033,7 @@ var TIERS = {
       "Skylight Cleaning",
       "Solar Panel Cleaning"
     ],
-    "note": "",
+    "note": "Give your $100 gift certificate whenever you want. Just ask, and we process it within 2 business days.",
     "services": [
       "3 Gutter Cleanings",
       "2 Exterior Window Cleanings",
@@ -995,7 +1041,8 @@ var TIERS = {
       "1 House Washing",
       "Free gutter inspection",
       "Free screen detailing",
-      "Priority scheduling",
+      "$100 gift certificate to give a friend or family member",
+      "First-in-line scheduling",
       "10% off add-ons"
     ],
     "email": [
@@ -1005,7 +1052,8 @@ var TIERS = {
       "1 House Washing",
       "Free gutter inspection",
       "Free screen detailing",
-      "Priority scheduling",
+      "$100 gift certificate to give a friend or family member",
+      "First-in-line scheduling",
       "10% off add-ons"
     ]
   },
@@ -1033,7 +1081,7 @@ var TIERS = {
       "Skylight Cleaning",
       "Solar Panel Cleaning"
     ],
-    "note": "",
+    "note": "Give your $100 gift certificate whenever you want. Just ask, and we process it within 2 business days.",
     "services": [
       "4 Gutter Cleanings",
       "4 Exterior Window Cleanings",
@@ -1041,7 +1089,8 @@ var TIERS = {
       "2 House Washings",
       "Free gutter inspection",
       "Free screen detailing",
-      "Priority scheduling",
+      "$100 gift certificate to give a friend or family member",
+      "First-in-line scheduling",
       "15% off add-ons"
     ],
     "email": [
@@ -1051,7 +1100,8 @@ var TIERS = {
       "2 House Washings",
       "Free gutter inspection",
       "Free screen detailing",
-      "Priority scheduling",
+      "$100 gift certificate to give a friend or family member",
+      "First-in-line scheduling",
       "15% off add-ons"
     ]
   }
@@ -1059,7 +1109,7 @@ var TIERS = {
 var ORDER = ['bronze', 'silver', 'gold'];
 var HOME_SIZES = { s: 'up to 2,500 sq ft', m: '2,501 to 3,500 sq ft', l: 'over 3,500 sq ft' };
 var SIZE_ORDER = ['s', 'm', 'l'];
-var BACKDROPS = { 3: 'photos/bg-addons.jpg', 4: 'photos/bg-details-v2.jpg', sent: 'photos/bg-sent.jpg' };
+var BACKDROPS = { 3: 'photos/bg-addons.jpg', 4: 'photos/bg-details-v3.jpg', sent: 'photos/bg-sent.jpg' };
 function setBackdrop(key) {
   if (BACKDROPS[key]) $('backdrop').style.setProperty('--bd', 'url("' + BACKDROPS[key] + '")');
 }
@@ -1109,7 +1159,13 @@ var ICONS = [
 var TILE_STYLES = ['', 't-yellow', 't-blue', 't-white', '', 't-indigo', 't-gray', ''];
 
 function buildReel() {
-  var reel = $('reel'), rows = 4, perRow = 8;
+  var reel = $('reel'), rows = 4;
+  reel.innerHTML = '';
+  var vw = window.innerWidth, vh = window.innerHeight;
+  var tileW = vw >= 1100 ? Math.max(168, Math.min(0.115 * vw, 0.21 * vh, 290)) : (vw >= 760 ? 168 : 132);
+  // enough tiles that one pass is wider than the screen, so the loop never shows a gap
+  var perRow = Math.max(8, Math.ceil(window.innerWidth / (tileW + 12)) + 2);
+  reel.setAttribute('data-w', window.innerWidth);
   for (var r = 0; r < rows; r++) {
     var row = make('div', 'reel-row');
     // each row is laid out twice so the drift loops without a seam
@@ -1277,7 +1333,7 @@ function markSize(animate) {
   $('stageUnit').hidden = !sz;
   if (!sz) {
     $('stageNum')._tick = ($('stageNum')._tick || 0) + 1;
-    $('stageCap').textContent = ''; $('stageNum').textContent = 'Choose a size'; $('stageFrom').textContent = '';
+    $('stageCap').textContent = ''; $('stageNum').textContent = 'Tap your size below'; $('stageFrom').textContent = '';
     stageShown = { n: 0, p: 0 };
     return;
   }
@@ -1928,6 +1984,13 @@ function startOver() {
 
 $('landingLogo').src = document.querySelector('.topbar-logo').src;
 buildReel();
+(function() {
+  var t = null;
+  window.addEventListener('resize', function() {
+    clearTimeout(t);
+    t = setTimeout(function() { if (Math.abs(window.innerWidth - (+$('reel').getAttribute('data-w') || 0)) > 120) buildReel(); }, 250);
+  });
+})();
 buildCards();
 markSize(false);
 renderPlan(0);

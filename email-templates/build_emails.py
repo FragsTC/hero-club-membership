@@ -213,11 +213,11 @@ def service_complete():
 
     b += card(
         heading("Be The Hero of Your Home!", size=24, mb=14) +
-        p("Join the <strong>Hero Club</strong> and enjoy the convenience of scheduled maintenance, exclusive member savings, and priority scheduling.",
+        p("Join the <strong>Hero Club</strong> and enjoy the convenience of scheduled maintenance, exclusive member savings, and first-in-line scheduling.",
           mb=10, align="center", lh=1.8) +
         p("Plans starting at just $" + str(min(t["price"]["s"][0] for t in load_tiers().values())) + "/month", mb=22, color=NAVY, size=22, align="center").replace(
             '<p style="', '<p style="font-weight:bold; ') +
-        check_rows(["Exclusive Member Discounts", "Priority Scheduling",
+        check_rows(["Exclusive Member Discounts", "First-in-Line Scheduling",
                     "Bronze, Silver &amp; Gold Memberships", "Automatic Service Reminders",
                     "Customized Maintenance Plans", "Annual Price Protection"], NAVY) +
         callout("<strong>Hero Club members receive annual price protection,</strong> meaning your membership pricing is locked in for the year, helping you avoid seasonal price increases while keeping your home looking its best.", top=22) +
@@ -607,7 +607,7 @@ def hero_club_welcome(tier_id):
         b = greeting()
         b += hero("Welcome to the Hero Club!",
                   "Thank you for becoming a " + t["name"] + " member. Your home is now on a plan that keeps it looking its best all year, without you having to call.")
-        note = esc(t["note"]) + "." if t.get("note") else None
+        note = esc(t["note"]).rstrip(".") + "." if t.get("note") else None
         inner = heading("Your " + t["name"] + " Plan", size=24, mb=6)
         inner += p("Over your 12 months, your membership includes:", mb=14, align="center")
         inner += check_rows(included, NAVY, cols=1, pad="4px 0")
@@ -656,7 +656,7 @@ def hero_club_proposal_follow_up():
     b += ticks("What Members Get",
                ["Your gutter, house wash and window visits scheduled for you.",
                 "One monthly price, locked for 12 months.",
-                "Priority scheduling and a member discount on add-ons.",
+                "First-in-line scheduling and a member discount on add-ons.",
                 "If a visit isn&rsquo;t right, we come back and fix it at no charge."])
     b += card(
         heading("Questions First?", align="left", mb=10) +
@@ -1008,7 +1008,7 @@ def hero_club_gift_welcome(tier_id):
                   fillin("GIVER NAME") + " has given you a Hero Club " + t["name"] +
                   " membership from Window Hero: a full year of home care, already paid for.",
                   button("tel:{organization.phone}", "&#128222; Call or Text Us to Get Started", size=18, newtab=False))
-        note = (" " + esc(t["note"]) + ".") if t.get("note") else ""
+        note = (" " + esc(t["note"]).rstrip(".") + ".") if t.get("note") else ""
         b += card(
             heading("Your " + t["name"] + " Plan", size=24, mb=6) +
             p("Over your 12 months, your gift includes:", mb=14, align="center") +
