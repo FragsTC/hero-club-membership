@@ -1,67 +1,110 @@
-// Runs each time Netlify accepts a submission to the "hero-club-lead" form
-// and adds it to the "Hero Club Requests" board on monday.com.
+// Runs each time Netlify accepts a form submission and adds it to the Hero
+// Hub: one item in the "New leads" section of Tim's board.
 //
-// Needs one environment variable on the Netlify project, holding a monday.com
-// API token that can add items to the board. Either name works:
-//   monday_api_key  (the name currently set on the project)
-//   MONDAY_API_TOKEN
+// Two forms are handled:
+//   hero-club-lead   a membership request from the signup page (index.html)
+//   hero-club-gift   a gift membership order from the gift page (gift.html)
 //
-// If the token is missing or monday.com rejects the item, the request is still
+// Needs one environment variable on the Netlify project:
+//   HERO_HUB_INTAKE_KEY   the secret the Hero Hub checks before it adds an item
+//
+// The Hub side is the database function public.hero_club_intake; see
+// docs/hero-hub/ in this repository. The address and publishable key below
+// are public values, the same ones the Hero Hub app itself ships with.
+//
+// If the key is missing or the Hub rejects the item, the request is still
 // safe: it stays in Netlify Forms and the email notification still goes out.
 
-const BOARD_ID = '18440849405';
-const FORM_NAME = 'hero-club-lead';
+const HUB_URL = 'https://nppnaqupnfxxfbnihcoy.supabase.co/rest/v1/rpc/hero_club_intake';
+const HUB_PUBLISHABLE_KEY = 'sb_publishable_peAHpAh9Hcb-6A6jwkc9zQ_tgk7gVAL';
+const LEAD_FORM = 'hero-club-lead';
+const GIFT_FORM = 'hero-club-gift';
+const TIMEOUT_MS = 8000;
 
-// Column ids on the Hero Club Requests board.
-const COL = {
-  status: 'color_mm99q891',
-  plan: 'text_mm99xq3t',
-  homeSize: 'text_mm99fbpn',
-  price: 'text_mm99dgj',
-  addons: 'text_mm99g3m5',
-  phone: 'phone_mm99jstd',
-  email: 'email_mm99vr8c',
-  address: 'text_mm99h8pv',
-  city: 'text_mm993tqv',
-  state: 'text_mm99zyjk',
-  zip: 'text_mm99q1ys',
-  notes: 'long_text_mm99wj3g',
-};
+// The Hub's own limits (hero_club_intake cuts at these too).
+const MAX_TITLE = 200, MAX_CONTACT = 300, MAX_DETAILS = 4000;
 
 const clean = (v) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+const cut = (v, n) => clean(v).slice(0, n);
+const joined = (parts, sep) => parts.filter(Boolean).join(sep);
 
-function buildColumnValues(d) {
-  const values = {
-    [COL.status]: { label: 'New' },
-    [COL.plan]: clean(d.tier),
-    [COL.homeSize]: clean(d['home-size']),
-    [COL.price]: clean(d.price),
-    [COL.addons]: clean(d.addons) || 'None',
-    [COL.address]: clean(d.address),
-    [COL.city]: clean(d.city),
-    [COL.state]: clean(d.state).toUpperCase(),
-    [COL.zip]: clean(d.zip),
-  };
-
-  // monday wants digits only, with an optional leading +
-  let digits = clean(d.phone).replace(/\D/g, '');
-  if (digits.length === 10) digits = '1' + digits;
-  if (digits.length >= 10 && digits.length <= 15) {
-    values[COL.phone] = { phone: '+' + digits, countryShortName: 'US' };
-  }
-
-  const email = clean(d.email);
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-    values[COL.email] = { email, text: email };
-  }
-
-  const notes = String(d.notes == null ? '' : d.notes).trim();
-  if (notes) values[COL.notes] = { text: notes };
-
-  return values;
+function homeLine(d) {
+  const cityState = joined([cut(d.city, 80), joined([cut(d.state, 2).toUpperCase(), cut(d.zip, 10)], ' ')], ', ');
+  return joined([cut(d.address, 150), cityState], ', ');
 }
 
-exports.buildColumnValues = buildColumnValues;
+// The next working day in North Carolina, as YYYY-MM-DD. This is the Due
+// date on the Hub item: requests are called back, and gift invoices sent,
+// within one business day.
+function nextBusinessDay(now) {
+  const local = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(now || new Date());
+  const d = new Date(local + 'T12:00:00Z');
+  do { d.setUTCDate(d.getUTCDate() + 1); } while (d.getUTCDay() === 0 || d.getUTCDay() === 6);
+  return d.toISOString().slice(0, 10);
+}
+
+// A membership request from the signup page.
+function buildLeadItem(d, now) {
+  const name = cut(d.name, 80);
+  const plan = clean(d.tier).split(' (')[0].slice(0, 40);
+  const lines = [
+    'HERO CLUB SIGNUP REQUEST. Call to confirm the plan and price, then send the membership proposal.',
+    'Plan: ' + (cut(d.tier, 60) || 'not chosen'),
+    'Home size: ' + (cut(d['home-size'], 60) || 'not given'),
+    'Price: ' + (cut(d.price, 80) || 'not given'),
+    'Add-ons: ' + (cut(d.addons, 300) || 'None'),
+    'Home: ' + (homeLine(d) || 'not given'),
+  ];
+  const notes = String(d.notes == null ? '' : d.notes).trim().slice(0, 600);
+  if (notes) lines.push('Customer notes: ' + notes.replace(/\s*\n\s*/g, ' / '));
+  return {
+    title: (plan || name ? 'Hero Club: ' + joined([plan, name || 'name not given'], ', ') : 'Hero Club request').slice(0, MAX_TITLE),
+    contact: joined([name, cut(d.phone, 30), cut(d.email, 120)], ', ').slice(0, MAX_CONTACT),
+    details: lines.join('\n').slice(0, MAX_DETAILS),
+    due: nextBusinessDay(now),
+  };
+}
+
+// A gift order. The buyer is the person to contact and invoice; the home is
+// the recipient's. The recipient must not hear about it before the delivery
+// date, so that warning is always the first line.
+function buildGiftItem(d, now) {
+  const buyer = cut(d['buyer-name'], 70), recipient = cut(d['recipient-name'], 70);
+  const plan = cut(d.plan, 40), price = cut(d.price, 80);
+  const date = clean(d['deliver-on']);
+  const dated = /^\d{4}-\d{2}-\d{2}$/.test(date);
+  const contact = cut(d['recipient-contact'], 120);
+  const size = cut(d['home-size'], 60);
+  const lines = [
+    dated ? 'GIFT ORDER. Do not contact the recipient before ' + date + '.'
+          : 'GIFT ORDER. Delivery date not given: ask the buyer before contacting the recipient.',
+    'Next: confirm we can service the home, then send the buyer an invoice' + (price ? ' for ' + price : '') + '.',
+    'For: ' + (recipient || 'name not given') + (contact ? ' (' + contact + ')' : ''),
+    'Their home: ' + (homeLine(d) || 'not given'),
+    'Plan: ' + joined([plan || 'not chosen', size && 'home ' + size], ', '),
+  ];
+  if (dated) lines.push('Deliver on: ' + date);
+  const message = cut(d['gift-message'], 300);
+  if (message) lines.push('Gift message: ' + message);
+  const notes = cut(d.notes, 500);
+  if (notes) lines.push('Buyer notes: ' + notes);
+
+  let title = 'Hero Club gift order';
+  if (buyer || recipient || plan) {
+    title = 'Gift: ' + (plan || 'plan not chosen') + (recipient ? ' for ' + recipient : '') + (buyer ? ' (from ' + buyer + ')' : '');
+  }
+  return {
+    title: title.slice(0, MAX_TITLE),
+    contact: joined([buyer, cut(d['buyer-phone'], 30), cut(d['buyer-email'], 120)], ', ').slice(0, MAX_CONTACT),
+    details: lines.join('\n').slice(0, MAX_DETAILS),
+    due: nextBusinessDay(now),
+  };
+}
+
+exports.buildLeadItem = buildLeadItem;
+exports.buildGiftItem = buildGiftItem;
+exports.nextBusinessDay = nextBusinessDay;
 
 exports.handler = async (event) => {
   let payload;
@@ -71,38 +114,37 @@ exports.handler = async (event) => {
     console.error('Could not read the submission:', err.message);
     return { statusCode: 200, body: 'ignored' };
   }
-  if (!payload || payload.form_name !== FORM_NAME) return { statusCode: 200, body: 'ignored' };
+  const form = payload && payload.form_name;
+  if (form !== LEAD_FORM && form !== GIFT_FORM) return { statusCode: 200, body: 'ignored' };
 
-  const token = (process.env.monday_api_key || process.env.MONDAY_API_TOKEN || '').trim();
-  if (!token) {
-    console.error('No monday.com token is set (monday_api_key), so this request was not added to monday.com.');
-    return { statusCode: 200, body: 'no token' };
+  const key = (process.env.HERO_HUB_INTAKE_KEY || '').trim();
+  if (!key) {
+    console.error('HERO_HUB_INTAKE_KEY is not set, so this ' + form + ' submission was not added to the Hero Hub.');
+    return { statusCode: 200, body: 'no key' };
   }
 
   const d = payload.data || {};
-  const name = clean(d.name) || 'Hero Club request';
-  const query = `mutation ($board: ID!, $name: String!, $cols: JSON!) {
-    create_item(board_id: $board, item_name: $name, column_values: $cols, create_labels_if_missing: true) { id }
-  }`;
-
+  const item = form === GIFT_FORM ? buildGiftItem(d) : buildLeadItem(d);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
-    const res = await fetch('https://api.monday.com/v2', {
+    const res = await fetch(HUB_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: token },
-      body: JSON.stringify({
-        query,
-        variables: { board: BOARD_ID, name, cols: JSON.stringify(buildColumnValues(d)) },
-      }),
+      headers: { 'Content-Type': 'application/json', apikey: HUB_PUBLISHABLE_KEY },
+      body: JSON.stringify({ p_key: key, p_title: item.title, p_contact: item.contact, p_details: item.details, p_due: item.due }),
+      signal: ctrl.signal,
     });
-    const out = await res.json().catch(() => ({}));
-    if (!res.ok || out.errors) {
-      console.error('monday.com did not accept the request:', res.status, JSON.stringify(out.errors || out));
-      return { statusCode: 200, body: 'monday error' };
+    const out = await res.json().catch(() => null);
+    if (!res.ok) {
+      console.error('The Hero Hub did not accept the ' + form + ' submission:', res.status, JSON.stringify(out && (out.message || out)));
+      return { statusCode: 200, body: 'hub error' };
     }
-    console.log('Added to monday.com as item', out.data && out.data.create_item && out.data.create_item.id);
+    console.log('Added to the Hero Hub as item', out);
     return { statusCode: 200, body: 'ok' };
   } catch (err) {
-    console.error('Could not reach monday.com:', err.message);
-    return { statusCode: 200, body: 'monday unreachable' };
+    console.error('Could not reach the Hero Hub:', err.message);
+    return { statusCode: 200, body: 'hub unreachable' };
+  } finally {
+    clearTimeout(timer);
   }
 };
