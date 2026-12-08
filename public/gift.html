@@ -48,8 +48,8 @@
   .lights.pine.strand { margin: 0 -18px -40px; }
   .lights i::before { content: ''; position: absolute; left: -3px; top: var(--y); width: 6px; height: 5px; border-radius: 1.5px; background: #0c3b26; }
   .lights i::after { content: ''; position: absolute; left: -6px; top: calc(var(--y) + 4px); width: 12px; height: 16px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: radial-gradient(circle at 38% 30%, #fff 0, var(--c) 42%); box-shadow: 0 0 12px 3px var(--c), 0 0 26px 8px color-mix(in srgb, var(--c) 45%, transparent); }
-  .holiday .hero-in { padding-top: 104px; }
-  .holiday .hero-in header { margin-top: 122px; }
+  .holiday .hero-in { padding-top: 84px; }
+  .holiday .hero-in header { margin-top: 142px; }
   .merry { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; text-align: center; padding-bottom: 6px; }
   .merry .garland { width: min(100%, 300px); height: auto; }
   .merry p { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 1.75rem; line-height: 1.1; color: var(--white); }
@@ -80,7 +80,6 @@
     background: radial-gradient(circle, rgba(252,175,23,0.34) 1.4px, transparent 1.9px) 0 0 / 26px 26px, radial-gradient(circle, rgba(255,255,255,0.16) 1.4px, transparent 1.9px) 13px 13px / 26px 26px, linear-gradient(90deg, #002f52 0%, #004272 30%, #00497c 50%, #004272 70%, #002f52 100%);
     box-shadow: inset 0 14px 16px -10px rgba(0,17,29,0.85), inset 0 0 0 1px rgba(223,229,238,0.14); }
   .gift-box::before, .gift-lid::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 34px; margin-left: -17px; background: var(--ribbon); box-shadow: 0 0 0 1px rgba(0,17,29,0.2); }
-  .gift-box::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 30px; margin-top: -15px; background: linear-gradient(180deg, #d98f00 0%, #fcaf17 30%, #ffe08a 50%, #fcaf17 70%, #d98f00 100%); box-shadow: 0 0 0 1px rgba(0,17,29,0.2); }
   .gift-lid { position: absolute; z-index: 3; left: 0; right: 0; top: 52px; height: 38px; border-radius: 9px 9px 4px 4px; background: linear-gradient(90deg, #003a66 0%, #00528c 30%, #0a5f9c 50%, #00528c 70%, #003a66 100%);
     box-shadow: inset 0 1px 0 rgba(255,255,255,0.26), inset 0 -8px 12px -8px rgba(0,17,29,0.6), 0 6px 10px -4px rgba(0,17,29,0.7); transform: translate(54px, -30px) rotate(17deg); transform-origin: 50% 100%; }
   .bow { position: absolute; left: 50%; bottom: 26px; width: 150px; height: auto; margin-left: -75px; transform-origin: 50% 90%; filter: drop-shadow(0 6px 6px rgba(0,17,29,0.45)); }
@@ -797,11 +796,11 @@ function celebrate() {
   // One swoop hung from a point at each side, the way lights and garland really hang.
   // "pine" paints a fir garland behind the bulbs; "strand" puts it in the flow of the page.
   function lights(kind, shift) {
-    var el = document.createElement('div'), pine = kind.indexOf('pine') >= 0, c = document.createElement('canvas'), x = c.getContext('2d');
+    var el = document.createElement('div'), pine = kind.indexOf('pine') >= 0, flat = kind.indexOf('flat') >= 0, c = document.createElement('canvas'), x = c.getContext('2d');
     el.className = 'lights ' + kind; el.setAttribute('aria-hidden', 'true'); el.appendChild(c);
     swags.push(function() {
       var W = el.clientWidth; if (!W || !x) return;
-      var PAD = pine ? 20 : 12, y0 = pine ? 26 : 10, S = Math.max(pine ? 54 : 30, Math.min(pine ? 120 : 64, W * (pine ? 0.17 : 0.1))), H = y0 + S + (pine ? 62 : 46), k = Math.min(window.devicePixelRatio || 1, 2);
+      var PAD = flat ? -8 : pine ? 20 : 12, y0 = pine ? 26 : 10, S = flat ? 0 : Math.max(pine ? 54 : 30, Math.min(pine ? 120 : 64, W * (pine ? 0.17 : 0.1))), H = y0 + S + (pine ? 62 : 46), k = Math.min(window.devicePixelRatio || 1, 2);
       function at(t) { return [PAD + (W - PAD * 2) * t, y0 + S * 4 * t * (1 - t)]; }
       function dir(t) { var p = at(t - 0.004), q = at(t + 0.004); return Math.atan2(q[1] - p[1], q[0] - p[0]); }
       var seed = 11 + shift; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
@@ -851,7 +850,7 @@ function celebrate() {
           }
         }
         // a gold bow where each end is hung
-        [0, 1].forEach(function(e) {
+        if (!flat) [0, 1].forEach(function(e) {
           var p = at(e); x.save(); x.translate(p[0], p[1]);
           [[-1, '#fcaf17'], [1, '#fcaf17']].forEach(function(lp) { x.save(); x.rotate(lp[0] * 0.45); x.fillStyle = lp[1]; x.beginPath(); x.ellipse(lp[0] * 10, -2, 10, 6, 0, 0, 6.2832); x.fill(); x.fillStyle = '#d98f00'; x.beginPath(); x.ellipse(lp[0] * 10, -2, 5.5, 2.8, 0, 0, 6.2832); x.fill(); x.restore(); });
           x.fillStyle = '#e39a05'; x.beginPath(); x.moveTo(-2, 2); x.lineTo(-9, 20); x.lineTo(-4, 17); x.lineTo(-1, 21); x.lineTo(1, 2); x.fill(); x.beginPath(); x.moveTo(2, 2); x.lineTo(9, 20); x.lineTo(4, 17); x.lineTo(1, 21); x.lineTo(-1, 2); x.fill();
@@ -869,7 +868,7 @@ function celebrate() {
     });
     return el;
   }
-  document.querySelector('.hero').appendChild(lights('pine', 0));
+  document.querySelector('.hero').appendChild(lights('pine flat', 0));
   form.parentNode.insertBefore(lights('strand', 2), form);
   var foot = document.querySelector('.foot'); foot.parentNode.insertBefore(lights('pine strand', 3), foot);
   function hang() { swags.forEach(function(f) { f(); }); }
