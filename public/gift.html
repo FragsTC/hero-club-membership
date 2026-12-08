@@ -16,109 +16,222 @@
   @font-face { font-family: 'Noto Sans'; src: url('fonts/noto-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
   /* Window Hero tokens, as in DESIGN.md and index.html */
   :root {
-    --brave-navy: #003b64; --perfect-day-yellow: #fcaf17; --mighty-gray: #dfe5ee; --white: #ffffff;
-    --navy-dark: #00263f; --ink: #00111d; --surface: #001d31; --field: #00172a; --line: #6f8ba3; --text-2: #dfe5ee; --text-3: #9db3c7;
-    --error: #ffb4a6;
+    --brave-navy: #003b64; --perfect-day-yellow: #fcaf17; --sidekick-blue: #009bd8; --mighty-gray: #dfe5ee; --white: #ffffff;
+    --navy-dark: #00263f; --ink: #00111d; --surface: #001d31; --raised: #002a47; --field: #00172a; --line: #6f8ba3; --text-2: #dfe5ee; --text-3: #9db3c7;
+    --error: #ffb4a6; --bronze: #d08a4a; --silver: #b9c4d3;
+    /* the one light source from the signup page: yellow from the left, white overhead, blue from the right */
+    --lit: linear-gradient(105deg, var(--perfect-day-yellow) 0%, #fff1d2 26%, #ffffff 50%, #d4eefa 74%, var(--sidekick-blue) 100%);
+    --rim: inset 0 0 0 1px rgba(223,229,238,0.09);
     --font-display: 'Barlow', Tahoma, sans-serif; --font-body: 'Noto Sans', Tahoma, sans-serif;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin: 0; background: var(--ink); color: var(--white); font: 16px/1.5 var(--font-body); }
-  main { max-width: 640px; margin: 0 auto; padding: 28px max(18px, env(safe-area-inset-right)) 72px max(18px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 22px; }
-  .logo { width: 170px; height: auto; display: block; }
-  h1, h2 { font-family: var(--font-display); line-height: 1.08; margin: 0; text-wrap: balance; }
-  h1 { font-size: 2.6rem; font-weight: 700; text-transform: uppercase; }
-  h1 em { display: block; font-weight: 500; font-style: italic; text-transform: none; font-size: 1.6rem; color: var(--perfect-day-yellow); }
-  h2 { font-size: 1.25rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+  body { margin: 0; background: var(--ink); color: var(--white); font: 16px/1.5 var(--font-body); -webkit-font-smoothing: antialiased; }
+  h1, h2 { font-family: var(--font-display); line-height: 1.04; margin: 0; text-wrap: balance; }
   p { margin: 0; color: var(--text-2); }
-  .lede { font-size: 1.0625rem; }
-  .muted { color: var(--text-3); font-size: 0.9375rem; }
   a { color: var(--perfect-day-yellow); text-underline-offset: 2px; }
-  ul.ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--text-2); }
-  ul.ticks li { padding-left: 26px; position: relative; }
-  ul.ticks li::before { content: '\2713'; position: absolute; left: 0; color: var(--perfect-day-yellow); font-weight: 700; }
-  .card { background: var(--surface); border-radius: 24px; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  /* ── HERO: a photo of the thing being given, fading into navy ── */
+  .hero { position: relative; isolation: isolate; }
+  .hero-photo { position: absolute; z-index: -1; inset: 0 0 auto 0; height: 400px; background: url('photos/bg-sent.jpg') 42% 35% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 38%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, #000 38%, transparent 100%); }
+  .hero-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,17,29,0.78) 0%, rgba(0,17,29,0.12) 30%, rgba(0,17,29,0.2) 50%, rgba(0,17,29,0.86) 100%); }
+  .hero-in { max-width: 640px; margin: 0 auto; padding: 22px max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); }
+  .logo { width: 132px; height: auto; display: block; }
+  .tag { display: inline-flex; align-items: center; gap: 8px; margin-top: 196px; padding: 8px 14px 8px 11px; border-radius: 999px; background: rgba(0,17,29,0.72); box-shadow: inset 0 0 0 1.5px rgba(223,229,238,0.5);
+    font-family: var(--font-display); font-weight: 600; font-size: 0.875rem; line-height: 1; color: var(--white); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .tag svg { width: 16px; height: 16px; color: var(--perfect-day-yellow); }
+  h1 { margin-top: 16px; font-size: clamp(2.7rem, 12.5vw, 4.25rem); font-weight: 700; text-transform: uppercase; letter-spacing: -0.5px; line-height: 0.95; }
+  h1 em { display: block; font-weight: 500; font-style: italic; text-transform: none; letter-spacing: 0; font-size: 0.5em; line-height: 1.2; color: var(--white); }
+  h1 b { color: var(--perfect-day-yellow); font-weight: 700; }
+  .lede { margin-top: 16px; font-size: 1.0625rem; max-width: 34em; }
+
+  main { max-width: 640px; margin: 0 auto; padding: 26px max(18px, env(safe-area-inset-right)) 56px max(18px, env(safe-area-inset-left)); display: flex; flex-direction: column; gap: 22px; }
+
+  /* ── OFFER: a ticket, torn at the perforation ── */
+  .offer { position: relative; display: grid; grid-template-columns: 108px minmax(0, 1fr); background: var(--perfect-day-yellow); color: var(--navy-dark); border-radius: 20px;
+    box-shadow: 0 18px 40px -18px rgba(252,175,23,0.55); }
+  .offer::before, .offer::after { content: ''; position: absolute; left: 99px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); }
+  .offer::before { top: -9px; } .offer::after { bottom: -9px; }
+  .offer-stub { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px 0; border-right: 2px dashed rgba(0,38,63,0.5); font-family: var(--font-display); font-weight: 700; text-transform: uppercase; line-height: 0.9; }
+  .offer-stub b { font-size: 3rem; letter-spacing: -1px; }
+  .offer-stub span { font-size: 1.15rem; letter-spacing: 0.32em; margin-right: -0.32em; margin-top: 4px; }
+  .offer-body { padding: 16px 18px 17px 20px; display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+  .offer .big { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; line-height: 1.05; text-transform: uppercase; }
+  .offer p { color: var(--navy-dark); font-size: 0.9375rem; line-height: 1.4; }
+
+  /* ── HOW IT WORKS: one line through six steps, yours then ours ── */
+  .how { display: flex; flex-direction: column; padding: 6px 2px 0; }
+  .how h2 { font-size: 1.75rem; text-transform: uppercase; }
+  .phase { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; margin: 20px 0 12px; font-family: var(--font-display); }
+  .phase b { white-space: nowrap; font-style: italic; font-weight: 500; font-size: 1.3rem; color: var(--perfect-day-yellow); }
+  .phase span { font-family: var(--font-body); font-size: 0.875rem; color: var(--text-3); }
+  .how-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .how-steps li { position: relative; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; color: var(--text-2); }
+  .how-steps li:not(:last-child)::before { content: ''; position: absolute; left: 16px; top: 38px; bottom: -10px; width: 2px; border-radius: 1px; background: rgba(252,175,23,0.4); }
+  .how-steps strong { display: block; font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; line-height: 1.25; color: var(--white); padding-top: 5px; }
+  .how-steps .n { width: 34px; height: 34px; border-radius: 50%; background: var(--perfect-day-yellow); color: var(--navy-dark); font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+  .how-steps.ours .n { background: var(--ink); color: var(--perfect-day-yellow); box-shadow: inset 0 0 0 2px var(--perfect-day-yellow); }
+
+  /* ── STEP CARDS ── */
+  form { display: flex; flex-direction: column; gap: 22px; }
+  .card { background: var(--surface); border-radius: 26px; padding: 20px 18px 22px; display: flex; flex-direction: column; gap: 16px; min-width: 0; box-shadow: var(--rim), 0 18px 40px -24px rgba(0,0,0,0.8); }
+  .card h2 { font-size: 1.6rem; font-weight: 700; text-transform: uppercase; }
+  .step { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; font-family: var(--font-display); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--perfect-day-yellow); }
+  /* six ticks, filled up to this step */
+  .step::after { content: ''; flex: none; width: 96px; height: 5px; border-radius: 3px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 13px, var(--surface) 13px 16.6px),
+      linear-gradient(90deg, var(--perfect-day-yellow) calc(var(--n) / 6 * 100%), rgba(223,229,238,0.2) 0); }
+  .hint { font-size: 0.875rem; color: var(--text-3); }
+  .card[data-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
+
+  /* home size */
   .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .seg label, .plans label { cursor: pointer; }
+  .seg label, .plans label { cursor: pointer; display: block; }
   .seg input, .plans input { position: absolute; opacity: 0; pointer-events: none; }
-  .seg span { display: block; text-align: center; padding: 12px 6px; border-radius: 14px; border: 1.5px solid var(--line); font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+  .seg .opt { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; height: 100%; min-height: 104px; text-align: center; padding: 12px 4px 12px; border-radius: 18px;
+    border: 1.5px solid transparent; background: linear-gradient(var(--field), var(--field)) padding-box, linear-gradient(var(--line), var(--line)) border-box;
+    font-family: var(--font-display); font-weight: 600; font-size: 1rem; line-height: 1.15; transition: transform 0.15s, box-shadow 0.2s; }
+  .seg svg { width: var(--w); height: auto; margin-bottom: 6px; color: var(--text-3); transition: color 0.2s; }
   .seg small { display: block; font-family: var(--font-body); font-weight: 400; font-size: 0.75rem; color: var(--text-3); }
-  .seg input:checked + span, .plans input:checked + .plan { border-color: var(--perfect-day-yellow); background: #002a47; box-shadow: inset 0 0 0 1px var(--perfect-day-yellow); }
-  .seg input:focus-visible + span, .plans input:focus-visible + .plan, a:focus-visible, button:focus-visible, .field:focus-visible, #agree:focus-visible { outline: 3px solid var(--perfect-day-yellow); outline-offset: 2px; }
-  .plans { display: flex; flex-direction: column; gap: 10px; }
-  .plan { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--line); }
-  .plan-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; }
-  .plan-price { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--perfect-day-yellow); text-align: right; font-variant-numeric: tabular-nums; }
-  .plan-price.is-text { font-size: 0.9rem; font-weight: 600; color: var(--text-2); max-width: 11ch; }
-  .plan-was { grid-column: 1 / -1; font-size: 0.9rem; color: var(--text-2); text-align: right; margin-top: -2px; }
-  .plan-was strong { color: var(--perfect-day-yellow); font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.3px; }
-  .plan-what { grid-column: 1 / -1; font-size: 0.9rem; color: var(--text-2); }
-  .how { display: flex; flex-direction: column; gap: 12px; }
-  .how-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-  .how-steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--text-2); }
-  .how-steps strong { color: var(--white); }
-  .how-steps .n { width: 32px; height: 32px; border-radius: 16px; background: var(--perfect-day-yellow); color: var(--navy-dark); font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; justify-content: center; }
-  .how-note { font-size: 0.9375rem; color: var(--text-3); }
-  .after { background: #002a47; border: 1.5px solid var(--perfect-day-yellow); border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
-  .after strong { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); }
-  .after p { color: var(--text-2); }
-  .step { display: block; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--perfect-day-yellow); margin-bottom: 4px; }
-  .offer { background: var(--perfect-day-yellow); color: var(--navy-dark); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
-  .offer .big { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1.05; text-transform: uppercase; color: var(--navy-dark); }
-  .offer p { color: var(--navy-dark); font-weight: 600; }
+  .seg label:active .opt { transform: scale(0.98); }
+  .seg input:checked + .opt { background: linear-gradient(#00355a, #00355a) padding-box, var(--lit) border-box; box-shadow: -8px 10px 26px -12px rgba(252,175,23,0.6), 8px 10px 26px -12px rgba(0,155,216,0.5); }
+  .seg input:checked + .opt svg { color: var(--perfect-day-yellow); }
+  .seg input:focus-visible + .opt, .plans input:focus-visible + .plan, a:focus-visible, button:focus-visible, #agree:focus-visible { outline: 3px solid var(--perfect-day-yellow); outline-offset: 3px; }
+
+  /* plans: each opens with a photo, like the signup page */
+  .plans { display: flex; flex-direction: column; gap: 14px; }
+  .plan { --medal: var(--perfect-day-yellow); position: relative; display: block; overflow: hidden; border-radius: 22px; border: 1.5px solid transparent;
+    background: linear-gradient(var(--raised), var(--raised)) padding-box, linear-gradient(rgba(223,229,238,0.22), rgba(223,229,238,0.22)) border-box; transition: box-shadow 0.25s, transform 0.15s; }
+  .plan[data-plan="bronze"] { --medal: var(--bronze); --py: 30%; } .plan[data-plan="silver"] { --medal: var(--silver); --py: 12%; } .plan[data-plan="gold"] { --py: 25%; }
+  label:active .plan { transform: scale(0.99); }
+  .plans input:checked + .plan { background: linear-gradient(#00355a, #00355a) padding-box, var(--lit) border-box;
+    box-shadow: -14px 16px 44px -18px rgba(252,175,23,0.6), 14px 16px 44px -18px rgba(0,155,216,0.5), 0 18px 36px rgba(0,0,0,0.4); }
+  .plan-photo { position: relative; display: flex; align-items: flex-end; gap: 10px; height: 112px; padding: 0 16px 10px; background: var(--ph) center var(--py, 40%) / cover no-repeat; }
+  .plan-photo::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,29,49,0.05) 0%, rgba(0,29,49,0.3) 45%, var(--raised) 100%); transition: background 0.25s; }
+  .plans input:checked + .plan .plan-photo::before { background: linear-gradient(180deg, rgba(0,53,90,0) 0%, rgba(0,53,90,0.3) 45%, #00355a 100%); }
+  .plan-photo > * { position: relative; }
+  .plan-medal { flex: none; width: 22px; height: 22px; margin-bottom: 3px; border-radius: 50%; background: var(--medal); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.85), 0 0 0 1.5px var(--navy-dark); }
+  .plan-name { flex: 1 1 auto; font-family: var(--font-display); font-weight: 700; font-size: 1.75rem; line-height: 1; text-transform: uppercase; text-shadow: 0 1px 10px rgba(0,17,29,0.7); }
+  .plan-visits { font-family: var(--font-display); font-weight: 600; font-size: 0.8125rem; line-height: 1; padding: 8px 12px; margin-bottom: 1px; border-radius: 999px; white-space: nowrap; background: rgba(0,17,29,0.66); box-shadow: inset 0 0 0 1.5px rgba(223,229,238,0.55); }
+  .plan-pick { position: absolute; z-index: 1; top: 12px; right: 12px; width: 30px; height: 30px; border-radius: 50%; background: rgba(0,17,29,0.55) center / 16px no-repeat; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.85); transition: background-color 0.2s, transform 0.3s; }
+  .plans input:checked + .plan .plan-pick { background-color: var(--perfect-day-yellow); box-shadow: none; transform: scale(1.06);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300263f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+  .plan-body { display: flex; flex-direction: column; gap: 10px; padding: 6px 16px 16px; }
+  .plan-cost { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+  .plan-price { font-family: var(--font-display); font-weight: 700; font-size: 2.25rem; line-height: 1; color: var(--white); font-variant-numeric: tabular-nums; }
+  .plan-price.is-text { font-family: var(--font-body); font-size: 0.9375rem; font-weight: 400; line-height: 1.4; color: var(--text-3); }
+  .plan-once { font-size: 0.875rem; color: var(--text-3); }
+  .plan-was { flex: 1 1 100%; font-size: 0.9375rem; color: var(--text-2); margin-top: 4px; }
+  .plan-was s { color: var(--text-3); }
+  .plan-was strong { color: var(--perfect-day-yellow); font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: 0.2px; }
+  .plan-what { display: grid; gap: 5px; padding-top: 10px; border-top: 1px solid rgba(223,229,238,0.14); font-size: 0.9375rem; color: var(--text-2); }
+  .plan-what span { position: relative; display: block; padding-left: 24px; }
+  .plan-what span::before { content: ''; position: absolute; left: 1px; top: 0.36em; width: 14px; height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fcaf17' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  @media (min-width: 560px) { .plan-what { grid-template-columns: 1fr 1fr; column-gap: 16px; } .plan-photo { height: 128px; } }
+
+  /* fields */
   .fields { display: flex; flex-direction: column; gap: 14px; }
   .row { display: flex; gap: 12px; flex-wrap: wrap; }
   .group { display: flex; flex-direction: column; gap: 6px; flex: 1 1 100%; min-width: 0; }
   .group.half { flex: 1 1 110px; }
-  .group > label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-2); }
-  .optional { font-weight: 400; color: var(--text-3); text-transform: none; letter-spacing: 0; }
-  .field { font: 1rem var(--font-body); color: var(--white); background: var(--field); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%; min-width: 0; }
+  .group > label { font-size: 0.875rem; font-weight: 600; color: var(--white); }
+  .optional { font-weight: 400; color: var(--text-3); }
+  .field { font: 1rem var(--font-body); color: var(--white); background: var(--field); border: 1.5px solid var(--line); border-radius: 14px; padding: 13px 14px; width: 100%; min-width: 0; transition: border-color 0.15s, box-shadow 0.15s; }
+  .field::placeholder { color: #7f97ad; }
+  .field:focus { outline: none; border-color: var(--perfect-day-yellow); box-shadow: 0 0 0 3px rgba(252,175,23,0.3); }
   textarea.field { min-height: 5.5em; resize: vertical; line-height: 1.45; }
   .field[aria-invalid="true"] { border-color: var(--error); }
-  .hint { font-size: 0.875rem; color: var(--text-3); }
-  .terms { background: #002a47; border-left: 5px solid var(--perfect-day-yellow); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-  .terms p { color: var(--white); }
-  .agree { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; cursor: pointer; }
-  #agree { width: 24px; height: 24px; flex: none; margin: 1px 0 0; accent-color: var(--perfect-day-yellow); }
+  .note { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--field); font-size: 0.875rem; color: var(--text-2); }
+  .note svg { width: 20px; height: 20px; margin-top: 1px; color: var(--perfect-day-yellow); }
+
+  /* confirm */
+  .summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 16px 18px; border: 1.5px solid transparent; border-radius: 20px;
+    background: linear-gradient(var(--raised), var(--raised)) padding-box, var(--lit) border-box; box-shadow: -12px 14px 40px -16px rgba(252,175,23,0.55), 12px 14px 40px -16px rgba(0,155,216,0.45); }
+  .summary .sum-kicker { grid-column: 1 / -1; font-family: var(--font-display); font-style: italic; font-weight: 500; color: var(--perfect-day-yellow); }
+  .summary .sum-plan { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.1; text-transform: uppercase; color: var(--white); }
+  .summary .sum-price { grid-row: span 2; align-self: center; text-align: right; font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1; color: var(--white); font-variant-numeric: tabular-nums; }
+  .summary .sum-price.is-text { font-size: 1rem; max-width: 9ch; }
+  .summary .sum-price small { display: block; margin-top: 5px; font-family: var(--font-body); font-weight: 400; font-size: 0.8125rem; color: var(--text-3); }
+  .summary .sum-who { font-size: 0.875rem; color: var(--text-2); overflow-wrap: anywhere; }
+  .terms { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 2px 16px; border-left: 3px solid var(--perfect-day-yellow); font-size: 0.9375rem; }
+  .terms p { color: var(--text-2); }
+  .terms p:first-child { font-family: var(--font-display); font-size: 1.125rem; color: var(--white); }
+  .agree { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; cursor: pointer; }
+  .agree:has(:checked) { box-shadow: inset 0 0 0 1.5px var(--perfect-day-yellow); }
+  #agree { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--perfect-day-yellow); }
+  .after { display: flex; flex-direction: column; gap: 10px; }
+  .after > strong { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; color: var(--perfect-day-yellow); }
+  .after p { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; color: var(--text-2); font-size: 0.9375rem; }
+  .after svg { width: 20px; height: 20px; margin-top: 2px; color: var(--perfect-day-yellow); }
   /* The message stays on screen while the page scrolls to the problem. */
   .error { position: fixed; z-index: 20; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
     max-width: 616px; margin: 0 auto; background: #3a1410; border: 1.5px solid var(--error); border-radius: 14px; padding: 12px 14px; color: #ffffff; box-shadow: 0 10px 28px rgba(0,0,0,0.6); }
-  .card[data-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
-  .btn { width: 100%; min-height: 60px; padding: 12px 24px; background: var(--perfect-day-yellow); color: var(--navy-dark); border: 0; border-radius: 999px;
-    font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; cursor: pointer; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 62px; padding: 12px 24px; background: var(--perfect-day-yellow); color: var(--navy-dark); border: 0; border-radius: 999px;
+    font-family: var(--font-display); font-size: 1.1875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; cursor: pointer; transition: transform 0.15s, filter 0.15s; }
+  .btn svg { width: 20px; height: 20px; }
+  .btn:hover { filter: brightness(1.06); } .btn:active { transform: scale(0.985); }
   .btn:disabled { opacity: 0.6; cursor: default; }
   .btn.second { background: transparent; color: var(--white); border: 1.5px solid var(--line); min-height: 52px; }
+  .fine { text-align: center; font-size: 0.875rem; color: var(--text-3); margin-top: -6px; }
+
+  /* sent */
+  .done-mark { width: 56px; height: 56px; border-radius: 50%; background: var(--perfect-day-yellow) center / 30px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300263f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
   ol.next { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 8px; color: var(--text-2); }
+  ol.next strong { color: var(--white); }
+  .foot { display: flex; flex-direction: column; align-items: center; gap: 12px; padding-top: 22px; text-align: center; font-size: 0.9375rem; color: var(--text-3); }
+  .foot img { width: 104px; height: auto; opacity: 0.85; }
+
+  @media (min-width: 700px) {
+    .hero-photo { height: 500px; background-position: 50% 32%; }
+    .hero-in { padding-top: 30px; } .logo { width: 150px; } .tag { margin-top: 250px; }
+    .card { padding: 26px 26px 28px; } .plan-photo { height: 140px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
+<div class="hero">
+  <div class="hero-photo" aria-hidden="true"></div>
+  <div class="hero-in">
+    <img class="logo" src="icons/window-hero-logo-white.png" alt="Window Hero" width="132">
+    <p class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM2.5 7h19v4h-19zM12 7v14M12 7S10.5 2.5 7.8 2.5a2.2 2.2 0 0 0 0 4.5zM12 7s1.5-4.5 4.2-4.5a2.2 2.2 0 0 1 0 4.5z"/></svg>Hero Club gift membership</p>
+    <header>
+      <h1><em>Give a year of</em> a home, <b>handled</b></h1>
+    </header>
+    <p class="lede" id="intro">A Hero Club gift membership is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill for it.</p>
+  </div>
+</div>
 <main class="print-root">
-  <img class="logo" src="icons/window-hero-logo-white.png" alt="Window Hero" width="170">
-  <header>
-    <h1><em>Give a year of</em> a home, handled</h1>
-  </header>
-  <p class="lede" id="intro">A Hero Club gift membership is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill for it.</p>
-
   <div class="offer" id="offer" hidden>
-    <span class="big">Holiday offer: 10% off</span>
-    <p>Save 10% on every gift membership ordered by December 31. The saving is already taken off the prices below.</p>
+    <div class="offer-stub" aria-hidden="true"><b>10%</b><span>off</span></div>
+    <div class="offer-body">
+      <span class="big">Holiday gift offer</span>
+      <p>Take 10% off every gift membership ordered by December 31. The saving is already in the prices below.</p>
+    </div>
   </div>
 
   <section class="how" id="how" aria-labelledby="hHow">
     <h2 id="hHow">How it works</h2>
+    <p class="phase"><b>Your part, today</b><span>about three minutes on this page</span></p>
     <ol class="how-steps">
       <li><span class="n">1</span><span><strong>Choose the gift.</strong> Pick the size of their home and the plan you want to give.</span></li>
       <li><span class="n">2</span><span><strong>Tell us who it is for.</strong> Their name and home address, your details, and the date you want to give it.</span></li>
       <li><span class="n">3</span><span><strong>Send your order.</strong> Nothing is charged today.</span></li>
+    </ol>
+    <p class="phase"><b>Then it is on us</b></p>
+    <ol class="how-steps ours" start="4">
       <li><span class="n">4</span><span><strong>We email your invoice within one business day.</strong> It goes to the email address you give us, and you pay it online.</span></li>
       <li><span class="n">5</span><span><strong>We email your gift certificate.</strong> It arrives as soon as the invoice is paid, ready to print or forward.</span></li>
       <li><span class="n">6</span><span><strong>We take it from there.</strong> After the date you choose, we welcome them and book their first visit.</span></li>
     </ol>
-    <p class="how-note">Steps 1 to 3 are this page and take about three minutes.</p>
   </section>
 
-  <form id="giftForm" name="hero-club-gift" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:22px">
+  <form id="giftForm" name="hero-club-gift" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
     <input type="hidden" name="form-name" value="hero-club-gift">
     <!-- Netlify uses this as the notification email subject -->
     <input type="hidden" name="subject" id="fieldSubject" data-remove-prefix value="New Hero Club gift order">
@@ -128,23 +241,23 @@
     <p hidden><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
     <section class="card" id="sizeCard" aria-labelledby="hSize">
-      <h2 id="hSize"><span class="step">Step 1 of 6</span>How big is their home?</h2>
+      <h2 id="hSize"><span class="step" style="--n:1">Step 1 of 6</span>How big is their home?</h2>
       <div class="seg" id="segSize" role="radiogroup" aria-labelledby="hSize">
-        <label><input type="radio" name="size-choice" value="s"><span>Up to 2,500<small>sq ft</small></span></label>
-        <label><input type="radio" name="size-choice" value="m"><span>2,501 to 3,500<small>sq ft</small></span></label>
-        <label><input type="radio" name="size-choice" value="l"><span>Over 3,500<small>sq ft</small></span></label>
+        <label><input type="radio" name="size-choice" value="s"><span class="opt"><svg style="--w:26px" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1 1 10.2l1.6 1.9L4 11v9a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1v-9l1.4 1.1 1.6-1.9z"/></svg>Up to 2,500<small>sq ft</small></span></label>
+        <label><input type="radio" name="size-choice" value="m"><span class="opt"><svg style="--w:34px" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1 1 10.2l1.6 1.9L4 11v9a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1v-9l1.4 1.1 1.6-1.9z"/></svg>2,501 to 3,500<small>sq ft</small></span></label>
+        <label><input type="radio" name="size-choice" value="l"><span class="opt"><svg style="--w:42px" viewBox="0 0 24 22" fill="currentColor" aria-hidden="true"><path d="M12 1 1 10.2l1.6 1.9L4 11v9a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1v-9l1.4 1.1 1.6-1.9z"/></svg>Over 3,500<small>sq ft</small></span></label>
       </div>
       <p class="hint" id="sizeNote">Not sure? Pick your best guess. We confirm the size with them before the first visit.</p>
     </section>
 
     <section class="card" id="planCard" aria-labelledby="hPlan">
-      <h2 id="hPlan"><span class="step">Step 2 of 6</span>Choose their plan</h2>
+      <h2 id="hPlan"><span class="step" style="--n:2">Step 2 of 6</span>Choose their plan</h2>
       <div class="plans" id="plans" role="radiogroup" aria-labelledby="hPlan"></div>
       <p class="hint">One payment covers the whole year. Every plan includes priority scheduling, reminders, a photo summary after each visit and our 7-day make-it-right guarantee.</p>
     </section>
 
     <section class="card" aria-labelledby="hFor">
-      <h2 id="hFor"><span class="step">Step 3 of 6</span>Who is it for?</h2>
+      <h2 id="hFor"><span class="step" style="--n:3">Step 3 of 6</span>Who is it for?</h2>
       <div class="fields">
         <div class="group"><label for="recName">Their name</label>
           <input class="field" id="recName" name="recipient-name" type="text" maxlength="80" autocomplete="off" autocapitalize="words" aria-required="true"></div>
@@ -165,7 +278,7 @@
     </section>
 
     <section class="card" aria-labelledby="hFrom">
-      <h2 id="hFrom"><span class="step">Step 4 of 6</span>Your details</h2>
+      <h2 id="hFrom"><span class="step" style="--n:4">Step 4 of 6</span>Your details</h2>
       <div class="fields">
         <div class="group"><label for="buyName">Your name</label>
           <input class="field" id="buyName" name="buyer-name" type="text" maxlength="80" autocomplete="name" autocapitalize="words" aria-required="true"></div>
@@ -178,7 +291,7 @@
     </section>
 
     <section class="card" aria-labelledby="hWhen">
-      <h2 id="hWhen"><span class="step">Step 5 of 6</span>When should they get it?</h2>
+      <h2 id="hWhen"><span class="step" style="--n:5">Step 5 of 6</span>When should they get it?</h2>
       <div class="fields">
         <div class="group"><label for="deliverOn">Give it on</label>
           <input class="field" id="deliverOn" name="deliver-on" type="date" aria-required="true" aria-describedby="whenHint">
@@ -188,11 +301,17 @@
         <div class="group"><label for="giftNotes">Anything we should know? <span class="optional">(optional)</span></label>
           <textarea class="field" id="giftNotes" name="notes" maxlength="400"></textarea></div>
       </div>
-      <p class="hint" id="orderBy">Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. Ordering later? You can print a gift announcement the moment you order.</p>
+      <p class="note" id="orderBy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. Ordering later? You can print a gift announcement the moment you order.</span></p>
     </section>
 
     <section class="card" aria-labelledby="hTerms">
-      <h2 id="hTerms"><span class="step">Step 6 of 6</span>Confirm and send</h2>
+      <h2 id="hTerms"><span class="step" style="--n:6">Step 6 of 6</span>Confirm and send</h2>
+      <div class="summary" id="summary" hidden>
+        <span class="sum-kicker">Your gift</span>
+        <span class="sum-plan" id="sumPlan"></span>
+        <span class="sum-price" id="sumPrice"></span>
+        <span class="sum-who" id="sumWho"></span>
+      </div>
       <div class="terms" id="terms">
         <p><strong>Gift memberships are non-refundable.</strong></p>
         <p>There is no deadline to start a gift. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
@@ -204,14 +323,16 @@
       <p class="error" id="formError" role="alert" tabindex="-1" hidden></p>
       <div class="after" id="afterSend">
         <strong>What happens when you send this</strong>
-        <p>We email your invoice within one business day. Nothing is charged today.</p>
-        <p>Your gift certificate follows by email as soon as the invoice is paid. Orders placed after December 23 are invoiced when our office reopens after Christmas.</p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>We email your invoice within one business day. Nothing is charged today.</span></p>
+        <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM2.5 7h19v4h-19zM12 7v14M12 7S10.5 2.5 7.8 2.5a2.2 2.2 0 0 0 0 4.5zM12 7s1.5-4.5 4.2-4.5a2.2 2.2 0 0 1 0 4.5z"/></svg><span>Your gift certificate follows by email as soon as the invoice is paid. Orders placed after December 23 are invoiced when our office reopens after Christmas.</span></p>
       </div>
       <button type="submit" class="btn" id="btnSend">Send my gift order</button>
+      <p class="fine">Nothing is charged today.</p>
     </section>
   </form>
 
   <section class="card print-keep" id="done" aria-labelledby="hDone" hidden>
+    <span class="done-mark no-print" aria-hidden="true"></span>
     <h2 id="hDone" class="no-print" tabindex="-1">Your gift order is in</h2>
     <p class="no-print"><strong>Steps 1 to 3 are done.</strong> We will email your invoice within one business day. Here is what happens next:</p>
     <ol class="next no-print" start="4">
@@ -223,6 +344,11 @@
     <div id="announcement"></div>
     <button type="button" class="btn second no-print" id="btnPrint">Print the announcement</button>
   </section>
+
+  <footer class="foot">
+    <img src="icons/window-hero-logo-white.png" alt="" width="104">
+    <p>Questions about a gift? Call or text us at <a href="tel:+19197464485" style="white-space:nowrap">919-746-4485</a>.</p>
+  </footer>
 </main>
 
 <script src="gift-cert.js"></script>
@@ -231,9 +357,9 @@
 // charges, from TIERS in index.html. scripts/check-agreement.js fails if
 // these drift.
 var GIFT = {
-  bronze: { name: 'Bronze', s: 815, m: 1000, what: '2 gutter cleanings, 1 exterior window cleaning, 1 house washing' },
-  silver: { name: 'Silver', s: 1240, m: 1650, what: '3 gutter cleanings, 2 exterior window cleanings, 1 interior window cleaning, 1 house washing, free gutter inspection and screen detailing' },
-  gold:   { name: 'Gold',   s: 2130, m: 2900, what: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings, 2 house washings, free gutter inspection and screen detailing' }
+  bronze: { name: 'Bronze', visits: 2, photo: 'photos/plan-bronze-v5.jpg', s: 815, m: 1000, what: '2 gutter cleanings, 1 exterior window cleaning, 1 house washing' },
+  silver: { name: 'Silver', visits: 3, photo: 'photos/plan-silver-v5.jpg', s: 1240, m: 1650, what: '3 gutter cleanings, 2 exterior window cleanings, 1 interior window cleaning, 1 house washing, free gutter inspection and screen detailing' },
+  gold:   { name: 'Gold',   visits: 4, photo: 'photos/plan-gold-v5.jpg', s: 2130, m: 2900, what: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings, 2 house washings, free gutter inspection and screen detailing' }
 };
 // Holiday offer: 10% off the year's total for gifts ordered by the end date.
 // After that day the page goes back to the regular price by itself.
@@ -258,12 +384,19 @@ var form = $('giftForm'), sending = false;
   ['bronze', 'silver', 'gold'].forEach(function(id) {
     var label = document.createElement('label');
     var input = document.createElement('input'); input.type = 'radio'; input.name = 'plan-choice'; input.value = id;
-    var box = document.createElement('span'); box.className = 'plan';
-    var name = document.createElement('span'); name.className = 'plan-name'; name.textContent = GIFT[id].name;
-    var price = document.createElement('span'); price.className = 'plan-price'; price.id = 'price-' + id;
-    var was = document.createElement('span'); was.className = 'plan-was'; was.id = 'was-' + id; was.hidden = true;
-    var what = document.createElement('span'); what.className = 'plan-what'; what.textContent = GIFT[id].what;
-    box.appendChild(name); box.appendChild(price); box.appendChild(was); box.appendChild(what);
+    function el(cls, text) { var s = document.createElement('span'); s.className = cls; if (text) s.textContent = text; return s; }
+    var box = el('plan'); box.setAttribute('data-plan', id);
+    var photo = el('plan-photo'); photo.style.setProperty('--ph', 'url("' + GIFT[id].photo + '")');
+    photo.appendChild(el('plan-medal')); photo.appendChild(el('plan-name', GIFT[id].name)); photo.appendChild(el('plan-visits', GIFT[id].visits + ' visits a year'));
+    var body = el('plan-body'), cost = el('plan-cost');
+    var price = el('plan-price'); price.id = 'price-' + id;
+    var once = el('plan-once', 'one payment, whole year'); once.id = 'once-' + id;
+    var was = el('plan-was'); was.id = 'was-' + id; was.hidden = true;
+    cost.appendChild(price); cost.appendChild(once); cost.appendChild(was);
+    var what = el('plan-what');
+    GIFT[id].what.split(', ').forEach(function(t) { what.appendChild(el('', t.charAt(0).toUpperCase() + t.slice(1))); });
+    body.appendChild(cost); body.appendChild(what);
+    box.appendChild(el('plan-pick')); box.appendChild(photo); box.appendChild(body);
     label.appendChild(input); label.appendChild(box);
     $('plans').appendChild(label);
   });
@@ -274,7 +407,8 @@ function showPrices() {
   ['bronze', 'silver', 'gold'].forEach(function(id) {
     var p = $('price-' + id), w = $('was-' + id), n = GIFT[id][size];
     p.classList.toggle('is-text', !n);
-    p.textContent = n ? money(giftPrice(n)) : (size === 'l' ? "We'll call with a price" : 'Choose a home size');
+    p.textContent = n ? money(giftPrice(n)) : (size === 'l' ? "We'll call you with a price before anything is invoiced." : 'Choose a home size above to see the price.');
+    $('once-' + id).hidden = !n;
     // Show the regular price crossed out and the saving beside the gift price.
     w.textContent = '';
     w.hidden = !(n && offerOn());
@@ -287,14 +421,29 @@ function showPrices() {
   $('sizeNote').textContent = size === 'l'
     ? 'Homes over 3,500 sq ft get a plan built for them. Send your order and we will call you with a price before anything is invoiced.'
     : 'Not sure? Pick your best guess. We confirm the size with them before the first visit.';
+  showSummary();
+}
+// The gift as chosen so far, shown again above the terms.
+function showSummary() {
+  var size = picked('size-choice'), id = picked('plan-choice');
+  $('summary').hidden = !(size && id);
+  if (!size || !id) return;
+  var full = GIFT[id][size], who = val('recName'), price = $('sumPrice');
+  $('sumPlan').textContent = GIFT[id].name + ' gift membership';
+  $('sumWho').textContent = (who ? 'For ' + who + ', home ' : 'Home ') + SIZES[size];
+  price.textContent = full ? money(giftPrice(full)) : 'Price to be quoted';
+  price.classList.toggle('is-text', !full);
+  if (full && offerOn()) { var sm = document.createElement('small'); sm.textContent = 'regularly ' + money(full); price.appendChild(sm); }
 }
 document.querySelectorAll('input[name="size-choice"]').forEach(function(r) { r.addEventListener('change', showPrices); });
 // Fixing something clears the message, so it never sits over the form.
 form.addEventListener('input', clearError);
+$('recName').addEventListener('input', showSummary);
 form.addEventListener('change', function(e) {
   clearError();
   if (e.target.name === 'size-choice') $('sizeCard').setAttribute('data-invalid', 'false');
   if (e.target.name === 'plan-choice') $('planCard').setAttribute('data-invalid', 'false');
+  showSummary();
 });
 showPrices();
 $('offer').hidden = !offerOn();
