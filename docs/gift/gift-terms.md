@@ -1,6 +1,6 @@
-# Hero Club gift membership terms
+# Hero Club gift terms
 
-A Hero Club gift membership is a year of home care from Window Hero, paid
+A Hero Club plan given as a gift is a year of home care from Window Hero, paid
 for once by the person giving it.
 
 This has not been reviewed by a lawyer. The owner chose to offer gifts
@@ -30,7 +30,7 @@ before that review; have it checked when the membership agreement is.
 ## No refunds
 
 - **A gift cannot be moved.** It is for the home named in the order and cannot be transferred to another home.
-- **A gift membership is non-refundable once it is paid, and cannot be redeemed for cash.**
+- **A gift is non-refundable once it is paid, and cannot be redeemed for cash.**
 - **There is no deadline to start a gift.** A gift that has not been started
   can be started at any time. Once started, it runs for 12 months.
 - **Window Hero verifies the home's square footage before it sends the invoice.** The invoice is for the plan at the verified size, which can differ from the price shown when the order was placed.

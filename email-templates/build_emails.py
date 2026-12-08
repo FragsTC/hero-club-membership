@@ -872,7 +872,7 @@ def hero_club_referral_credit():
 # paid once by the buyer. Prices are worked out from the signup page.
 
 GIFT_URL = "https://heroclub-membership.netlify.app/gift.html"
-GIFT_TERMS = ("Gift memberships are prepaid for the year and non-refundable. There is no deadline to start one, "
+GIFT_TERMS = ("Gifts are prepaid for the year and non-refundable. There is no deadline to start one, "
               "and it can be moved to another home we service before the first visit.")
 
 
@@ -919,7 +919,7 @@ def gift_offer_banner():
 def hero_club_gift_campaign_1():
     b = greeting()
     b += hero("Give a Year of a Cared-For Home",
-              "This holiday, give someone a Hero Club membership: a full year of gutters, house washing and windows, scheduled for them. Save 10% when you order by December 31.",
+              "This holiday, give someone a Hero Club plan: a full year of gutters, house washing and windows, scheduled for them. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_offer_banner()
     b += ticks("Why It Makes a Great Gift",
@@ -930,15 +930,15 @@ def hero_club_gift_campaign_1():
     b += gift_prices_card()
     b += closing("Thank you for being a {organization.name} customer. We&rsquo;d be glad to look after someone you care about.")
     return page("Give a year of a cared-for home, 10% off",
-                "Save 10% on a Hero Club gift membership: a year of home care, scheduled for them.",
-                b, footer("Questions about gift memberships? We&rsquo;re here to help."))
+                "Save 10% when you give a Hero Club plan: a year of home care, scheduled for them.",
+                b, footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."))
 
 
 # Campaign 2, send about December 16.
 def hero_club_gift_campaign_2():
     b = greeting()
     b += hero("The Gift That Shows Up All Year",
-              "Most gifts are opened once. A Hero Club membership comes back all year to clear the gutters, wash the house and clean the windows. Save 10% when you order by December 31.",
+              "Most gifts are opened once. A Hero Club plan comes back all year to clear the gutters, wash the house and clean the windows. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_offer_banner()
     b += ticks("Who It&rsquo;s Perfect For",
@@ -958,14 +958,14 @@ def hero_club_gift_campaign_2():
     b += closing("We keep it a surprise until the date you pick.")
     return page("The gift that shows up all year",
                 "Save 10% on a year of home care from Window Hero. Order by December 22 for a certificate before Christmas.",
-                b, footer("Questions about gift memberships? We&rsquo;re here to help."))
+                b, footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."))
 
 
 # Campaign 3, send December 21.
 def hero_club_gift_campaign_3():
     b = greeting()
     b += hero("Still Need a Gift? This One Needs No Shipping",
-              "Order a Hero Club gift membership today and print a gift announcement the moment you order. Save 10% when you order by December 31.",
+              "Order a Hero Club plan today and print a gift announcement the moment you order. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_offer_banner()
     b += ticks("Good to Know",
@@ -977,14 +977,14 @@ def hero_club_gift_campaign_3():
     b += closing("Happy holidays from all of us at {organization.name}.")
     return page("A last-minute gift that needs no shipping",
                 "Save 10% on a year of home care. Order today and print a gift announcement straight away.",
-                b, footer("Questions about gift memberships? We&rsquo;re here to help."))
+                b, footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."))
 
 
 # To the buyer, once the gift invoice is paid. Attach the certificate.
 def hero_club_gift_order_confirmed():
     b = greeting()
     b += hero("Your Gift Is Ready to Give",
-              "Thank you! Your Hero Club " + fillin("PLAN") + " gift membership for " + fillin("RECIPIENT NAME") +
+              "Thank you! Your Hero Club " + fillin("PLAN") + " plan for " + fillin("RECIPIENT NAME") +
               " is paid and confirmed. The gift certificate is attached to this email.")
     b += ticks("What Happens Next",
                ["Print the certificate or forward it whenever you like.",
@@ -994,7 +994,7 @@ def hero_club_gift_order_confirmed():
     b += card(callout(GIFT_TERMS), "#f7f9fc", border="#d9e2ec")
     b += closing("Thank you for giving the Hero Club. We&rsquo;ll take good care of them.")
     return page("Your Hero Club gift is ready to give",
-                "Your gift membership is paid and confirmed. The certificate is attached.",
+                "Your gift is paid and confirmed. The certificate is attached.",
                 b, footer("Questions about your gift? We&rsquo;re here to help."))
 
 
@@ -1006,7 +1006,7 @@ def hero_club_gift_welcome(tier_id):
         b = greeting()
         b += hero("You&rsquo;ve Been Given a Year of the Hero Club",
                   fillin("GIVER NAME") + " has given you a Hero Club " + t["name"] +
-                  " membership from Window Hero: a full year of home care, already paid for.",
+                  " plan from Window Hero: a full year of home care, already paid for.",
                   button("tel:{organization.phone}", "&#128222; Call or Text Us to Get Started", size=18, newtab=False))
         note = (" " + esc(t["note"]).rstrip(".") + ".") if t.get("note") else ""
         b += card(
@@ -1019,12 +1019,12 @@ def hero_club_gift_welcome(tier_id):
                    ["We&rsquo;ll call to confirm your home and book your first visit. You can also call or text us.",
                     "Your 12 months start the day you accept.",
                     "We schedule every visit for you, with a reminder before and a summary after.",
-                    "There is nothing to pay. Your membership is a gift."])
+                    "There is nothing to pay. Your plan is a gift."])
         b += card(callout(GUARANTEE), "#f7f9fc", border="#d9e2ec")
         b += closing("Welcome to the Hero Club. We&rsquo;re looking forward to taking care of your home.")
         return page("You&rsquo;ve been given a year of the Hero Club",
                     "Someone has given you a year of home care from Window Hero.",
-                    b, footer("Questions about your gift membership? We&rsquo;re here to help."))
+                    b, footer("Questions about your plan? We&rsquo;re here to help."))
     return build
 
 
