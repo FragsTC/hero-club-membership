@@ -64,9 +64,14 @@ async function fill(page, over = {}) {
     assert.strictEqual(await page.inputValue('#deliverOn'), expectedDate, 'delivery defaults to Christmas Day while it is ahead');
     // The page says how it works up front and numbers each step of the form.
     const how = await page.locator('#how li').allInnerTexts();
-    assert.strictEqual(how.length, 6);
-    assert.match(how[2], /nothing is charged today/i);
-    assert.match(how[3], /invoice within one business day/i); assert.match(how[4], /certificate/i); assert.match(how[5], /first visit/i);
+    assert.strictEqual(how.length, 3);
+    assert.match(how[0], /nothing is charged today/i);
+    assert.match(how[1], /invoice/i); assert.match(how[1], /within one business day/i); assert.match(how[1], /certificate/i);
+    assert.match(how[2], /first visit/i);
+    await page.click('#howNext');
+    assert.strictEqual(await page.locator('#howTrack li.on').count(), 1);
+    assert.match(await page.locator('#howTrack li.on').innerText(), /invoice/i, 'the next arrow shows the invoice step');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the carousel does not widen the page');
     assert.match(await page.locator('#afterSend').innerText(), /invoice within one business day/i);
     assert.deepStrictEqual(await page.locator('#giftForm .step').allInnerTexts(), [1, 2, 3, 4, 5, 6].map((n) => 'STEP ' + n + ' OF 6'));
     console.log('ok   prices follow the home size');
