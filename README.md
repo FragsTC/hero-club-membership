@@ -55,7 +55,9 @@ by); those need a home in the Hero Hub.
 `public/gift.html` takes an order for a prepaid Hero Club year given as a
 gift. `public/gift-certificate.html` is the office's certificate maker (not
 linked from anywhere). Both draw the card with `gift-cert.js` and
-`gift-cert.css`. The terms and office steps are in `docs/gift/`. Gift prices
+`gift-cert.css`. The terms and office steps are in `docs/gift/`; the terms page
+customers see, `public/gift-terms.html`, is made from the document with
+`python3 scripts/make-gift-terms.py`, so run that after changing the terms. Gift prices
 on the page must be each plan's year total; `scripts/check-agreement.js`
 checks them.
 

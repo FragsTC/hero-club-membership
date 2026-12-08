@@ -4,7 +4,13 @@ How the office handles a Hero Club gift order, from the gift page to the
 first visit. The rules customers see are in `gift-terms.md`.
 
 Office days before Christmas 2026: December 21, 22 and 23. The gift page
-promises a certificate before Christmas for orders placed by December 22.
+promises a certificate before Christmas for orders placed by December 22
+**and paid by December 23**.
+
+**December 23, before closing:** open every gift item in the Hub, check
+ServiceMinder for paid gift invoices, and send every certificate that is
+owed. Anything paid after that waits until the office reopens; the buyer
+already has a printable announcement from the gift page.
 
 ## 1. An order arrives
 
@@ -72,13 +78,22 @@ The buyer already has a printable announcement from the gift page.
 If the home is in a different size band from the one bought:
 
 - **Larger:** call the buyer, not the recipient. The buyer pays the
-  difference before the first visit.
+  difference before the first visit. If they would rather not, offer the
+  plan their payment does cover at the larger size, with any amount left
+  over as a credit toward extras, or offer to move the gift to another
+  home.
 - **Smaller:** the difference is a credit toward extra services at that
   home. Note it on the recipient's contact.
 
 If the recipient does not want it or cannot be reached: tell the buyer. The
 gift can be moved to another home, including the buyer's own. It is not
-refunded and it does not expire.
+refunded, and there is no deadline to start it.
+
+If the buyer gave no phone or email for the recipient, ask the buyer for one
+on the delivery date, or post the welcome letter to the gift address.
+
+If the delivery date arrives and the invoice is still unpaid: do not contact
+the recipient. Remind the buyer once. An unpaid order is not a gift yet.
 
 ## 5. During the year
 
@@ -102,6 +117,9 @@ Put the end date on the Hub item's **Due date** when the year starts, less
 
 Gift memberships are non-refundable, and the buyer ticked a box saying so
 before ordering. Offer to move the gift to another home, or to hold it until
-they are ready: it never expires. The one case where money goes back is when
-Window Hero cannot service any home the buyer names. That should not arise,
-because the home is checked before the invoice is sent.
+they are ready: there is no deadline to start it.
+
+The terms name one case where money is returned: Window Hero is unable to
+provide the service at all. That should not arise, because the home is
+checked before the invoice is sent. If it does, it is Tim's decision, not a
+routine refund.

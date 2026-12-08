@@ -871,8 +871,8 @@ def hero_club_referral_credit():
 # paid once by the buyer. Prices are worked out from the signup page.
 
 GIFT_URL = "https://heroclub-membership.netlify.app/gift.html"
-GIFT_TERMS = ("Gift memberships are prepaid for the year and non-refundable. They never expire and can be "
-              "moved to another home we service.")
+GIFT_TERMS = ("Gift memberships are prepaid for the year and non-refundable. There is no deadline to start one, "
+              "and it can be moved to another home we service before the first visit.")
 
 
 def gift_total(tier, size="s"):
@@ -924,9 +924,9 @@ def hero_club_gift_campaign_2():
         heading("How It Works", align="left", mb=10) +
         check_rows(["Choose a plan and tell us who it&rsquo;s for. It takes a few minutes.",
                     "We email your invoice, and your gift certificate as soon as it&rsquo;s paid.",
-                    "On the date you choose, we welcome them and book their first visit."],
+                    "After the date you choose, we welcome them and book their first visit."],
                    NAVY, cols=1, pad="4px 0") +
-        callout("<strong>Order by Tuesday, December 22</strong> to have the certificate in hand before Christmas. " + GIFT_TERMS, top=16),
+        callout("<strong>Order by Tuesday, December 22</strong> and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. " + GIFT_TERMS, top=16),
         "#f7f9fc", border="#d9e2ec")
     b += closing("We keep it a surprise until the date you pick.")
     return page("The gift that shows up all year",
@@ -941,7 +941,7 @@ def hero_club_gift_campaign_3():
               "Order a Hero Club gift membership today and print a gift announcement the moment you order.",
               gift_button("Give the Hero Club Today"))
     b += ticks("Good to Know",
-               ["Order by Tuesday, December 22 for the official certificate before Christmas.",
+               ["Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, for the official certificate before Christmas.",
                 "Ordering later? Print the announcement right away. The certificate follows.",
                 "We keep it a surprise until the date you choose.",
                 "It&rsquo;s a full year of gutters, house washing and windows, scheduled for them."])

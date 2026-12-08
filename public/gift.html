@@ -69,7 +69,10 @@
   .terms p { color: var(--white); }
   .agree { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; cursor: pointer; }
   #agree { width: 24px; height: 24px; flex: none; margin: 1px 0 0; accent-color: var(--perfect-day-yellow); }
-  .error { background: #3a1410; border: 1.5px solid var(--error); border-radius: 14px; padding: 12px 14px; color: #ffffff; }
+  /* The message stays on screen while the page scrolls to the problem. */
+  .error { position: fixed; z-index: 20; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
+    max-width: 616px; margin: 0 auto; background: #3a1410; border: 1.5px solid var(--error); border-radius: 14px; padding: 12px 14px; color: #ffffff; box-shadow: 0 10px 28px rgba(0,0,0,0.6); }
+  .card[data-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
   .btn { width: 100%; min-height: 60px; padding: 12px 24px; background: var(--perfect-day-yellow); color: var(--navy-dark); border: 0; border-radius: 999px;
     font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; cursor: pointer; }
   .btn:disabled { opacity: 0.6; cursor: default; }
@@ -83,7 +86,7 @@
   <header>
     <h1><em>Give a year of</em> a home, handled</h1>
   </header>
-  <p class="lede" id="intro">A Hero Club gift membership is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill.</p>
+  <p class="lede" id="intro">A Hero Club gift membership is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill for it.</p>
 
   <form id="giftForm" name="hero-club-gift" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:22px">
     <input type="hidden" name="form-name" value="hero-club-gift">
@@ -155,28 +158,31 @@
         <div class="group"><label for="giftNotes">Anything we should know? <span class="optional">(optional)</span></label>
           <textarea class="field" id="giftNotes" name="notes" maxlength="400"></textarea></div>
       </div>
-      <p class="hint" id="orderBy">Order by Tuesday, December 22 to have the certificate in hand before Christmas. Ordering later? You can print a gift announcement the moment you order.</p>
+      <p class="hint" id="orderBy">Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. Ordering later? You can print a gift announcement the moment you order.</p>
     </section>
 
     <section class="card" aria-labelledby="hTerms">
       <h2 id="hTerms">Before you order</h2>
       <div class="terms" id="terms">
         <p><strong>Gift memberships are non-refundable.</strong></p>
-        <p>A gift never expires, and it can be moved to another home we service, including your own. We confirm we can service the home before we send your invoice, so you never pay for a home we cannot do.</p>
+        <p>There is no deadline to start a gift. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
+        <p>Before the first visit, a gift can be moved to another home we service, including your own.</p>
+        <p>We confirm we can service the home before we send your invoice. If the home turns out to be in a larger size band than you chose, you pay the difference. If it is smaller, the difference becomes a credit toward extra services there.</p>
+        <p><a href="gift-terms.html" target="_blank" rel="noopener">Read the full gift terms</a></p>
       </div>
       <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span>I understand that a gift membership is non-refundable.</span></label>
       <p class="error" id="formError" role="alert" tabindex="-1" hidden></p>
       <button type="submit" class="btn" id="btnSend">Send my gift order</button>
-      <p class="hint">Nothing is charged today. We email your invoice within one business day, and your certificate as soon as it is paid.</p>
+      <p class="hint">Nothing is charged today. We email your invoice within one business day, and your certificate as soon as it is paid. Orders placed after December 23 are invoiced when our office reopens after Christmas.</p>
     </section>
   </form>
 
   <section class="card print-keep" id="done" aria-labelledby="hDone" hidden>
     <h2 id="hDone" class="no-print" tabindex="-1">Your gift order is in</h2>
     <ol class="next no-print">
-      <li>We check that we can service the home, then email your invoice within one business day.</li>
+      <li>We check that we can service the home, then email your invoice within one business day. Orders placed after December 23 are invoiced when our office reopens after Christmas.</li>
       <li>As soon as it is paid, we email you the official gift certificate.</li>
-      <li>On the delivery date, we welcome them and book their first visit.</li>
+      <li>After the delivery date, we welcome them and book their first visit.</li>
     </ol>
     <p class="no-print">Need something to hand over today? Print this announcement.</p>
     <div id="announcement"></div>
@@ -233,6 +239,13 @@ function showPrices() {
     : 'Not sure? Pick your best guess. We confirm the size with them before the first visit.';
 }
 document.querySelectorAll('input[name="size-choice"]').forEach(function(r) { r.addEventListener('change', showPrices); });
+// Fixing something clears the message, so it never sits over the form.
+form.addEventListener('input', clearError);
+form.addEventListener('change', function(e) {
+  clearError();
+  if (e.target.name === 'size-choice') $('sizeCard').setAttribute('data-invalid', 'false');
+  if (e.target.name === 'plan-choice') $('planCard').setAttribute('data-invalid', 'false');
+});
 showPrices();
 
 // Delivery date: Christmas Day while it is still ahead, otherwise today.
@@ -249,25 +262,31 @@ var REQUIRED = [
   ['buyName', 'your name'],
   ['buyPhone', 'your phone number with area code', function(v) { var d = v.replace(/\D/g, ''); return d.length >= 10 && d.length <= 15; }],
   ['buyEmail', 'your email address', function(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }],
-  ['deliverOn', 'a delivery date', function(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v); }]
+  ['deliverOn', 'a delivery date that is today or later', function(v) { return /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= isoDate(new Date()); }]
 ];
 
-function showError(text, focusEl) {
+// The message is fixed to the bottom of the window, so it is readable while
+// the page scrolls to the first thing that needs fixing.
+function showError(text, focusEl, scrollEl) {
   var e = $('formError'); e.textContent = text; e.hidden = false;
-  (focusEl || e).focus({ preventScroll: true });
-  (focusEl || e).scrollIntoView({ block: 'center' });
+  if (focusEl) focusEl.focus({ preventScroll: true });
+  (scrollEl || focusEl || e).scrollIntoView({ block: 'center' });
 }
+function clearError() { $('formError').hidden = true; }
 
 // Returns the list of problems and marks the fields.
 function problems() {
   var out = [], first = null;
-  if (!picked('size-choice')) { out.push('the size of their home'); first = first || document.querySelector('input[name="size-choice"]'); }
-  if (!picked('plan-choice')) { out.push('a plan'); first = first || document.querySelector('input[name="plan-choice"]'); }
+  var noSize = !picked('size-choice'), noPlan = !picked('plan-choice'), card = null;
+  $('sizeCard').setAttribute('data-invalid', String(noSize));
+  $('planCard').setAttribute('data-invalid', String(noPlan));
+  if (noSize) { out.push('the size of their home'); first = first || document.querySelector('input[name="size-choice"]'); card = card || $('sizeCard'); }
+  if (noPlan) { out.push('a plan'); first = first || document.querySelector('input[name="plan-choice"]'); card = card || $('planCard'); }
   REQUIRED.forEach(function(f) {
     var el = $(f[0]), v = val(f[0]), ok = v !== '' && (!f[2] || f[2](v));
     if (ok) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); out.push(f[1]); first = first || el; }
   });
-  return { list: out, first: first };
+  return { list: out, first: first, card: card };
 }
 
 function send() {
@@ -286,7 +305,7 @@ form.addEventListener('submit', function(e) {
   if (sending) return;
   $('formError').hidden = true;
   var p = problems();
-  if (p.list.length) { showError('Please add ' + p.list.join(', ') + '.', p.first); return; }
+  if (p.list.length) { showError('Please add ' + p.list.join(', ') + '.', p.first, p.card); return; }
   if (!$('agree').checked) { showError('Please tick the box to confirm you understand a gift membership is non-refundable.', $('agree')); return; }
 
   var size = picked('size-choice'), plan = GIFT[picked('plan-choice')], price = plan[size];

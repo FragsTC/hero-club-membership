@@ -20,14 +20,15 @@ before that review; have it checked when the membership agreement is.
   $1,428, $1,668 or $2,268, depending on the plan and the size of the home.
   A home over 3,500 sq ft is quoted.
 - Window Hero confirms it can service the home, then emails the buyer an
-  invoice. The gift is confirmed when the invoice is paid.
+  invoice. The gift is confirmed when the invoice is paid. Nothing is owed
+  until then, and an unpaid order can simply be dropped.
 - The recipient is never billed for the gift.
 
 ## No refunds
 
 - **A gift membership is non-refundable once it is paid.**
-- **A gift never expires.** If it has not been started, it can be started at
-  any time.
+- **There is no deadline to start a gift.** A gift that has not been started
+  can be started at any time. Once started, it runs for 12 months.
 - **A gift can be moved** to another home Window Hero services, including
   the buyer's own, at any time before the first visit. If the new home is in
   a different size band, the next two points apply.
@@ -35,6 +36,9 @@ before that review; have it checked when the membership agreement is.
   buyer pays the difference before the first visit.
 - If the home turns out to be in a smaller size band, the difference becomes
   a credit toward additional services at that home. It is not refunded.
+- If Window Hero is unable to provide the service at all, it returns what
+  was paid for the part it did not provide. This is the only case in which
+  money is returned.
 
 ## The year
 

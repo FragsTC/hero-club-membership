@@ -50,7 +50,7 @@
     card.appendChild(body);
 
     card.appendChild(el('div', 'gc-foot', isCert
-      ? 'To set up your first visit, call or text Window Hero at ' + PHONE + '. This gift never expires.'
+      ? 'To set up your first visit, call or text Window Hero at ' + PHONE + '. There is no deadline to start.'
       : 'Your official certificate follows by email. Questions? Call or text Window Hero at ' + PHONE + '.'));
     target.appendChild(card);
   }

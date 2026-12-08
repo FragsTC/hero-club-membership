@@ -19,6 +19,12 @@ async function open(browser, origin, opts = {}) {
   return { ctx, page, state };
 }
 
+// True when any part of the element is inside the window.
+const onScreen = (page, sel) => page.evaluate((s) => {
+  const r = document.querySelector(s).getBoundingClientRect();
+  return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
+}, sel);
+
 async function fill(page, over = {}) {
   const v = Object.assign({ size: 's', plan: 'silver', recName: 'Sam Parent', recAddress: '9 Oak Hollow Ct', recCity: 'Durham', recState: 'nc',
     recZip: '27701', recContact: '919-555-0199', buyName: 'Pat Buyer', buyPhone: '(919) 555-0100', buyEmail: 'pat@example.com',
@@ -45,7 +51,9 @@ async function fill(page, over = {}) {
     await page.check('input[name="size-choice"][value="l"]', { force: true });
     for (const t of await prices()) assert.doesNotMatch(t, /\$/, 'no price is shown for a home over 3,500 sq ft');
     assert.match(await page.locator('#sizeNote').innerText(), /call you with a price/i);
-    assert.strictEqual(await page.inputValue('#deliverOn'), '2026-12-25', 'delivery defaults to Christmas Day');
+    const today = await page.evaluate(() => { const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); });
+    const expectedDate = today <= '2026-12-25' ? '2026-12-25' : today;
+    assert.strictEqual(await page.inputValue('#deliverOn'), expectedDate, 'delivery defaults to Christmas Day while it is ahead');
     console.log('ok   prices follow the home size');
     await ctx.close();
 
@@ -59,7 +67,7 @@ async function fill(page, over = {}) {
     const want = { 'form-name': 'hero-club-gift', plan: 'Silver', 'home-size': 'up to 2,500 sq ft', price: '$1,068 one-time',
       'buyer-name': 'Pat Buyer', 'buyer-phone': '(919) 555-0100', 'buyer-email': 'pat@example.com', 'recipient-name': 'Sam Parent',
       'recipient-contact': '919-555-0199', address: '9 Oak Hollow Ct', city: 'Durham', state: 'NC', zip: '27701',
-      'deliver-on': '2026-12-25', 'gift-message': 'Merry Christmas, Mom!', notes: 'Call me first' };
+      'deliver-on': await page.inputValue('#deliverOn'), 'gift-message': 'Merry Christmas, Mom!', notes: 'Call me first' };
     for (const k of Object.keys(want)) assert.strictEqual(p.get(k), want[k], k);
     assert.strictEqual(await page.locator('#giftForm').isHidden(), true);
     const card = await page.locator('#announcement').innerText();
@@ -76,8 +84,9 @@ async function fill(page, over = {}) {
     await page.waitForSelector('#formError:not([hidden])');
     assert.strictEqual(state.posts.length, 0, 'nothing is sent without the tick');
     assert.match(await page.locator('#formError').innerText(), /non-refundable/i);
+    assert.ok(await onScreen(page, '#formError'), 'the message is on screen');
+    assert.ok(await onScreen(page, '#agree'), 'and so is the box to tick');
     assert.match(await page.locator('#terms').innerText(), /non-refundable/i);
-    assert.match(await page.locator('#terms').innerText(), /never expires?/i);
     console.log('ok   the non-refundable box is required');
     await ctx.close();
 
@@ -90,6 +99,8 @@ async function fill(page, over = {}) {
     assert.strictEqual(await page.getAttribute('#recAddress', 'aria-invalid'), 'true');
     assert.strictEqual(await page.getAttribute('#buyEmail', 'aria-invalid'), 'true');
     assert.strictEqual(await page.evaluate(() => document.activeElement.id), 'recAddress', 'focus goes to the first problem');
+    assert.ok(await onScreen(page, '#formError'), 'the message is on screen');
+    assert.ok(await onScreen(page, '#recAddress'), 'and so is the first problem');
     await page.fill('#recAddress', '9 Oak Hollow Ct'); await page.fill('#buyEmail', 'pat@example.com');
     ({ ctx, page, state } = { ctx, page, state });
     await page.click('#btnSend');
@@ -104,7 +115,37 @@ async function fill(page, over = {}) {
     await page.click('#btnSend');
     await page.waitForSelector('#formError:not([hidden])');
     assert.strictEqual(state.posts.length, 0);
+    assert.ok(await onScreen(page, '#formError'), 'the message is on screen');
+    assert.ok(await onScreen(page, '#sizeCard'), 'the home size card is on screen');
+    assert.strictEqual(await page.getAttribute('#sizeCard', 'data-invalid'), 'true');
+    assert.strictEqual(await page.getAttribute('#planCard', 'data-invalid'), 'true');
     console.log('ok   a plan and home size are required');
+    await ctx.close();
+
+    // A delivery date in the past is refused.
+    ({ ctx, page, state } = await open(browser, server.origin));
+    await fill(page);
+    await page.evaluate(() => { document.getElementById('deliverOn').value = '2020-01-01'; });
+    await page.click('#btnSend');
+    await page.waitForSelector('#formError:not([hidden])');
+    assert.strictEqual(state.posts.length, 0);
+    assert.strictEqual(await page.getAttribute('#deliverOn', 'aria-invalid'), 'true');
+    console.log('ok   a past delivery date is refused');
+    await ctx.close();
+
+    // The terms a buyer agrees to are on the page and on their own page.
+    ({ ctx, page, state } = await open(browser, server.origin));
+    const onPage = await page.locator('#terms').innerText();
+    for (const need of [/non-refundable/i, /no deadline to start/i, /before the first visit/i, /larger/i, /credit/i, /12 months/i]) assert.match(onPage, need);
+    assert.doesNotMatch(await page.locator('body').innerText(), /never expires?/i, 'no unqualified "never expires"');
+    assert.strictEqual(await page.getAttribute('#terms a', 'href'), 'gift-terms.html');
+    await page.goto(server.origin + '/gift-terms.html');
+    const md = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'docs', 'gift', 'gift-terms.md'), 'utf8');
+    const flat = (t) => t.replace(/\*\*/g, '').replace(/\s+/g, ' ').toLowerCase();
+    const items = await page.locator('main li').allInnerTexts();
+    assert.ok(items.length >= 14, 'the terms page lists every term (' + items.length + ')');
+    for (const li of items) assert.ok(flat(md).includes(flat(li)), 'docs/gift/gift-terms.md does not have: ' + li.slice(0, 70));
+    console.log('ok   the terms are shown and match the document');
     await ctx.close();
 
     // A home over 3,500 sq ft still orders, with the price to be quoted.
