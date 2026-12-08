@@ -1,6 +1,6 @@
 # Hero Club email templates
 
-Thirteen ServiceMinder email templates for the Hero Club, in the same design
+Twenty ServiceMinder email templates for the Hero Club (thirteen for members and seven for gift memberships), in the same design
 as the other Window Hero emails. The files are in `emails/` and all start
 with `hero-club-`.
 
@@ -91,6 +91,35 @@ The other emails need nothing typed in.
   says $54, which matches the signup page. If the copy in ServiceMinder is
   the old one, paste the new file over it.
 - Nothing else was changed.
+
+## Gift membership emails
+
+Seven more templates, all starting with `hero-club-gift-`, for the Christmas
+gift campaign and the orders that follow. The gift page is
+`https://heroclub-membership.netlify.app/gift.html`.
+
+| File | Send it when | ServiceMinder template type | Subject line |
+|---|---|---|---|
+| `hero-club-gift-campaign-1.html` | About December 11, to past customers | Email campaign | Give a year of a cared-for home |
+| `hero-club-gift-campaign-2.html` | About December 16, to past customers | Email campaign | The gift that shows up all year |
+| `hero-club-gift-campaign-3.html` | December 21, to past customers | Email campaign | Still need a gift? This one needs no shipping |
+| `hero-club-gift-order-confirmed.html` | To the buyer, when the gift invoice is paid. Attach the certificate | Ad hoc | Your Hero Club gift is ready to give |
+| `hero-club-gift-welcome-bronze.html`, `-silver.html`, `-gold.html` | To the recipient, on or after the delivery date | Ad hoc | You've been given a year of the Hero Club |
+
+Blanks to type in:
+
+| Email | Blanks |
+|---|---|
+| Order confirmed | `[PLAN]`, `[RECIPIENT NAME]`, `[DELIVERY DATE]` |
+| Welcome to the recipient | `[GIVER NAME]` |
+
+The three campaign emails need nothing typed in. They mention the December
+22 order-by date, so do not reuse them after Christmas without changing
+that. Send campaign 3 on the morning of December 21 at the latest.
+
+Before the first send, check who is on the list. People who are already
+Hero Club members can still buy a gift, so there is no need to exclude
+them.
 
 ## Testing the shortcodes
 

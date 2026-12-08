@@ -865,6 +865,141 @@ def hero_club_referral_credit():
                 b, footer("Questions about your credit? We&rsquo;re here to help."))
 
 
+# ---------- Hero Club gift memberships ----------
+#
+# A gift is a prepaid year: the plan's down payment plus 12 monthly charges,
+# paid once by the buyer. Prices are worked out from the signup page.
+
+GIFT_URL = "https://heroclub-membership.netlify.app/gift.html"
+GIFT_TERMS = ("Gift memberships are prepaid for the year and non-refundable. They never expire and can be "
+              "moved to another home we service.")
+
+
+def gift_total(tier, size="s"):
+    monthly, down = tier["price"][size]
+    return "$" + format(down + 12 * monthly, ",")
+
+
+def gift_button(label="Give the Hero Club"):
+    return button(GIFT_URL, label)
+
+
+def gift_prices_card():
+    t = load_tiers()
+    rows = [(t[k]["name"], "from " + gift_total(t[k]) + " for the year") for k in ("bronze", "silver", "gold")]
+    return summary("Gift Memberships at a Glance", rows,
+                   note="Prices shown are for homes up to 2,500 sq ft. " + GIFT_TERMS)
+
+
+# Campaign 1, send about December 11.
+def hero_club_gift_campaign_1():
+    b = greeting()
+    b += hero("Give a Year of a Cared-For Home",
+              "This Christmas, give someone a Hero Club membership: a full year of gutters, house washing and windows, scheduled for them.",
+              gift_button())
+    b += ticks("Why It Makes a Great Gift",
+               ["It suits the person who has everything, or who shouldn&rsquo;t be up a ladder.",
+                "You pay once. They never get a bill.",
+                "We schedule every visit for them, all year.",
+                "It arrives as a certificate you can print or email."])
+    b += gift_prices_card()
+    b += closing("Thank you for being a {organization.name} customer. We&rsquo;d be glad to look after someone you care about.")
+    return page("Give a year of a cared-for home",
+                "A Hero Club gift membership: a year of home care, scheduled for them. You pay once.",
+                b, footer("Questions about gift memberships? We&rsquo;re here to help."))
+
+
+# Campaign 2, send about December 16.
+def hero_club_gift_campaign_2():
+    b = greeting()
+    b += hero("The Gift That Shows Up All Year",
+              "Most gifts are opened once. A Hero Club membership comes back all year to clear the gutters, wash the house and clean the windows.",
+              gift_button())
+    b += ticks("Who It&rsquo;s Perfect For",
+               ["Parents and grandparents who shouldn&rsquo;t be climbing ladders.",
+                "New homeowners finding out how much there is to keep up with.",
+                "The person who says they don&rsquo;t need anything.",
+                "Anyone who would rather spend their weekends on something else."])
+    b += card(
+        heading("How It Works", align="left", mb=10) +
+        check_rows(["Choose a plan and tell us who it&rsquo;s for. It takes a few minutes.",
+                    "We email your invoice, and your gift certificate as soon as it&rsquo;s paid.",
+                    "On the date you choose, we welcome them and book their first visit."],
+                   NAVY, cols=1, pad="4px 0") +
+        callout("<strong>Order by Tuesday, December 22</strong> to have the certificate in hand before Christmas. " + GIFT_TERMS, top=16),
+        "#f7f9fc", border="#d9e2ec")
+    b += closing("We keep it a surprise until the date you pick.")
+    return page("The gift that shows up all year",
+                "Give a year of home care from Window Hero. Order by December 22 for a certificate before Christmas.",
+                b, footer("Questions about gift memberships? We&rsquo;re here to help."))
+
+
+# Campaign 3, send December 21.
+def hero_club_gift_campaign_3():
+    b = greeting()
+    b += hero("Still Need a Gift? This One Needs No Shipping",
+              "Order a Hero Club gift membership today and print a gift announcement the moment you order.",
+              gift_button("Give the Hero Club Today"))
+    b += ticks("Good to Know",
+               ["Order by Tuesday, December 22 for the official certificate before Christmas.",
+                "Ordering later? Print the announcement right away. The certificate follows.",
+                "We keep it a surprise until the date you choose.",
+                "It&rsquo;s a full year of gutters, house washing and windows, scheduled for them."])
+    b += gift_prices_card()
+    b += closing("Merry Christmas from all of us at {organization.name}.")
+    return page("A last-minute gift that needs no shipping",
+                "Give a year of home care. Order today and print a gift announcement straight away.",
+                b, footer("Questions about gift memberships? We&rsquo;re here to help."))
+
+
+# To the buyer, once the gift invoice is paid. Attach the certificate.
+def hero_club_gift_order_confirmed():
+    b = greeting()
+    b += hero("Your Gift Is Ready to Give",
+              "Thank you! Your Hero Club " + fillin("PLAN") + " gift membership for " + fillin("RECIPIENT NAME") +
+              " is paid and confirmed. The gift certificate is attached to this email.")
+    b += ticks("What Happens Next",
+               ["Print the certificate or forward it whenever you like.",
+                "We won&rsquo;t contact them before " + fillin("DELIVERY DATE") + ".",
+                "After that date, we welcome them and book their first visit.",
+                "Their 12 months start the day they accept, so none of the gift is used up waiting."])
+    b += card(callout(GIFT_TERMS), "#f7f9fc", border="#d9e2ec")
+    b += closing("Thank you for giving the Hero Club. We&rsquo;ll take good care of them.")
+    return page("Your Hero Club gift is ready to give",
+                "Your gift membership is paid and confirmed. The certificate is attached.",
+                b, footer("Questions about your gift? We&rsquo;re here to help."))
+
+
+# To the recipient, on or after the delivery date. One per plan.
+def hero_club_gift_welcome(tier_id):
+    def build():
+        t = load_tiers()[tier_id]
+        included = [esc(s) for s in t["services"] if "off any additional" not in s]
+        b = greeting()
+        b += hero("You&rsquo;ve Been Given a Year of the Hero Club",
+                  fillin("GIVER NAME") + " has given you a Hero Club " + t["name"] +
+                  " membership from Window Hero: a full year of home care, already paid for.",
+                  button("tel:{organization.phone}", "&#128222; Call or Text Us to Get Started", size=18, newtab=False))
+        note = (" " + esc(t["note"]) + ".") if t.get("note") else ""
+        b += card(
+            heading("Your " + t["name"] + " Plan", size=24, mb=6) +
+            p("Over your 12 months, your gift includes:", mb=14, align="center") +
+            check_rows(included, NAVY, cols=1, pad="4px 0") +
+            callout("<strong>" + t["discount"] + " off any additional service</strong> you ask for, billed to you only if you order one." + note, top=18),
+            "#fff9e8", border="#f1d38a")
+        b += ticks("What Happens Next",
+                   ["We&rsquo;ll call to confirm your home and book your first visit. You can also call or text us.",
+                    "Your 12 months start the day you accept.",
+                    "We schedule every visit for you, with a reminder before and a summary after.",
+                    "There is nothing to pay. Your membership is a gift."])
+        b += card(callout(GUARANTEE), "#f7f9fc", border="#d9e2ec")
+        b += closing("Welcome to the Hero Club. We&rsquo;re looking forward to taking care of your home.")
+        return page("You&rsquo;ve been given a year of the Hero Club",
+                    "Someone has given you a year of home care from Window Hero.",
+                    b, footer("Questions about your gift membership? We&rsquo;re here to help."))
+    return build
+
+
 # ---------- Shortcode test emails ----------
 #
 # Not for customers. Each lists shortcodes by name next to the real shortcode,
@@ -949,6 +1084,13 @@ if __name__ == "__main__":
                      ("hero-club-referral-invite.html", hero_club_referral_invite),
                      ("hero-club-referral-named.html", hero_club_referral_named),
                      ("hero-club-referral-credit.html", hero_club_referral_credit),
+                     ("hero-club-gift-campaign-1.html", hero_club_gift_campaign_1),
+                     ("hero-club-gift-campaign-2.html", hero_club_gift_campaign_2),
+                     ("hero-club-gift-campaign-3.html", hero_club_gift_campaign_3),
+                     ("hero-club-gift-order-confirmed.html", hero_club_gift_order_confirmed),
+                     ("hero-club-gift-welcome-bronze.html", hero_club_gift_welcome("bronze")),
+                     ("hero-club-gift-welcome-silver.html", hero_club_gift_welcome("silver")),
+                     ("hero-club-gift-welcome-gold.html", hero_club_gift_welcome("gold")),
                      ("test-shortcodes-contact.html", shortcode_test("contact")),
                      ("test-shortcodes-proposal.html", shortcode_test("proposal")),
                      ("test-shortcodes-appointment.html", shortcode_test("appointment")),

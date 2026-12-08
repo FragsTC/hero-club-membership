@@ -16,7 +16,7 @@ Live at https://heroclub-membership.netlify.app (Netlify site
 | `public/manifest.webmanifest`, `public/icons/` | Home-screen name and icons |
 | `public/fonts/` | Barlow and Noto Sans (SIL Open Font License) |
 | `public/photos/` | Numbered files are landing tiles (480px squares). `plan-*.jpg` are the plan card photos and `bg-*.jpg` the page backgrounds |
-| `netlify/functions/submission-created.js` | Adds each request to monday.com |
+| `netlify/functions/submission-created.js` | Adds each request and gift order to the Hero Hub |
 | `netlify.toml` | Tells Netlify to serve `public/` and where the function is |
 
 ## Flow
@@ -31,19 +31,33 @@ email instead.
 
 Each accepted request goes to three places:
 
-1. **Netlify Forms**, under the `heroclub-membership` project.
-2. **Email**, if a notification is set up on the form in Netlify.
-3. **monday.com**, on the "Hero Club Requests" board. The function
-   `submission-created.js` runs on every accepted submission and creates one
-   item per request.
+1. **Netlify Forms**, under the `heroclub-membership` project. Signup
+   requests are the form `hero-club-lead`; gift orders are `hero-club-gift`.
+2. **Email**, if a notification is set up on the form in Netlify. Each form
+   needs its own.
+3. **The Hero Hub**, as an item in **New leads** on Tim's board. The function
+   `submission-created.js` runs on every accepted submission and calls the
+   Hub's database function `hero_club_intake`.
 
-The monday.com step needs an environment variable on the Netlify project:
-`monday_api_key` (or `MONDAY_API_TOKEN`), a monday.com API token that can add
-items to the board. Set it for the production context and redeploy afterwards.
-Without it the function logs a message and does nothing; the request is still
-in Netlify Forms and the email still goes out. The board id and column ids are
-at the top of the function. If a column is deleted or recreated on the board,
-update its id there.
+The Hero Hub step needs an environment variable on the Netlify project,
+`HERO_HUB_INTAKE_KEY`, a secret the Hub checks. Without it the function logs
+a message and does nothing; the request is still in Netlify Forms and the
+email still goes out. The Hub side is in `docs/hero-hub/`, including how to
+change the key.
+
+Requests used to go to a monday.com board. That step was removed on
+2026-12-08. Some documents in `docs/agreement/` and `docs/referrals/` still
+describe tracking columns on that board (Signed on, Renewal date, Referred
+by); those need a home in the Hero Hub.
+
+## Gift memberships
+
+`public/gift.html` takes an order for a prepaid Hero Club year given as a
+gift. `public/gift-certificate.html` is the office's certificate maker (not
+linked from anywhere). Both draw the card with `gift-cert.js` and
+`gift-cert.css`. The terms and office steps are in `docs/gift/`. Gift prices
+on the page must be each plan's year total; `scripts/check-agreement.js`
+checks them.
 
 ## Membership agreement
 
@@ -89,6 +103,16 @@ it reads the credit amounts from the signup page.
 An earlier version with referral links, a banner on this page and a link
 maker page was built and then removed. It is in the git history at commit
 `847dd6b` if it is wanted later.
+
+## Tests
+
+```
+node --test tests/*.test.js
+node tests/gift.e2e.js
+node scripts/check-agreement.js
+```
+
+`gift.e2e.js` opens the gift pages in a browser and needs Playwright.
 
 ## Common changes
 

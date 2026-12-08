@@ -14,3 +14,5 @@ make docs/referrals/office-steps.md                   6-referral-office-steps
 make docs/referrals/messages.md                       7-referral-messages
 make docs/sales/tech-scripts.md                       8-tech-scripts
 make email-templates/HERO-CLUB-EMAILS.md              9-email-templates-guide
+make docs/gift/gift-terms.md                           11-gift-terms
+make docs/gift/office-steps.md                         12-gift-office-steps
