@@ -81,7 +81,7 @@ async function fill(page, over = {}, stopAt = 6) {
     assert.strictEqual(how.length, 3);
     assert.match(how[0], /nothing is charged today/i);
     assert.match(how[1], /invoice/i); assert.match(how[1], /within one business day/i); assert.match(how[1], /certificate/i);
-    assert.match(how[2], /we email it to them for you/i);
+    assert.match(how[2], /have us email it to them on the date you choose/i);
     await page.click('#howNext');
     assert.strictEqual(await page.locator('#howTrack li.on').count(), 1);
     assert.match(await page.locator('#howTrack li.on').innerText(), /invoice/i, 'the next arrow shows the invoice step');
