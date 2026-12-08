@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Give the Hero Club | Window Hero</title>
-<meta name="description" content="Give a year of home care from Window Hero. A Hero Club gift plan covers gutters, house washing and windows, scheduled for them.">
+<meta name="description" content="Give a year of home care from Window Hero. A Hero Club plan covers gutters, house washing and windows, scheduled for them.">
 <meta name="theme-color" content="#00111d">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="gift-cert.css">
@@ -339,7 +339,7 @@
     <header>
       <h1><em>Give them</em> a clean home, <b>all year</b></h1>
     </header>
-    <p class="lede" id="intro">A Hero Club gift plan is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill for it.</p>
+    <p class="lede" id="intro">A Hero Club plan is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill for it.</p>
   </div>
 </div>
 <main class="print-root">
@@ -376,7 +376,7 @@
       <button type="button" aria-label="Show: within one business day"><span><i></i></span></button>
       <button type="button" aria-label="Show: on the day you choose"><span><i></i></span></button>
     </div>
-    <ol class="how-track" id="howTrack" tabindex="0" aria-label="How a gift plan works, in three steps">
+    <ol class="how-track" id="howTrack" tabindex="0" aria-label="How the gift works, in three steps">
       <li class="on">
         <span class="how-when">Today</span>
         <strong>You order in three minutes</strong>
@@ -480,12 +480,12 @@
         <span class="sum-who" id="sumWho"></span>
       </div>
       <div class="terms" id="terms">
-        <p><strong>A gift is for the home in this order and cannot be moved to another home. Gift plans are non-refundable and cannot be redeemed for cash.</strong></p>
+        <p><strong>A gift is for the home in this order and cannot be moved to another home. Gifts are non-refundable and cannot be redeemed for cash.</strong></p>
         <p>We verify the home's square footage before we send your invoice. Your invoice is for the plan at the verified size, so it can differ from the price shown here.</p>
         <p>There is no deadline to start a gift. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
         <p><a href="gift-terms.html" target="_blank" rel="noopener">Read the full gift terms</a></p>
       </div>
-      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span>I understand that a gift plan cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify the home's square footage and invoice me for the plan at that size.</span></label>
+      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span>I understand that a gift cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify the home's square footage and invoice me for the plan at that size.</span></label>
       <div class="after" id="afterSend">
         <strong>What happens when you send this</strong>
         <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>We email your invoice within one business day. Nothing is charged today.</span></p>
@@ -600,7 +600,7 @@ function showSummary() {
   $('summary').hidden = !(size && id);
   if (!size || !id) return;
   var full = GIFT[id][size], who = val('recName'), price = $('sumPrice');
-  $('sumPlan').textContent = GIFT[id].name + ' gift plan';
+  $('sumPlan').textContent = GIFT[id].name + ' plan';
   $('sumWho').textContent = (who ? 'For ' + who + ', home ' : 'Home ') + SIZES[size];
   price.textContent = full ? money(giftPrice(full)) : 'Price to be quoted';
   price.classList.toggle('is-text', !full);
@@ -711,7 +711,7 @@ form.addEventListener('submit', function(e) {
   if (step < LAST) { nextStep(); return; }
   var p = problems();
   if (p.list.length) { goStep(p.step, true); showError('Please add ' + p.list.join(', ') + '.', p.first, p.card); return; }
-  if (!$('agree').checked) { showError('Please tick the box to confirm you understand a gift plan is non-refundable.', $('agree')); return; }
+  if (!$('agree').checked) { showError('Please tick the box to confirm you understand a gift is non-refundable.', $('agree')); return; }
 
   var size = picked('size-choice'), plan = GIFT[picked('plan-choice')], full = plan[size], price = full ? giftPrice(full) : 0;
   $('recState').value = val('recState').toUpperCase();
