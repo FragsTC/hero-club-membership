@@ -919,7 +919,7 @@ def gift_offer_banner():
 def hero_club_gift_campaign_1():
     b = greeting()
     b += hero("Give a Year of a Cared-For Home",
-              "This Christmas, give someone a Hero Club membership: a full year of gutters, house washing and windows, scheduled for them. Save 10% when you order by December 31.",
+              "This holiday, give someone a Hero Club membership: a full year of gutters, house washing and windows, scheduled for them. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_offer_banner()
     b += ticks("Why It Makes a Great Gift",
@@ -974,7 +974,7 @@ def hero_club_gift_campaign_3():
                 "We keep it a surprise until the date you choose.",
                 "It&rsquo;s a full year of gutters, house washing and windows, scheduled for them."])
     b += gift_prices_card()
-    b += closing("Merry Christmas from all of us at {organization.name}.")
+    b += closing("Happy holidays from all of us at {organization.name}.")
     return page("A last-minute gift that needs no shipping",
                 "Save 10% on a year of home care. Order today and print a gift announcement straight away.",
                 b, footer("Questions about gift memberships? We&rsquo;re here to help."))
