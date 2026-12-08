@@ -134,6 +134,44 @@
   .hint { font-size: 0.875rem; color: var(--text-3); }
   .card[data-invalid="true"] { outline: 2px solid var(--error); outline-offset: 2px; }
 
+  /* one step at a time: only the current card shows, with Back and Next inside it */
+  #giftForm { scroll-margin-top: 14px; }
+  .wiz .card:not(.current) { display: none; }
+  .wiz-nav { display: flex; gap: 10px; }
+  .wiz-nav .btn.second { flex: 0 0 auto; width: auto; min-height: 62px; padding: 12px 22px; }
+  .wiz-nav .btn:only-child, .wiz-nav .btn.second:last-child { flex: 1 1 auto; }
+  .wiz-nav [hidden] + .btn { flex: 1 1 auto; }
+  .wiz-nav .btn[hidden] { display: none; }
+  .card h2:focus { outline: none; }
+  .wiz-nav { position: sticky; bottom: max(10px, env(safe-area-inset-bottom)); z-index: 5; margin: 0 -8px -8px; padding: 8px; border-radius: 999px; background: rgba(0,17,29,0.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 -10px 24px -14px rgba(0,0,0,0.7); }
+  .wiz .error { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 88px); }
+  .wiz .plans { gap: 10px; }
+  .wiz .plan-photo { height: 58px; padding-bottom: 6px; }
+  .wiz .plan-name { font-size: 1.5rem; }
+  .wiz .plan-visits { padding: 6px 10px; margin-right: 40px; }
+  .wiz .plan-pick { top: 14px; right: 12px; width: 26px; height: 26px; background-size: 14px; }
+  .wiz .plan-body { gap: 6px; padding: 4px 16px 12px; }
+  .wiz .plan-price { font-size: 1.75rem; }
+  .wiz .plan-was { flex: 0 1 auto; margin-top: 0; font-size: 0.875rem; }
+  .wiz .plan-was strong { font-size: 1rem; }
+  .wiz .plan-once { display: none; }
+  .wiz .plans input:checked + .plan .plan-once { display: block; flex: 1 1 100%; }
+  .wiz textarea.field { min-height: 3.9em; }
+  .wiz .fine { display: none; }
+  .wiz .summary { padding: 12px 16px; }
+  .wiz .plan-what { display: none; }
+  .wiz .plans input:checked + .plan .plan-what { display: grid; }
+  .plan-more { display: none; font-size: 0.875rem; color: var(--text-3); }
+  .wiz .plan-more { display: block; }
+  .wiz .plans input:checked + .plan .plan-more { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .wiz .card.current { animation: stepIn 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+    .wiz.back .card.current { animation-name: stepBack; }
+    .wiz .plans input:checked + .plan .plan-what { animation: rise 0.4s ease-out both; }
+    @keyframes stepIn { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+    @keyframes stepBack { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+  }
+
   /* home size */
   .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .seg label, .plans label { cursor: pointer; display: block; }
@@ -207,6 +245,9 @@
   .summary .sum-who { font-size: 0.875rem; color: var(--text-2); overflow-wrap: anywhere; }
   .terms { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 2px 16px; border-left: 3px solid var(--line); font-size: 0.9375rem; }
   .terms p { color: var(--text-2); }
+  .terms-more summary { cursor: pointer; color: var(--white); font-weight: 600; padding: 4px 0; }
+  .terms-more[open] summary { margin-bottom: 8px; }
+  .terms-more p + p { margin-top: 10px; }
   .terms p:first-child { font-family: var(--font-display); font-size: 1.125rem; color: var(--white); }
   .agree { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; cursor: pointer; }
   .agree:has(:checked) { box-shadow: inset 0 0 0 1.5px var(--perfect-day-yellow); }
@@ -224,7 +265,7 @@
   .btn:hover { filter: brightness(1.06); } .btn:active { transform: scale(0.985); }
   .btn:disabled { opacity: 0.6; cursor: default; }
   .btn.start { margin-top: 20px; text-decoration: none; }
-  html { scroll-behavior: smooth; } #sizeCard { scroll-margin-top: 16px; }
+  html { scroll-behavior: smooth; } 
   .btn.second { background: transparent; color: var(--white); border: 1.5px solid var(--line); min-height: 52px; }
   .fine { text-align: center; font-size: 0.875rem; color: var(--text-3); margin-top: -6px; }
 
@@ -258,7 +299,7 @@
       <h1><em>Give a year of</em> a home, <b>handled</b></h1>
     </header>
     <p class="lede" id="intro">A Hero Club gift membership is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill for it.</p>
-    <a class="btn start" id="btnStart" href="#sizeCard">Start your gift<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <a class="btn start" id="btnStart" href="#giftForm">Start your gift<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
   </div>
 </div>
 <main class="print-root">
@@ -396,13 +437,14 @@
       </div>
       <div class="terms" id="terms">
         <p><strong>Gift memberships are non-refundable.</strong></p>
+        <details class="terms-more"><summary>Three more things to know</summary>
         <p>There is no deadline to start a gift. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
         <p>Before the first visit, a gift can be moved to another home we service, including your own.</p>
         <p>We confirm we can service the home before we send your invoice. If the home turns out to be in a larger size band than you chose, you pay the difference. If it is smaller, the difference becomes a credit toward extra services there.</p>
+        </details>
         <p><a href="gift-terms.html" target="_blank" rel="noopener">Read the full gift terms</a></p>
       </div>
       <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span>I understand that a gift membership is non-refundable.</span></label>
-      <p class="error" id="formError" role="alert" tabindex="-1" hidden></p>
       <div class="after" id="afterSend">
         <strong>What happens when you send this</strong>
         <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>We email your invoice within one business day. Nothing is charged today.</span></p>
@@ -411,6 +453,11 @@
       <button type="submit" class="btn" id="btnSend">Send my gift order</button>
       <p class="fine">Nothing is charged today.</p>
     </section>
+    <div class="wiz-nav" id="wizNav" hidden>
+      <button type="button" class="btn second" id="btnBack">Back</button>
+      <button type="button" class="btn" id="btnNext">Next<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <p class="error" id="formError" role="alert" tabindex="-1" hidden></p>
   </form>
 
   <section class="card print-keep" id="done" aria-labelledby="hDone" hidden>
@@ -477,7 +524,7 @@ var form = $('giftForm'), sending = false;
     cost.appendChild(price); cost.appendChild(once); cost.appendChild(was);
     var what = el('plan-what');
     GIFT[id].what.split(', ').forEach(function(t) { what.appendChild(el('', t.charAt(0).toUpperCase() + t.slice(1))); });
-    body.appendChild(cost); body.appendChild(what);
+    body.appendChild(cost); body.appendChild(el('plan-more', 'Tap to see what is included')); body.appendChild(what);
     box.appendChild(el('plan-pick')); box.appendChild(photo); box.appendChild(body);
     label.appendChild(input); label.appendChild(box);
     $('plans').appendChild(label);
@@ -557,20 +604,51 @@ function showError(text, focusEl, scrollEl) {
 }
 function clearError() { $('formError').hidden = true; }
 
-// Returns the list of problems and marks the fields.
-function problems() {
-  var out = [], first = null;
-  var noSize = !picked('size-choice'), noPlan = !picked('plan-choice'), card = null;
-  $('sizeCard').setAttribute('data-invalid', String(noSize));
-  $('planCard').setAttribute('data-invalid', String(noPlan));
-  if (noSize) { out.push('the size of their home'); first = first || document.querySelector('input[name="size-choice"]'); card = card || $('sizeCard'); }
-  if (noPlan) { out.push('a plan'); first = first || document.querySelector('input[name="plan-choice"]'); card = card || $('planCard'); }
+// Returns the list of problems and marks the fields. Given a step number,
+// it looks at that step only and leaves the others untouched.
+function problems(only) {
+  var out = [], first = null, card = null;
+  function at(el) { return +el.closest('.card').getAttribute('data-step'); }
+  if (!only || only === 1) {
+    var noSize = !picked('size-choice'); $('sizeCard').setAttribute('data-invalid', String(noSize));
+    if (noSize) { out.push('the size of their home'); first = first || document.querySelector('input[name="size-choice"]'); card = card || $('sizeCard'); }
+  }
+  if (!only || only === 2) {
+    var noPlan = !picked('plan-choice'); $('planCard').setAttribute('data-invalid', String(noPlan));
+    if (noPlan) { out.push('a plan'); first = first || document.querySelector('input[name="plan-choice"]'); card = card || $('planCard'); }
+  }
   REQUIRED.forEach(function(f) {
-    var el = $(f[0]), v = val(f[0]), ok = v !== '' && (!f[2] || f[2](v));
+    var el = $(f[0]);
+    if (only && at(el) !== only) return;
+    var v = val(f[0]), ok = v !== '' && (!f[2] || f[2](v));
     if (ok) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); out.push(f[1]); first = first || el; }
   });
-  return { list: out, first: first, card: card };
+  return { list: out, first: first, card: card, step: first ? at(first) : 0 };
 }
+
+// One step at a time. Next checks only the step on screen.
+var cards = Array.prototype.slice.call(form.querySelectorAll('.card')), step = 1, LAST = cards.length;
+cards.forEach(function(c, i) { c.setAttribute('data-step', i + 1); c.classList.remove('reveal'); c.querySelector('h2').tabIndex = -1; });
+form.classList.add('wiz');
+function goStep(n, stay) {
+  n = Math.max(1, Math.min(LAST, n));
+  form.classList.toggle('back', n < step);
+  step = n;
+  cards.forEach(function(c, i) { c.classList.toggle('current', i + 1 === step); });
+  cards[step - 1].appendChild($('wizNav'));
+  $('wizNav').appendChild($('btnSend'));
+  $('wizNav').hidden = false; $('btnBack').hidden = step === 1; $('btnNext').hidden = step === LAST; $('btnSend').hidden = step !== LAST;
+  clearError();
+  if (!stay) { form.scrollIntoView({ block: 'start' }); cards[step - 1].querySelector('h2').focus({ preventScroll: true }); }
+}
+function nextStep() {
+  var p = problems(step);
+  if (p.list.length) { showError('Please add ' + p.list.join(', ') + '.', p.first, p.card); return; }
+  goStep(step + 1);
+}
+$('btnNext').addEventListener('click', nextStep);
+$('btnBack').addEventListener('click', function() { goStep(step - 1); });
+goStep(1, true);
 
 function send() {
   var body = new URLSearchParams(new FormData(form)).toString();
@@ -587,8 +665,10 @@ form.addEventListener('submit', function(e) {
   e.preventDefault();
   if (sending) return;
   $('formError').hidden = true;
+  // Enter in a field moves on a step; only the last step sends.
+  if (step < LAST) { nextStep(); return; }
   var p = problems();
-  if (p.list.length) { showError('Please add ' + p.list.join(', ') + '.', p.first, p.card); return; }
+  if (p.list.length) { goStep(p.step, true); showError('Please add ' + p.list.join(', ') + '.', p.first, p.card); return; }
   if (!$('agree').checked) { showError('Please tick the box to confirm you understand a gift membership is non-refundable.', $('agree')); return; }
 
   var size = picked('size-choice'), plan = GIFT[picked('plan-choice')], full = plan[size], price = full ? giftPrice(full) : 0;

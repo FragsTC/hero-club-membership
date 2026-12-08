@@ -25,16 +25,30 @@ const onScreen = (page, sel) => page.evaluate((s) => {
   return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;
 }, sel);
 
-async function fill(page, over = {}) {
+// Resolves when the form is showing step n.
+const onStep = (page, n) => page.waitForSelector('#giftForm .card.current[data-step="' + n + '"]');
+
+// Walks the six steps, filling each and pressing Next. With stopAt, it fills
+// that step and returns without pressing Next.
+async function fill(page, over = {}, stopAt = 6) {
   const v = Object.assign({ size: 's', plan: 'silver', recName: 'Sam Parent', recAddress: '9 Oak Hollow Ct', recCity: 'Durham', recState: 'nc',
     recZip: '27701', recContact: '919-555-0199', buyName: 'Pat Buyer', buyPhone: '(919) 555-0100', buyEmail: 'pat@example.com',
     giftMessage: 'Merry Christmas, Mom!', giftNotes: 'Call me first', agree: true }, over);
-  if (v.size) await page.check('input[name="size-choice"][value="' + v.size + '"]', { force: true });
-  if (v.plan) await page.check('input[name="plan-choice"][value="' + v.plan + '"]', { force: true });
-  for (const id of ['recName', 'recAddress', 'recCity', 'recState', 'recZip', 'recContact', 'buyName', 'buyPhone', 'buyEmail', 'giftMessage', 'giftNotes']) {
-    await page.fill('#' + id, v[id]);
+  const type = async (ids) => { for (const id of ids) await page.fill('#' + id, v[id]); };
+  const steps = [
+    async () => { if (v.size) await page.check('input[name="size-choice"][value="' + v.size + '"]', { force: true }); },
+    async () => { if (v.plan) await page.check('input[name="plan-choice"][value="' + v.plan + '"]', { force: true }); },
+    () => type(['recName', 'recAddress', 'recCity', 'recState', 'recZip', 'recContact']),
+    () => type(['buyName', 'buyPhone', 'buyEmail']),
+    () => type(['giftMessage', 'giftNotes']),
+    async () => { if (v.agree) await page.check('#agree', { force: true }); },
+  ];
+  for (let n = 1; n <= 6; n++) {
+    await onStep(page, n);
+    await steps[n - 1]();
+    if (n === stopAt || n === 6) return;
+    await page.click('#btnNext');
   }
-  if (v.agree) await page.check('#agree', { force: true });
 }
 
 (async () => {
@@ -73,7 +87,16 @@ async function fill(page, over = {}) {
     assert.match(await page.locator('#howTrack li.on').innerText(), /invoice/i, 'the next arrow shows the invoice step');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'the carousel does not widen the page');
     assert.match(await page.locator('#afterSend').innerText(), /invoice within one business day/i);
-    assert.deepStrictEqual(await page.locator('#giftForm .step').allInnerTexts(), [1, 2, 3, 4, 5, 6].map((n) => 'STEP ' + n + ' OF 6'));
+    assert.deepStrictEqual((await page.locator('#giftForm .step').allInnerTexts()).map((s) => s.toUpperCase()), [1, 2, 3, 4, 5, 6].map((n) => 'STEP ' + n + ' OF 6'));
+    // One step shows at a time, and Back returns to the step before.
+    assert.strictEqual(await page.locator('#giftForm .card:visible').count(), 1);
+    assert.strictEqual(await page.locator('#btnBack').isVisible(), false, 'no Back on the first step');
+    await page.check('input[name="size-choice"][value="s"]', { force: true });
+    await page.click('#btnNext'); await onStep(page, 2);
+    assert.strictEqual(await page.locator('#giftForm .card:visible').count(), 1);
+    assert.strictEqual(await page.locator('#planCard').isVisible(), true);
+    await page.click('#btnBack'); await onStep(page, 1);
+    assert.strictEqual(await page.locator('input[name="size-choice"][value="s"]').isChecked(), true, 'Back keeps the answer');
     console.log('ok   prices follow the home size');
     await ctx.close();
 
@@ -114,19 +137,27 @@ async function fill(page, over = {}) {
     console.log('ok   the non-refundable box is required');
     await ctx.close();
 
-    // A missing field stops the order and is pointed out.
+    // A missing field stops Next and is pointed out.
     ({ ctx, page, state } = await open(browser, server.origin));
-    await fill(page, { recAddress: '', buyEmail: 'not-an-email' });
-    await page.click('#btnSend');
+    await fill(page, { recAddress: '' }, 3);
+    await page.click('#btnNext');
     await page.waitForSelector('#formError:not([hidden])');
-    assert.strictEqual(state.posts.length, 0);
     assert.strictEqual(await page.getAttribute('#recAddress', 'aria-invalid'), 'true');
-    assert.strictEqual(await page.getAttribute('#buyEmail', 'aria-invalid'), 'true');
     assert.strictEqual(await page.evaluate(() => document.activeElement.id), 'recAddress', 'focus goes to the first problem');
     assert.ok(await onScreen(page, '#formError'), 'the message is on screen');
     assert.ok(await onScreen(page, '#recAddress'), 'and so is the first problem');
-    await page.fill('#recAddress', '9 Oak Hollow Ct'); await page.fill('#buyEmail', 'pat@example.com');
-    ({ ctx, page, state } = { ctx, page, state });
+    assert.strictEqual(await page.locator('#giftForm .card.current').getAttribute('data-step'), '3', 'it stays on the step');
+    await page.fill('#recAddress', '9 Oak Hollow Ct');
+    await page.click('#btnNext'); await onStep(page, 4);
+    await page.fill('#buyName', 'Pat Buyer'); await page.fill('#buyPhone', '(919) 555-0100'); await page.fill('#buyEmail', 'not-an-email');
+    await page.click('#btnNext');
+    await page.waitForSelector('#formError:not([hidden])');
+    assert.strictEqual(await page.getAttribute('#buyEmail', 'aria-invalid'), 'true');
+    await page.fill('#buyEmail', 'pat@example.com');
+    await page.press('#buyEmail', 'Enter'); await onStep(page, 5);
+    assert.strictEqual(state.posts.length, 0, 'Enter moves on a step and does not send');
+    await page.click('#btnNext'); await onStep(page, 6);
+    await page.check('#agree', { force: true });
     await page.click('#btnSend');
     await page.waitForSelector('#done:not([hidden])');
     assert.strictEqual(state.posts.length, 1, 'it sends once the problems are fixed');
@@ -135,22 +166,26 @@ async function fill(page, over = {}) {
 
     // No plan or size chosen.
     ({ ctx, page, state } = await open(browser, server.origin));
-    await fill(page, { size: null, plan: null });
-    await page.click('#btnSend');
+    await page.click('#btnNext');
     await page.waitForSelector('#formError:not([hidden])');
-    assert.strictEqual(state.posts.length, 0);
     assert.ok(await onScreen(page, '#formError'), 'the message is on screen');
     assert.ok(await onScreen(page, '#sizeCard'), 'the home size card is on screen');
     assert.strictEqual(await page.getAttribute('#sizeCard', 'data-invalid'), 'true');
+    await page.check('input[name="size-choice"][value="m"]', { force: true });
+    await page.click('#btnNext'); await onStep(page, 2);
+    await page.click('#btnNext');
+    await page.waitForSelector('#formError:not([hidden])');
     assert.strictEqual(await page.getAttribute('#planCard', 'data-invalid'), 'true');
+    assert.strictEqual(await page.locator('#giftForm .card.current').getAttribute('data-step'), '2');
+    assert.strictEqual(state.posts.length, 0);
     console.log('ok   a plan and home size are required');
     await ctx.close();
 
     // A delivery date in the past is refused.
     ({ ctx, page, state } = await open(browser, server.origin));
-    await fill(page);
+    await fill(page, {}, 5);
     await page.evaluate(() => { document.getElementById('deliverOn').value = '2020-01-01'; });
-    await page.click('#btnSend');
+    await page.click('#btnNext');
     await page.waitForSelector('#formError:not([hidden])');
     assert.strictEqual(state.posts.length, 0);
     assert.strictEqual(await page.getAttribute('#deliverOn', 'aria-invalid'), 'true');
