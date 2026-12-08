@@ -12,6 +12,13 @@ ServiceMinder for paid gift invoices, and send every certificate that is
 owed. Anything paid after that waits until the office reopens; the buyer
 already has a printable announcement from the gift page.
 
+**Holiday offer.** Gifts ordered by December 31, 2026 are 10% off the
+regular year price. The order in the Hub already shows the discounted price
+and the regular one, for example `$1,116 one-time (10% holiday offer,
+regularly $1,240)`. Invoice the discounted price. For a quoted home, take
+10% off your quote. From January 1 the gift page charges the regular price
+by itself.
+
 ## 1. An order arrives
 
 A gift order appears in the Hero Hub, on Tim's board, in **New leads**:
@@ -37,7 +44,7 @@ to until the delivery date.
    the gift to another home, or cancel the order. Nothing has been paid.
 2. For a home over 3,500 sq ft, call the buyer with a price first.
 3. In ServiceMinder, create the buyer as a contact if they are not one. Send
-   them an invoice for the full gift price, for a service named
+   them an invoice for the gift price shown on the order, for a service named
    `Hero Club Gift` with the plan in the description. Put the recipient's
    name and address in the invoice notes.
 4. On the invoice or in the email with it, include: "Gift memberships are

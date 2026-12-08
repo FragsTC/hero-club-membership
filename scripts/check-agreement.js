@@ -35,7 +35,7 @@ function readTiers() {
   return new Function('return (' + literal + ');')();
 }
 
-const money = (n) => '$' + n.toLocaleString('en-US');
+const money = (n) => '$' + n.toLocaleString('en-US', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {});
 
 // Every dollar figure in a text, as numbers. "$1,428" -> 1428, "$70.50" -> 70.5.
 function amountsIn(text) {
@@ -114,8 +114,10 @@ function main() {
     if (!fs.existsSync(dir)) continue;
     for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md')).sort()) {
       const text = fs.readFileSync(path.join(dir, file), 'utf8');
+      // Gift documents may also quote the 10% holiday gift price of each plan.
+      const ok = path.basename(dir) === 'gift' ? new Set([...allowed, ...rows.map((r) => Math.round(r.total * 90) / 100)]) : allowed;
       for (const n of amountsIn(text)) {
-        assert(allowed.has(n), `${path.basename(dir)}/${file}: quotes ${money(n)}, which is not a Hero Club price in public/index.html`);
+        assert(ok.has(n), `${path.basename(dir)}/${file}: quotes ${money(n)}, which is not a Hero Club price in public/index.html`);
       }
       console.log(`ok   ${path.basename(dir)}/${file}`);
     }

@@ -215,7 +215,7 @@ def service_complete():
         heading("Be The Hero of Your Home!", size=24, mb=14) +
         p("Join the <strong>Hero Club</strong> and enjoy the convenience of scheduled maintenance, exclusive member savings, and priority scheduling.",
           mb=10, align="center", lh=1.8) +
-        p("Plans starting at just $54/month", mb=22, color=NAVY, size=22, align="center").replace(
+        p("Plans starting at just $" + str(min(t["price"]["s"][0] for t in load_tiers().values())) + "/month", mb=22, color=NAVY, size=22, align="center").replace(
             '<p style="', '<p style="font-weight:bold; ') +
         check_rows(["Exclusive Member Discounts", "Priority Scheduling",
                     "Bronze, Silver &amp; Gold Memberships", "Automatic Service Reminders",
@@ -603,7 +603,7 @@ REFERRAL_SMALL = ("Your credit equals the first monthly charge of the plan they 
 def hero_club_welcome(tier_id):
     def build():
         t = load_tiers()[tier_id]
-        included = [esc(s) for s in t["services"] if "off any additional" not in s]
+        included = [esc(s) for s in t["services"] if "% off" not in s]
         b = greeting()
         b += hero("Welcome to the Hero Club!",
                   "Thank you for becoming a " + t["name"] + " member. Your home is now on a plan that keeps it looking its best all year, without you having to call.")
@@ -611,7 +611,7 @@ def hero_club_welcome(tier_id):
         inner = heading("Your " + t["name"] + " Plan", size=24, mb=6)
         inner += p("Over your 12 months, your membership includes:", mb=14, align="center")
         inner += check_rows(included, NAVY, cols=1, pad="4px 0")
-        inner += callout("<strong>" + t["discount"] + " off any additional service</strong> you ask for during your membership."
+        inner += callout("<strong>" + t["discount"] + " off add-ons</strong> you ask for during your membership."
                          + ((" " + note) if note else ""), top=18)
         b += card(inner, "#fff9e8", border="#f1d38a")
         b += card(
@@ -625,7 +625,8 @@ def hero_club_welcome(tier_id):
             white_link("{contact.update_payment_url}", "Update Payment Method"),
             NAVY, align="center", color="#ffffff")
         b += ticks("Good to Know",
-                   ["Your monthly charge runs on the same day each month, to the card on file.",
+                   ["As a member, you are scheduled ahead of non-members.",
+                    "Your monthly charge runs on the same day each month, to the card on file.",
                     "Your price is locked for your 12 months.",
                     "If weather gets in the way, we move your visit. You never lose it.",
                     "Tell us within 7 days if anything about a visit isn&rsquo;t right, and we&rsquo;ll come back and fix it at no charge."])
@@ -655,7 +656,7 @@ def hero_club_proposal_follow_up():
     b += ticks("What Members Get",
                ["Your gutter, house wash and window visits scheduled for you.",
                 "One monthly price, locked for 12 months.",
-                "A member discount on any additional service.",
+                "Priority scheduling and a member discount on add-ons.",
                 "If a visit isn&rsquo;t right, we come back and fix it at no charge."])
     b += card(
         heading("Questions First?", align="left", mb=10) +
@@ -875,9 +876,21 @@ GIFT_TERMS = ("Gift memberships are prepaid for the year and non-refundable. The
               "and it can be moved to another home we service before the first visit.")
 
 
-def gift_total(tier, size="s"):
+# Holiday offer: 10% off the year's total, for gifts ordered by December 31, 2026.
+GIFT_OFF = 10
+GIFT_OFFER = "10% off every gift membership ordered by December 31"
+
+
+def money(n):
+    return "$" + (format(n, ",.2f") if round(n * 100) % 100 else format(int(round(n)), ","))
+
+
+def gift_prices(tier, size="s"):
+    """(regular year total, gift price, saving) for a plan and home size."""
     monthly, down = tier["price"][size]
-    return "$" + format(down + 12 * monthly, ",")
+    full = down + 12 * monthly
+    gift = round(full * (100 - GIFT_OFF) / 100, 2)
+    return full, gift, round(full - gift, 2)
 
 
 def gift_button(label="Give the Hero Club"):
@@ -886,17 +899,29 @@ def gift_button(label="Give the Hero Club"):
 
 def gift_prices_card():
     t = load_tiers()
-    rows = [(t[k]["name"], "from " + gift_total(t[k]) + " for the year") for k in ("bronze", "silver", "gold")]
-    return summary("Gift Memberships at a Glance", rows,
-                   note="Prices shown are for homes up to 2,500 sq ft. " + GIFT_TERMS)
+    rows = []
+    for k in ("bronze", "silver", "gold"):
+        full, gift, save = gift_prices(t[k])
+        rows.append((t[k]["name"], '<s style="color:' + GREY + ';">' + money(full) + '</s> <strong>' + money(gift) +
+                     '</strong> for the year. <strong>You save ' + money(save) + '.</strong>'))
+    return summary("Holiday Gift Offer: " + str(GIFT_OFF) + "% Off", rows,
+                   note="<strong>" + GIFT_OFFER + ".</strong> Prices shown are for homes up to 2,500 sq ft. " + GIFT_TERMS)
+
+
+def gift_offer_banner():
+    return card(
+        heading("Save " + str(GIFT_OFF) + "% This Holiday", size=26, color=NAVY, mb=6) +
+        p("<strong>" + GIFT_OFFER + ".</strong>", mb=0, align="center", color=NAVY, size=17),
+        "#fff9e8", border=GOLD, align="center")
 
 
 # Campaign 1, send about December 11.
 def hero_club_gift_campaign_1():
     b = greeting()
     b += hero("Give a Year of a Cared-For Home",
-              "This Christmas, give someone a Hero Club membership: a full year of gutters, house washing and windows, scheduled for them.",
-              gift_button())
+              "This Christmas, give someone a Hero Club membership: a full year of gutters, house washing and windows, scheduled for them. Save 10% when you order by December 31.",
+              gift_button("Give the Hero Club, 10% Off"))
+    b += gift_offer_banner()
     b += ticks("Why It Makes a Great Gift",
                ["It suits the person who has everything, or who shouldn&rsquo;t be up a ladder.",
                 "You pay once. They never get a bill.",
@@ -904,8 +929,8 @@ def hero_club_gift_campaign_1():
                 "It arrives as a certificate you can print or email."])
     b += gift_prices_card()
     b += closing("Thank you for being a {organization.name} customer. We&rsquo;d be glad to look after someone you care about.")
-    return page("Give a year of a cared-for home",
-                "A Hero Club gift membership: a year of home care, scheduled for them. You pay once.",
+    return page("Give a year of a cared-for home, 10% off",
+                "Save 10% on a Hero Club gift membership: a year of home care, scheduled for them.",
                 b, footer("Questions about gift memberships? We&rsquo;re here to help."))
 
 
@@ -913,8 +938,9 @@ def hero_club_gift_campaign_1():
 def hero_club_gift_campaign_2():
     b = greeting()
     b += hero("The Gift That Shows Up All Year",
-              "Most gifts are opened once. A Hero Club membership comes back all year to clear the gutters, wash the house and clean the windows.",
-              gift_button())
+              "Most gifts are opened once. A Hero Club membership comes back all year to clear the gutters, wash the house and clean the windows. Save 10% when you order by December 31.",
+              gift_button("Give the Hero Club, 10% Off"))
+    b += gift_offer_banner()
     b += ticks("Who It&rsquo;s Perfect For",
                ["Parents and grandparents who shouldn&rsquo;t be climbing ladders.",
                 "New homeowners finding out how much there is to keep up with.",
@@ -928,9 +954,10 @@ def hero_club_gift_campaign_2():
                    NAVY, cols=1, pad="4px 0") +
         callout("<strong>Order by Tuesday, December 22</strong> and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. " + GIFT_TERMS, top=16),
         "#f7f9fc", border="#d9e2ec")
+    b += gift_prices_card()
     b += closing("We keep it a surprise until the date you pick.")
     return page("The gift that shows up all year",
-                "Give a year of home care from Window Hero. Order by December 22 for a certificate before Christmas.",
+                "Save 10% on a year of home care from Window Hero. Order by December 22 for a certificate before Christmas.",
                 b, footer("Questions about gift memberships? We&rsquo;re here to help."))
 
 
@@ -938,8 +965,9 @@ def hero_club_gift_campaign_2():
 def hero_club_gift_campaign_3():
     b = greeting()
     b += hero("Still Need a Gift? This One Needs No Shipping",
-              "Order a Hero Club gift membership today and print a gift announcement the moment you order.",
-              gift_button("Give the Hero Club Today"))
+              "Order a Hero Club gift membership today and print a gift announcement the moment you order. Save 10% when you order by December 31.",
+              gift_button("Give the Hero Club, 10% Off"))
+    b += gift_offer_banner()
     b += ticks("Good to Know",
                ["Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, for the official certificate before Christmas.",
                 "Ordering later? Print the announcement right away. The certificate follows.",
@@ -948,7 +976,7 @@ def hero_club_gift_campaign_3():
     b += gift_prices_card()
     b += closing("Merry Christmas from all of us at {organization.name}.")
     return page("A last-minute gift that needs no shipping",
-                "Give a year of home care. Order today and print a gift announcement straight away.",
+                "Save 10% on a year of home care. Order today and print a gift announcement straight away.",
                 b, footer("Questions about gift memberships? We&rsquo;re here to help."))
 
 
@@ -974,7 +1002,7 @@ def hero_club_gift_order_confirmed():
 def hero_club_gift_welcome(tier_id):
     def build():
         t = load_tiers()[tier_id]
-        included = [esc(s) for s in t["services"] if "off any additional" not in s]
+        included = [esc(s) for s in t["services"] if "% off" not in s]
         b = greeting()
         b += hero("You&rsquo;ve Been Given a Year of the Hero Club",
                   fillin("GIVER NAME") + " has given you a Hero Club " + t["name"] +
@@ -985,7 +1013,7 @@ def hero_club_gift_welcome(tier_id):
             heading("Your " + t["name"] + " Plan", size=24, mb=6) +
             p("Over your 12 months, your gift includes:", mb=14, align="center") +
             check_rows(included, NAVY, cols=1, pad="4px 0") +
-            callout("<strong>" + t["discount"] + " off any additional service</strong> you ask for, billed to you only if you order one." + note, top=18),
+            callout("<strong>" + t["discount"] + " off add-ons</strong> you ask for, billed to you only if you order one." + note, top=18),
             "#fff9e8", border="#f1d38a")
         b += ticks("What Happens Next",
                    ["We&rsquo;ll call to confirm your home and book your first visit. You can also call or text us.",

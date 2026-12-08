@@ -69,9 +69,9 @@ On that day:
 
    | Referrer pays | New member pays | Credit | How it comes off |
    |---|---|---|---|
-   | $125 a month | $54 a month | $54 | $54 off the next charge |
-   | $80 a month | $80 a month | $80 | The next charge is free |
-   | $54 a month | $170 a month | $170 | The next three charges are free, and the rest comes off the fourth |
+   | $160 a month | $61 a month | $61 | $61 off the next charge |
+   | $93 a month | $93 a month | $93 | The next charge is free |
+   | $61 a month | $218 a month | $218 | The next three charges are free, and the rest comes off the fourth |
 
 2. **Check the limit.** Count the credits already noted in the referrer's
    **Referral credit** column since their last **Renewal date** (or
@@ -85,7 +85,7 @@ On that day:
    by an earlier credit, start from the first one that is not.
 4. **Write it down on the board.**
    - Referrer's **Referral credit**: add a line such as
-     `$170 for Pat Example, applied 15 Jan 2027: Feb, Mar and Apr free, the rest off May`.
+     `$218 for Pat Example, applied 15 Jan 2027: Feb, Mar and Apr free, the rest off May`.
    - New member's **Referral credit**: change `Pending` to
      `Counted 15 Jan 2027, credit to Mitchell account`.
 5. **Tell the referrer.** The message is in `messages.md`.

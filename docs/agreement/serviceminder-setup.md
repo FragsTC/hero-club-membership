@@ -18,12 +18,12 @@ Allow about an hour, plus the test.
 
 | Plan | Home size | Short name | Down payment | Monthly | Year total |
 |---|---|---|---|---|---|
-| Bronze | up to 2,500 sq ft | Bronze S | $70 | $54 | $718 |
-| Bronze | 2,501 to 3,500 sq ft | Bronze M | $96 | $71 | $948 |
-| Silver | up to 2,500 sq ft | Silver S | $108 | $80 | $1,068 |
-| Silver | 2,501 to 3,500 sq ft | Silver M | $144 | $107 | $1,428 |
-| Gold | up to 2,500 sq ft | Gold S | $168 | $125 | $1,668 |
-| Gold | 2,501 to 3,500 sq ft | Gold M | $228 | $170 | $2,268 |
+| Bronze | up to 2,500 sq ft | Bronze S | $83 | $61 | $815 |
+| Bronze | 2,501 to 3,500 sq ft | Bronze M | $100 | $75 | $1,000 |
+| Silver | up to 2,500 sq ft | Silver S | $124 | $93 | $1,240 |
+| Silver | 2,501 to 3,500 sq ft | Silver M | $162 | $124 | $1,650 |
+| Gold | up to 2,500 sq ft | Gold S | $210 | $160 | $2,130 |
+| Gold | 2,501 to 3,500 sq ft | Gold M | $284 | $218 | $2,900 |
 
 ServiceMinder calls the down payment a **Deposit**. Wherever this guide
 says Deposit, it means that ServiceMinder field.
@@ -31,8 +31,8 @@ says Deposit, it means that ServiceMinder field.
 The year total is what goes on the proposal as the price. We expect the
 deposit to come off the top and the rest to divide into 12 equal monthly
 charges; the test in Part 6 confirms it. For example,
-Silver M: $1,428 less the $144 deposit leaves $1,284, which is 12 charges of
-$107.
+Silver M: $1,650 less the $162 deposit leaves $1,488, which is 12 charges of
+$124.
 
 Use the names in this guide exactly. The next phase, where signup requests
 create proposals for you, will look them up by name.
@@ -138,16 +138,16 @@ Add yourself as a contact with your own email and a real card. Create a
 proposal from the `Hero Club Silver M` template and send it. Then check each
 of these:
 
-- [ ] The proposal shows a price of $1,428.
+- [ ] The proposal shows a price of $1,650.
 - [ ] The full agreement text displays, including Schedule A.
 - [ ] The "Renewal" block is bold and directly above the signature.
 - [ ] You cannot accept without signing.
-- [ ] You cannot accept without paying the $144 deposit.
+- [ ] You cannot accept without paying the $162 deposit.
 - [ ] Apple Pay and Google Pay are not offered (the help pages say wallets
       do not appear on proposals with a payment plan). Customers will need a
       card.
 - [ ] After accepting, your card shows as saved on your contact.
-- [ ] 12 installments of $107 are scheduled, one month apart, the first one
+- [ ] 12 installments of $124 are scheduled, one month apart, the first one
       month from today and the twelfth on the anniversary.
 - [ ] The signed agreement is stored on your contact where the office can
       find it later.
@@ -169,7 +169,7 @@ Then check the two things most likely to cause trouble later:
 Then check the two charges the office will make by hand:
 
 - [ ] **An add-on bills at the member discount.** Create an invoice for an
-      add-on for yourself, apply the 15% Silver discount, and charge it to
+      add-on for yourself, apply the 10% Silver discount, and charge it to
       the saved card. Note how you applied the discount.
 - [ ] **A one-off charge to the saved card works.** This is how a
       cancellation balance is collected. Charge yourself a small amount

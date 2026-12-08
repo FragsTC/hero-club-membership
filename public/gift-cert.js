@@ -7,9 +7,9 @@
 // typed by a person is set as text, never as markup.
 (function (root) {
   var PLANS = {
-    bronze: { name: 'Bronze', includes: '2 gutter cleanings, a house wash and an exterior window cleaning' },
-    silver: { name: 'Silver', includes: '3 gutter cleanings, a house wash, an inside-and-outside window cleaning and an exterior window cleaning' },
-    gold: { name: 'Gold', includes: '4 gutter cleanings, 2 house washes, 2 inside-and-outside window cleanings and 2 exterior window cleanings' }
+    bronze: { name: 'Bronze', includes: '2 gutter cleanings, an exterior window cleaning and a house washing' },
+    silver: { name: 'Silver', includes: '3 gutter cleanings, 2 exterior window cleanings, an interior window cleaning and a house washing' },
+    gold: { name: 'Gold', includes: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings and 2 house washings' }
   };
   var PHONE = '919-746-4485';
 

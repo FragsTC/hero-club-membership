@@ -13,15 +13,15 @@ proposal you are accepting. Over your 12 months your plan includes:
 | Bronze | Silver | Gold |
 |---|---|---|
 | 2 Gutter Cleanings | 3 Gutter Cleanings | 4 Gutter Cleanings |
-| 1 House Wash | 1 House Wash | 2 House Washes |
-| 1 Exterior Window Cleaning | 1 Interior & Exterior Window Cleaning | 2 Interior & Exterior Window Cleanings |
-| 10% off any additional service | 1 Exterior Window Cleaning | 2 Exterior Window Cleanings |
-| | 15% off any additional service | 20% off any additional service |
-| | Free gutter inspection | Free gutter inspection |
+| 1 Exterior Window Cleaning | 2 Exterior Window Cleanings | 4 Exterior Window Cleanings |
+| 1 House Washing | 1 Interior Window Cleaning | 2 Interior Window Cleanings |
+| Priority scheduling | 1 House Washing | 2 House Washings |
+| 5% off add-ons | Free gutter inspection | Free gutter inspection |
+| | Free screen detailing | Free screen detailing |
+| | Priority scheduling | Priority scheduling |
+| | 10% off add-ons | 15% off add-ons |
 
-Silver: free screen detailing is included with the Interior & Exterior Window
-Cleaning. Gold: free screen detailing is included with one Interior &
-Exterior Window Cleaning.
+Priority scheduling means members are booked ahead of non-members.
 
 Services you do not use within your 12 months do not carry over.
 
@@ -32,12 +32,12 @@ is one month after you sign, and the rest follow on the same day each month.
 
 | Plan | Home size | Down payment | Monthly charge | Total for the year |
 |---|---|---|---|---|
-| Bronze | up to 2,500 sq ft | $70 | $54 | $718 |
-| Bronze | 2,501 to 3,500 sq ft | $96 | $71 | $948 |
-| Silver | up to 2,500 sq ft | $108 | $80 | $1,068 |
-| Silver | 2,501 to 3,500 sq ft | $144 | $107 | $1,428 |
-| Gold | up to 2,500 sq ft | $168 | $125 | $1,668 |
-| Gold | 2,501 to 3,500 sq ft | $228 | $170 | $2,268 |
+| Bronze | up to 2,500 sq ft | $83 | $61 | $815 |
+| Bronze | 2,501 to 3,500 sq ft | $100 | $75 | $1,000 |
+| Silver | up to 2,500 sq ft | $124 | $93 | $1,240 |
+| Silver | 2,501 to 3,500 sq ft | $162 | $124 | $1,650 |
+| Gold | up to 2,500 sq ft | $210 | $160 | $2,130 |
+| Gold | 2,501 to 3,500 sq ft | $284 | $218 | $2,900 |
 
 If your home is over 3,500 sq ft, your down payment and monthly charge are the
 amounts shown on your proposal.
@@ -129,9 +129,9 @@ are used only to settle up when a membership ends early.
 | Service | Home up to 2,500 sq ft | Home 2,501 to 3,500 sq ft |
 |---|---|---|
 | Gutter Cleaning | [PRICE] | [PRICE] |
-| House Wash | [PRICE] | [PRICE] |
+| House Washing | [PRICE] | [PRICE] |
 | Exterior Window Cleaning | [PRICE] | [PRICE] |
-| Interior & Exterior Window Cleaning | [PRICE] | [PRICE] |
+| Interior Window Cleaning | [PRICE] | [PRICE] |
 
 For homes over 3,500 sq ft, the regular one-time prices are the ones quoted
 with your proposal.

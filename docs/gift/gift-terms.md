@@ -11,14 +11,17 @@ before that review; have it checked when the membership agreement is.
 - Twelve months of the Hero Club plan the buyer chose, for one home.
 - The same services, scheduling, reminders, visit summaries and 7-day
   make-it-right guarantee as any member on that plan.
-- The member discount on any additional service the recipient asks for.
-  Additional services are billed to the recipient.
+- Priority scheduling, and the member discount on any add-on the recipient
+  asks for. Add-ons are billed to the recipient.
 
 ## Price and payment
 
-- The price is the plan's price for a year, paid once: $718, $948, $1,068,
-  $1,428, $1,668 or $2,268, depending on the plan and the size of the home.
-  A home over 3,500 sq ft is quoted.
+- The regular price is the plan's price for a year, paid once: $815, $1,000,
+  $1,240, $1,650, $2,130 or $2,900, depending on the plan and the size of
+  the home. A home over 3,500 sq ft is quoted.
+- **Holiday offer: gifts ordered by December 31, 2026 are 10% off the
+  regular price:** $733.50, $900, $1,116, $1,485, $1,917 or $2,610. A quoted
+  home gets 10% off its quote. The offer applies to the gift year only.
 - Window Hero confirms it can service the home, then emails the buyer an
   invoice. The gift is confirmed when the invoice is paid. Nothing is owed
   until then, and an unpaid order can simply be dropped.

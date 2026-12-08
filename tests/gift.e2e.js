@@ -44,12 +44,20 @@ async function fill(page, over = {}) {
     // Prices follow the home size.
     let { ctx, page, state } = await open(browser, server.origin);
     const prices = async () => (await page.locator('.plan-price').allInnerTexts()).map((t) => t.trim());
+    // Until December 31, 2026 the gift is 10% off and the saving is shown.
+    const offer = (await page.evaluate(() => { const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); })) <= '2026-12-31';
+    const was = async () => (await page.locator('.plan-was').allInnerTexts()).map((t) => t.replace(/\s+/g, ' ').trim());
     await page.check('input[name="size-choice"][value="s"]', { force: true });
-    assert.deepStrictEqual(await prices(), ['$718', '$1,068', '$1,668']);
+    assert.deepStrictEqual(await prices(), offer ? ['$733.50', '$1,116', '$1,917'] : ['$815', '$1,240', '$2,130']);
+    if (offer) assert.deepStrictEqual(await was(), ['Regularly $815 · Save $81.50', 'Regularly $1,240 · Save $124', 'Regularly $2,130 · Save $213']);
     await page.check('input[name="size-choice"][value="m"]', { force: true });
-    assert.deepStrictEqual(await prices(), ['$948', '$1,428', '$2,268']);
+    assert.deepStrictEqual(await prices(), offer ? ['$900', '$1,485', '$2,610'] : ['$1,000', '$1,650', '$2,900']);
+    if (offer) assert.deepStrictEqual(await was(), ['Regularly $1,000 · Save $100', 'Regularly $1,650 · Save $165', 'Regularly $2,900 · Save $290']);
+    assert.strictEqual(await page.locator('#offer').isVisible(), offer, 'the offer banner shows only while the offer runs');
+    if (offer) assert.match(await page.locator('#offer').innerText(), /10% off/i);
     await page.check('input[name="size-choice"][value="l"]', { force: true });
     for (const t of await prices()) assert.doesNotMatch(t, /\$/, 'no price is shown for a home over 3,500 sq ft');
+    assert.strictEqual(await page.locator('.plan-was:visible').count(), 0, 'and no saving, since there is no price yet');
     assert.match(await page.locator('#sizeNote').innerText(), /call you with a price/i);
     const today = await page.evaluate(() => { const d = new Date(), p = (n) => (n < 10 ? '0' : '') + n; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); });
     const expectedDate = today <= '2026-12-25' ? '2026-12-25' : today;
@@ -64,7 +72,9 @@ async function fill(page, over = {}) {
     await page.waitForSelector('#done:not([hidden])');
     assert.strictEqual(state.posts.length, 1);
     const p = state.posts[0];
-    const want = { 'form-name': 'hero-club-gift', plan: 'Silver', 'home-size': 'up to 2,500 sq ft', price: '$1,068 one-time',
+    const offerNow = await page.locator('#offer').isVisible();
+    const want = { 'form-name': 'hero-club-gift', plan: 'Silver', 'home-size': 'up to 2,500 sq ft',
+      price: offerNow ? '$1,116 one-time (10% holiday offer, regularly $1,240)' : '$1,240 one-time',
       'buyer-name': 'Pat Buyer', 'buyer-phone': '(919) 555-0100', 'buyer-email': 'pat@example.com', 'recipient-name': 'Sam Parent',
       'recipient-contact': '919-555-0199', address: '9 Oak Hollow Ct', city: 'Durham', state: 'NC', zip: '27701',
       'deliver-on': await page.inputValue('#deliverOn'), 'gift-message': 'Merry Christmas, Mom!', notes: 'Call me first' };
@@ -154,7 +164,7 @@ async function fill(page, over = {}) {
     await page.click('#btnSend');
     await page.waitForSelector('#done:not([hidden])');
     assert.strictEqual(state.posts[0].get('home-size'), 'over 3,500 sq ft');
-    assert.strictEqual(state.posts[0].get('price'), 'To be quoted');
+    assert.match(state.posts[0].get('price'), /^To be quoted/);
     assert.strictEqual(state.posts[0].get('plan'), 'Gold');
     console.log('ok   a large home orders with the price to be quoted');
     await ctx.close();

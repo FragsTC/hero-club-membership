@@ -54,7 +54,12 @@
   .plan-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; text-transform: uppercase; }
   .plan-price { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; color: var(--perfect-day-yellow); text-align: right; font-variant-numeric: tabular-nums; }
   .plan-price.is-text { font-size: 0.9rem; font-weight: 600; color: var(--text-2); max-width: 11ch; }
+  .plan-was { grid-column: 1 / -1; font-size: 0.9rem; color: var(--text-2); text-align: right; margin-top: -2px; }
+  .plan-was strong { color: var(--perfect-day-yellow); font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.3px; }
   .plan-what { grid-column: 1 / -1; font-size: 0.9rem; color: var(--text-2); }
+  .offer { background: var(--perfect-day-yellow); color: var(--navy-dark); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
+  .offer .big { font-family: var(--font-display); font-weight: 700; font-size: 1.7rem; line-height: 1.05; text-transform: uppercase; color: var(--navy-dark); }
+  .offer p { color: var(--navy-dark); font-weight: 600; }
   .fields { display: flex; flex-direction: column; gap: 14px; }
   .row { display: flex; gap: 12px; flex-wrap: wrap; }
   .group { display: flex; flex-direction: column; gap: 6px; flex: 1 1 100%; min-width: 0; }
@@ -88,6 +93,11 @@
   </header>
   <p class="lede" id="intro">A Hero Club gift membership is a full year of home care from Window Hero: gutters, house washing and windows, scheduled for them. You pay once. They never get a bill for it.</p>
 
+  <div class="offer" id="offer" hidden>
+    <span class="big">Holiday offer: 10% off</span>
+    <p>Save 10% on every gift membership ordered by December 31. The saving is already taken off the prices below.</p>
+  </div>
+
   <form id="giftForm" name="hero-club-gift" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate style="display:flex;flex-direction:column;gap:22px">
     <input type="hidden" name="form-name" value="hero-club-gift">
     <!-- Netlify uses this as the notification email subject -->
@@ -110,7 +120,7 @@
     <fieldset class="card" id="planCard">
       <legend>Choose their plan</legend>
       <div class="plans" id="plans"></div>
-      <p class="hint">One payment covers the whole year. Every plan includes scheduling, reminders, a photo summary after each visit and our 7-day make-it-right guarantee.</p>
+      <p class="hint">One payment covers the whole year. Every plan includes priority scheduling, reminders, a photo summary after each visit and our 7-day make-it-right guarantee.</p>
     </fieldset>
 
     <section class="card" aria-labelledby="hFor">
@@ -192,20 +202,26 @@
 
 <script src="gift-cert.js"></script>
 <script>
-// One-time gift prices: the plan's down payment plus 12 monthly charges, from
-// TIERS in index.html. scripts/check-agreement.js fails if these drift.
+// The regular price of a year: the plan's down payment plus 12 monthly
+// charges, from TIERS in index.html. scripts/check-agreement.js fails if
+// these drift.
 var GIFT = {
-  bronze: { name: 'Bronze', s: 718, m: 948, what: '2 gutter cleanings, 1 house wash, 1 exterior window cleaning' },
-  silver: { name: 'Silver', s: 1068, m: 1428, what: '3 gutter cleanings, 1 house wash, 1 inside-and-outside window cleaning, 1 exterior window cleaning' },
-  gold:   { name: 'Gold',   s: 1668, m: 2268, what: '4 gutter cleanings, 2 house washes, 2 inside-and-outside window cleanings, 2 exterior window cleanings' }
+  bronze: { name: 'Bronze', s: 815, m: 1000, what: '2 gutter cleanings, 1 exterior window cleaning, 1 house washing' },
+  silver: { name: 'Silver', s: 1240, m: 1650, what: '3 gutter cleanings, 2 exterior window cleanings, 1 interior window cleaning, 1 house washing, free gutter inspection and screen detailing' },
+  gold:   { name: 'Gold',   s: 2130, m: 2900, what: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings, 2 house washings, free gutter inspection and screen detailing' }
 };
+// Holiday offer: 10% off the year's total for gifts ordered by the end date.
+// After that day the page goes back to the regular price by itself.
+var OFFER = { percent: 10, ends: '2026-12-31', endsText: 'December 31' };
+function offerOn() { return isoDate(new Date()) <= OFFER.ends; }
+function giftPrice(full) { return offerOn() ? Math.round(full * (100 - OFFER.percent)) / 100 : full; }
 var SIZES = { s: 'up to 2,500 sq ft', m: '2,501 to 3,500 sq ft', l: 'over 3,500 sq ft' };
 var PHONE = '919-746-4485';
 var SEND_TIMEOUT_MS = 10000;
 
 function $(id) { return document.getElementById(id); }
 function val(id) { return $(id).value.replace(/\s+/g, ' ').trim(); }
-function money(n) { return '$' + n.toLocaleString('en-US'); }
+function money(n) { return '$' + n.toLocaleString('en-US', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {}); }
 function picked(name) { var r = document.querySelector('input[name="' + name + '"]:checked'); return r ? r.value : ''; }
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function isoDate(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -220,8 +236,9 @@ var form = $('giftForm'), sending = false;
     var box = document.createElement('span'); box.className = 'plan';
     var name = document.createElement('span'); name.className = 'plan-name'; name.textContent = GIFT[id].name;
     var price = document.createElement('span'); price.className = 'plan-price'; price.id = 'price-' + id;
+    var was = document.createElement('span'); was.className = 'plan-was'; was.id = 'was-' + id; was.hidden = true;
     var what = document.createElement('span'); what.className = 'plan-what'; what.textContent = GIFT[id].what;
-    box.appendChild(name); box.appendChild(price); box.appendChild(what);
+    box.appendChild(name); box.appendChild(price); box.appendChild(was); box.appendChild(what);
     label.appendChild(input); label.appendChild(box);
     $('plans').appendChild(label);
   });
@@ -230,9 +247,17 @@ var form = $('giftForm'), sending = false;
 function showPrices() {
   var size = picked('size-choice');
   ['bronze', 'silver', 'gold'].forEach(function(id) {
-    var p = $('price-' + id), n = GIFT[id][size];
+    var p = $('price-' + id), w = $('was-' + id), n = GIFT[id][size];
     p.classList.toggle('is-text', !n);
-    p.textContent = n ? money(n) : (size === 'l' ? "We'll call with a price" : 'Choose a home size');
+    p.textContent = n ? money(giftPrice(n)) : (size === 'l' ? "We'll call with a price" : 'Choose a home size');
+    // Show the regular price crossed out and the saving beside the gift price.
+    w.textContent = '';
+    w.hidden = !(n && offerOn());
+    if (!w.hidden) {
+      var s = document.createElement('s'); s.textContent = money(n);
+      var save = document.createElement('strong'); save.textContent = 'Save ' + money(n - giftPrice(n));
+      w.appendChild(document.createTextNode('Regularly ')); w.appendChild(s); w.appendChild(document.createTextNode(' \u00b7 ')); w.appendChild(save);
+    }
   });
   $('sizeNote').textContent = size === 'l'
     ? 'Homes over 3,500 sq ft get a plan built for them. Send your order and we will call you with a price before anything is invoiced.'
@@ -247,6 +272,8 @@ form.addEventListener('change', function(e) {
   if (e.target.name === 'plan-choice') $('planCard').setAttribute('data-invalid', 'false');
 });
 showPrices();
+$('offer').hidden = !offerOn();
+if (offerOn() && $('sizeNote')) $('intro').textContent += ' Order by ' + OFFER.endsText + ' and save ' + OFFER.percent + '%.';
 
 // Delivery date: Christmas Day while it is still ahead, otherwise today.
 (function setDates() {
@@ -308,11 +335,12 @@ form.addEventListener('submit', function(e) {
   if (p.list.length) { showError('Please add ' + p.list.join(', ') + '.', p.first, p.card); return; }
   if (!$('agree').checked) { showError('Please tick the box to confirm you understand a gift membership is non-refundable.', $('agree')); return; }
 
-  var size = picked('size-choice'), plan = GIFT[picked('plan-choice')], price = plan[size];
+  var size = picked('size-choice'), plan = GIFT[picked('plan-choice')], full = plan[size], price = full ? giftPrice(full) : 0;
   $('recState').value = val('recState').toUpperCase();
   $('fieldPlan').value = plan.name;
   $('fieldHomeSize').value = SIZES[size];
-  $('fieldPrice').value = price ? money(price) + ' one-time' : 'To be quoted';
+  $('fieldPrice').value = !price ? (offerOn() ? 'To be quoted, less ' + OFFER.percent + '% holiday offer' : 'To be quoted')
+    : money(price) + ' one-time' + (offerOn() ? ' (' + OFFER.percent + '% holiday offer, regularly ' + money(full) + ')' : '');
   $('fieldSubject').value = 'New Hero Club gift order: ' + plan.name + ' for ' + val('recName') + ' (from ' + val('buyName') + ')';
 
   setSending(true);

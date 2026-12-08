@@ -100,9 +100,9 @@ gift campaign and the orders that follow. The gift page is
 
 | File | Send it when | ServiceMinder template type | Subject line |
 |---|---|---|---|
-| `hero-club-gift-campaign-1.html` | About December 11, to past customers | Email campaign | Give a year of a cared-for home |
-| `hero-club-gift-campaign-2.html` | About December 16, to past customers | Email campaign | The gift that shows up all year |
-| `hero-club-gift-campaign-3.html` | December 21, to past customers | Email campaign | Still need a gift? This one needs no shipping |
+| `hero-club-gift-campaign-1.html` | About December 11, to past customers | Email campaign | Give a year of a cared-for home, 10% off |
+| `hero-club-gift-campaign-2.html` | About December 16, to past customers | Email campaign | The gift that shows up all year (10% off through December 31) |
+| `hero-club-gift-campaign-3.html` | December 21, to past customers | Email campaign | Still need a gift? 10% off, and no shipping needed |
 | `hero-club-gift-order-confirmed.html` | To the buyer, when the gift invoice is paid. Attach the certificate | Ad hoc | Your Hero Club gift is ready to give |
 | `hero-club-gift-welcome-bronze.html`, `-silver.html`, `-gold.html` | To the recipient, on or after the delivery date | Ad hoc | You've been given a year of the Hero Club |
 
@@ -113,8 +113,8 @@ Blanks to type in:
 | Order confirmed | `[PLAN]`, `[RECIPIENT NAME]`, `[DELIVERY DATE]` |
 | Welcome to the recipient | `[GIVER NAME]` |
 
-The three campaign emails need nothing typed in. They mention the December
-22 order-by date, so do not reuse them after Christmas without changing
+The three campaign emails need nothing typed in. They show the 10% holiday
+offer, which ends December 31, and the December 22 order-by date, so do not reuse them after Christmas without changing
 that. Send campaign 3 on the morning of December 21 at the latest.
 
 Before the first send, check who is on the list. People who are already

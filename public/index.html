@@ -932,15 +932,15 @@ var TIERS = {
     "name": "Bronze",
     "visits": 2,
     "popular": false,
-    "discount": "10%",
+    "discount": "5%",
     "price": {
       "s": [
-        54,
-        70
+        61,
+        83
       ],
       "m": [
-        71,
-        96
+        75,
+        100
       ]
     },
     "addons": [
@@ -950,15 +950,17 @@ var TIERS = {
     "note": "",
     "services": [
       "2 Gutter Cleanings",
-      "1 House Wash",
       "1 Exterior Window Cleaning",
-      "10% off any additional service"
+      "1 House Washing",
+      "Priority scheduling",
+      "5% off add-ons"
     ],
     "email": [
       "2 Gutter Cleanings",
-      "1 House Wash",
       "1 Exterior Window Cleaning",
-      "10% off any additional service"
+      "1 House Washing",
+      "Priority scheduling",
+      "5% off add-ons"
     ]
   },
   "silver": {
@@ -967,41 +969,44 @@ var TIERS = {
     "name": "Silver",
     "visits": 3,
     "popular": true,
-    "discount": "15%",
+    "discount": "10%",
     "price": {
       "s": [
-        80,
-        108
+        93,
+        124
       ],
       "m": [
-        107,
-        144
+        124,
+        162
       ]
     },
     "addons": [
       "Driveway Pressure Washing",
       "Deck Soft Washing",
       "Sill Detailing",
-      "Screen Detailing",
       "Skylight Cleaning",
       "Solar Panel Cleaning"
     ],
-    "note": "Free screen detailing included with Interior & Exterior Window Cleaning",
+    "note": "",
     "services": [
       "3 Gutter Cleanings",
-      "1 House Wash",
-      "1 Interior & Exterior Window Cleaning",
-      "1 Exterior Window Cleaning",
-      "15% off any additional service",
-      "Free gutter inspection"
+      "2 Exterior Window Cleanings",
+      "1 Interior Window Cleaning",
+      "1 House Washing",
+      "Free gutter inspection",
+      "Free screen detailing",
+      "Priority scheduling",
+      "10% off add-ons"
     ],
     "email": [
       "3 Gutter Cleanings",
-      "1 House Wash",
-      "1 Interior & Exterior Window Cleaning (free screen detailing included)",
-      "1 Exterior Window Cleaning",
-      "15% off any additional service",
-      "Free gutter inspection"
+      "2 Exterior Window Cleanings",
+      "1 Interior Window Cleaning",
+      "1 House Washing",
+      "Free gutter inspection",
+      "Free screen detailing",
+      "Priority scheduling",
+      "10% off add-ons"
     ]
   },
   "gold": {
@@ -1010,44 +1015,47 @@ var TIERS = {
     "name": "Gold",
     "visits": 4,
     "popular": false,
-    "discount": "20%",
+    "discount": "15%",
     "price": {
       "s": [
-        125,
-        168
+        160,
+        210
       ],
       "m": [
-        170,
-        228
+        218,
+        284
       ]
     },
     "addons": [
       "Driveway Pressure Washing",
       "Deck Soft Washing",
       "Sill Detailing",
-      "Screen Detailing",
       "Skylight Cleaning",
       "Solar Panel Cleaning"
     ],
-    "note": "Free screen detailing included with one Interior & Exterior Window Cleaning",
+    "note": "",
     "services": [
       "4 Gutter Cleanings",
-      "2 House Washes",
-      "2 Interior & Exterior Window Cleanings",
-      "2 Exterior Window Cleanings",
-      "20% off any additional service",
-      "Free gutter inspection"
+      "4 Exterior Window Cleanings",
+      "2 Interior Window Cleanings",
+      "2 House Washings",
+      "Free gutter inspection",
+      "Free screen detailing",
+      "Priority scheduling",
+      "15% off add-ons"
     ],
     "email": [
       "4 Gutter Cleanings",
-      "2 House Washes",
-      "2 Interior & Exterior Window Cleanings (free screen detailing on one)",
-      "2 Exterior Window Cleanings",
-      "20% off any additional service",
-      "Free gutter inspection"
+      "4 Exterior Window Cleanings",
+      "2 Interior Window Cleanings",
+      "2 House Washings",
+      "Free gutter inspection",
+      "Free screen detailing",
+      "Priority scheduling",
+      "15% off add-ons"
     ]
   }
-};
+};;
 var ORDER = ['bronze', 'silver', 'gold'];
 var HOME_SIZES = { s: 'up to 2,500 sq ft', m: '2,501 to 3,500 sq ft', l: 'over 3,500 sq ft' };
 var SIZE_ORDER = ['s', 'm', 'l'];
@@ -1640,7 +1648,7 @@ function renderAddons() {
   var t = TIERS[state.tier], rows = $('addonRows');
   $('addonSub').textContent = "Optional. Tap any you would like, and we'll give you a price when we reach out to confirm your plan and schedule.";
   $('addonMore').hidden = t.addons.length >= 6;
-  $('addonNote').textContent = t.name + ' includes ' + t.discount + ' off any additional service.';
+  $('addonNote').textContent = t.name + ' includes ' + t.discount + ' off add-ons.';
   rows.textContent = '';
   t.addons.forEach(function(name) {
     var li = document.createElement('li'), b = document.createElement('button'), label = document.createElement('span'), mark = document.createElement('span');

@@ -12,15 +12,15 @@ of it.
 > before I pack up. Most people I do this for end up calling us back two or
 > three times a year. We have a membership called the Hero Club that covers
 > it: gutters, a house wash and windows, already scheduled, for one monthly
-> price. For a home your size it starts at $54 a month. Want me to show you
+> price. For a home your size it starts at $61 a month. Want me to show you
 > the plans? It takes two minutes on my phone."
 
 If yes, open the signup page and hand them the phone. If no:
 
 > "No problem. I'll leave this card in case you want to look later."
 
-$54 is the Bronze price for a home up to 2,500 sq ft. For a home of 2,501 to
-3,500 sq ft, say $71. For a larger home, say "the office will give you your
+$61 is the Bronze price for a home up to 2,500 sq ft. For a home of 2,501 to
+3,500 sq ft, say $75. For a larger home, say "the office will give you your
 price."
 
 ## 2. On arrival, to plant the idea
@@ -63,10 +63,10 @@ The best opening a tech gets.
 | "What if it rains?" | "We move the visit. You never lose one." |
 | "What if I'm not happy with a visit?" | "Tell us within seven days and we come back and fix it free." |
 | "I need to ask my spouse." | "Of course. The plans and prices are all on this card, and nothing's charged until you sign." |
-| "That's a lot per month." | "It's the same work you'd call us for anyway, spread over the year so there's no big bill. You also get 10% off anything extra." |
+| "That's a lot per month." | "It's the same work you'd call us for anyway, spread over the year so there's no big bill. You also get 5% off any add-on, and members are scheduled first." |
 | "Do I pay today?" | "No. You send a request, our office calls to confirm, and then you sign and pay the down payment." |
 
-The discount on extras is 10% on Bronze, 15% on Silver and 20% on Gold.
+The discount on add-ons is 5% on Bronze, 10% on Silver and 15% on Gold.
 
 ## Three rules
 

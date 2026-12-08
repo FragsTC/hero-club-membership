@@ -167,7 +167,7 @@ the difference.
 
 ### Worked examples
 
-Both use Bronze for a home up to 2,500 sq ft: $70 down payment, $54 a month. The
+Both use Bronze for a home up to 2,500 sq ft: $83 down payment, $61 a month. The
 service prices here ($400 for a house wash, $150 for a gutter cleaning) are
 **made-up figures for the example, not Window Hero's prices**. Use Schedule
 A.
@@ -178,15 +178,15 @@ house wash in the second week, and gives notice on day 10, which is past the
 charge ran before then.
 
 - Received: $400
-- Paid: $70 + $54 = $124
-- Cap: 11 charges left x $54 = $594
-- $400 - $124 = $276, which is under the cap. **They owe $276.**
+- Paid: $83 + $61 = $144
+- Cap: 11 charges left x $61 = $671
+- $400 - $144 = $256, which is under the cap. **They owe $256.**
 
 **Example B: leaves late in the year.** The member's membership ends after
 nine monthly charges. They have had the house wash and one gutter cleaning.
 
 - Received: $400 + $150 = $550
-- Paid: $70 + 9 x $54 = $556
+- Paid: $83 + 9 x $61 = $632
 - Paid is more than Received. **They owe nothing, and no refund is due.**
 
 ## The weekly check
