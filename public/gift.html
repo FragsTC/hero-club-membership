@@ -784,8 +784,7 @@ function celebrate() {
   if (!offerOn()) return;
   document.body.classList.add('holiday');
   $('merry').hidden = false;
-  var now = new Date();
-  if (now.getMonth() === 11 && now.getDate() <= 25) document.querySelector('h1 em').textContent = 'This Christmas, give a year of';
+  document.querySelector('h1 em').textContent = 'This holiday, give a year of';
   var COLORS = ['#e5252a', '#fcaf17', '#1faa59', '#009bd8', '#ffffff'];
   // a string of bulbs; "pine" hangs them from a garland, "strand" puts it in the flow of the page
   function lights(kind, shift) {
