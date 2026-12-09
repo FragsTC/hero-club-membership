@@ -106,10 +106,11 @@
     .anim .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) !important; }
     .anim .reveal.in { opacity: 1; transform: none; }
     /* the present is always there; only its lid moves */
-    .anim .lights i::after { animation: twinkle var(--d, 2.6s) linear var(--dl, 0s) infinite; }
-    .anim .lights i:nth-of-type(3n)::after { animation-name: glint; }
-    @keyframes twinkle { 0%, 38%, 62%, 100% { opacity: 1; transform: none; } 46%, 54% { opacity: 0.22; transform: scale(0.92); box-shadow: none; } }
-    @keyframes glint { 0%, 70%, 100% { opacity: 0.85; transform: none; } 78% { opacity: 0.2; box-shadow: none; } 84% { opacity: 1; transform: scale(1.18); filter: brightness(1.5); } 90% { opacity: 0.3; box-shadow: none; } 95% { opacity: 1; filter: brightness(1.3); } }
+    /* a slow fade on opacity only: nothing here makes the browser repaint */
+    .anim .lights i::after { animation: twinkle var(--d, 4.2s) ease-in-out var(--dl, 0s) infinite; }
+    .anim .lights i:nth-of-type(3n)::after { animation-name: flick; }
+    @keyframes twinkle { 0%, 30%, 70%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    @keyframes flick { 0%, 55%, 100% { opacity: 1; } 75% { opacity: 0.55; } }
     /* closed until it scrolls into view */
     .anim .offer:not(.in) .gift-lid { transform: none; }
     .anim .offer:not(.in) .gift-glow, .anim .offer:not(.in) .offer-card { opacity: 0; }
@@ -928,7 +929,7 @@ function celebrate() {
       for (var q = 0; q < n; q++) {
         var bulb = document.createElement('i'), bq = at((q + 0.5) / n), id = q + shift;
         bulb.style.setProperty('--x', bq[0].toFixed(1) + 'px'); bulb.style.setProperty('--y', (bq[1] + (pine ? 13 : 0)).toFixed(1) + 'px'); bulb.style.setProperty('--c', COLORS[id % 5]);
-        bulb.style.setProperty('--d', (1.7 + ((id * 7) % 11) * 0.21).toFixed(2) + 's'); bulb.style.setProperty('--dl', (-((id * 13) % 17) * 0.23).toFixed(2) + 's');
+        bulb.style.setProperty('--d', (3.4 + ((id * 7) % 11) * 0.26).toFixed(2) + 's'); bulb.style.setProperty('--dl', (-((id * 13) % 17) * 0.23).toFixed(2) + 's');
         el.appendChild(bulb);
       }
     });
