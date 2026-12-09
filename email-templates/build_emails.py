@@ -949,7 +949,11 @@ def gift_plans():
                 '<strong style="' + HFONT + ' font-size:23px; line-height:1.2;">' + money(gift) + '</strong><br>'
                 '<span style="font-size:13px;">You save ' + money(save) + '</span></td>')
 
-    inner = ""
+    inner = ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:0 0 16px 0;">'
+             '<tr><td align="center" bgcolor="#ffffff" style="background-color:#ffffff; border:2px solid ' + GOLD + '; border-radius:8px; padding:12px 16px; ' + FONT +
+             ' font-size:14px; line-height:1.5; color:' + GREY + '; text-align:center;">'
+             '<span style="' + HFONT + ' font-size:17px; line-height:1.3; font-weight:bold; color:' + NAVY + ';">Home over 3,500 sq ft?</span><br>'
+             'Order the same way and we&rsquo;ll call you with a price.</td></tr></table>')
     for k in ("bronze", "silver", "gold"):
         tier = t[k]
         def is_perk(x):
@@ -990,23 +994,12 @@ def gift_plans():
             '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:0 0 14px 0;">'
             '<tr><td colspan="2" bgcolor="' + NAVY + '" style="background-color:' + NAVY + '; border-radius:8px 8px 0 0; padding:10px 14px; ' + HFONT +
             ' font-size:19px; line-height:1.3; font-weight:bold; color:#ffffff; text-align:center; text-transform:uppercase; letter-spacing:.5px;">' + tier["name"] +
-            ' <span style="' + FONT + ' font-size:14px; font-weight:normal; text-transform:none; letter-spacing:0; color:' + GOLD + ';">&nbsp;' + str(tier["visits"]) + ' visits a year</span></td></tr>'
+            '<br><span style="' + FONT + ' font-size:14px; line-height:1.4; font-weight:normal; text-transform:none; letter-spacing:0; color:' + GOLD + ';">' + str(tier["visits"]) + ' visits a year</span></td></tr>'
             '<tr>' + price(tier, "s", "Home up to 2,500 sq ft").replace('padding:12px 6px;', 'padding:12px 6px; background-color:#ffffff; border-left:1px solid #f1d38a; border-right:1px solid #f1d38a;') +
             price(tier, "m", "Home 2,501 to 3,500 sq ft").replace('padding:12px 6px;', 'padding:12px 6px; background-color:#ffffff; border-right:1px solid #f1d38a;') + '</tr>'
             '<tr><td colspan="2" style="background-color:#ffffff; border:1px solid #f1d38a; border-radius:0 0 8px 8px; padding:12px 12px 10px 12px;">' + included + '</td></tr>'
             '</table>')
-    notes = (("Order by December 31", "Save " + str(GIFT_OFF) + "% on any plan."),
-             ("Home over 3,500 sq ft?", "Order the same way and we&rsquo;ll call you with a price."),
-             ("Good to know", GIFT_TERMS))
-    rows = ""
-    for n, (lead, text) in enumerate(notes):
-        line = "" if n == 0 else " border-top:1px solid #f1d38a;"
-        rows += ('<tr><td align="center" style="padding:12px 16px;' + line + ' ' + FONT + ' font-size:14px; line-height:1.5; color:' + GREY + '; text-align:center;">'
-                 '<span style="' + HFONT + ' font-size:16px; line-height:1.3; font-weight:bold; color:' + NAVY + ';">' + lead + '</span><br>' + text + '</td></tr>')
-    inner += ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:6px 0 0 0;">'
-              '<tr><td bgcolor="#ffffff" style="background-color:#ffffff; border:1px solid #f1d38a; border-radius:8px; padding:2px 0;">'
-              '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows + '</table></td></tr></table>')
-    inner += spacer_block(20) + holiday_button(GIFT_URL, "Give the Gift of a Clean Home")
+    inner += spacer_block(8) + holiday_button(GIFT_URL, "Give the Gift of a Clean Home")
     head = (
         '<tr><td bgcolor="' + NAVY + '" align="center" style="background-color:' + NAVY + '; border-radius:5px 5px 0 0; padding:0 0 20px 0; ' + FONT + ' font-size:16px; line-height:1.6; text-align:center;">'
         '<img src="' + GIFT_IMG + 'gift-holiday-lights.png" width="534" alt="" style="display:block; width:100%; height:auto; border:0; border-radius:5px 5px 0 0;">' +
