@@ -572,7 +572,7 @@
   </section>
 
   <footer class="foot">
-    <div class="merry" id="merry" hidden><p>Happy Holidays<span>from all of us at Window Hero</span></p></div>
+    <div class="merry" id="merry" hidden><p>Happy Holidays<span>from all of us at Window Hero RDU</span></p></div>
     <img src="icons/window-hero-logo-white.png" alt="" width="104">
     <p>Questions about a gift? Call or text us at <a href="tel:+19197464485" style="white-space:nowrap">919-746-4485</a>.</p>
   </footer>
@@ -972,7 +972,7 @@ function celebrate() {
           function fit(txt, font, size, max) { y.font = font.replace('#', size); var m = y.measureText(txt).width; if (m > max) y.font = font.replace('#', size * max / m); }
           y.textAlign = 'center'; y.textBaseline = 'middle';
           fit('Happy Holidays', 'italic 600 #px ' + fam, rs * 0.31, rs * 1.62); y.fillStyle = '#ffd56b'; y.shadowColor = 'rgba(0,25,45,0.55)'; y.shadowOffsetY = 1.5 * k; y.shadowBlur = 2 * k; y.fillText('Happy Holidays', cx, cy - rs * 0.36);
-          fit('FROM ALL OF US AT WINDOW HERO', '600 #px ' + fam2, rs * 0.105, rs * 1.74); y.fillStyle = '#ffffff'; if ('letterSpacing' in y) { y.letterSpacing = '0.4px'; } y.fillText('FROM ALL OF US AT WINDOW HERO', cx, cy - rs * 0.07);
+          fit('FROM ALL OF US AT WINDOW HERO RDU', '600 #px ' + fam2, rs * 0.105, rs * 1.74); y.fillStyle = '#ffffff'; if ('letterSpacing' in y) { y.letterSpacing = '0.4px'; } y.fillText('FROM ALL OF US AT WINDOW HERO RDU', cx, cy - rs * 0.07);
           // twine from the bow down to each hole, then the sign itself with a shadow so it hangs in front
           var top = at(0);
           [-1, 1].forEach(function(d) { x.strokeStyle = '#6b5433'; x.lineWidth = 3; x.beginPath(); x.moveTo(top[0] + d * 3, top[1] + 4); x.lineTo(cx + d * hx, hy); x.stroke(); x.strokeStyle = '#c9a877'; x.lineWidth = 1.4; x.setLineDash([3, 2.5]); x.beginPath(); x.moveTo(top[0] + d * 3, top[1] + 4); x.lineTo(cx + d * hx, hy); x.stroke(); x.setLineDash([]); });
