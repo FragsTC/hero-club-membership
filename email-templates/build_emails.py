@@ -933,10 +933,7 @@ def holiday_button(href, label):
         '; border-radius:6px; mso-padding-alt:14px 22px;">'
         '<a href="' + href + '" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:14px 22px; ' + HFONT +
         ' font-size:18px; line-height:1.2; font-weight:bold; color:#ffffff; text-decoration:none; border-radius:6px;">' +
-        star + label + star2 + '</a></td></tr></table>'
-        '<p style="margin:8px 0 0 0; ' + HFONT + ' font-style:italic; font-weight:500; font-size:15px; line-height:1.3; color:' + NAVY + '; text-align:center;">Choose a plan and order at<br>'
-        '<a href="' + href + '" target="_blank" rel="noopener noreferrer" style="' + FONT + ' font-style:normal; font-weight:bold; font-size:14px; color:' + NAVY +
-        '; text-decoration:underline;">heroclub-membership.netlify.app/gift.html</a></p>')
+        star + label + star2 + '</a></td></tr></table>')
 
 
 def gift_plans():
