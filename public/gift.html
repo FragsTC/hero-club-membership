@@ -156,7 +156,7 @@
   .how-nav button:hover { background: var(--raised); } .how-nav button:active { transform: scale(0.94); }
   .how-nav svg { width: 18px; height: 18px; }
   .how-bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 0 2px; }
-  .how-bars button { height: 24px; padding: 10px 0; border: 0; background: none; cursor: pointer; }
+  .how-bars button { height: 44px; padding: 20px 0; margin: -10px 0; border: 0; background: none; cursor: pointer; }
   .how-bars span { display: block; height: 4px; border-radius: 2px; background: rgba(223,229,238,0.22); overflow: hidden; }
   .how-bars i { display: block; height: 100%; width: 0; border-radius: 2px; background: var(--perfect-day-yellow); }
   .how-bars .done i, .how-bars .on i { width: 100%; }
@@ -319,6 +319,13 @@
   .field[type="date"] { -webkit-appearance: none; appearance: none; display: block; box-sizing: border-box; max-width: 100%; min-height: 3.15em; text-align: left; }
   .field[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
   .field::placeholder { color: #7f97ad; }
+  /* Taps: no grey flash or double-tap zoom delay (every control has its own pressed look), and small links get a finger-sized area. */
+  a, button, label, input, textarea { -webkit-tap-highlight-color: transparent; }
+  a, button, label { touch-action: manipulation; }
+  a[href^="tel:"] { display: inline-block; padding: 12px 0; margin: -12px 0; }
+  @media (hover: hover) {
+    .seg label:hover input:not(:checked) + .opt, .forwho label:hover input:not(:checked) + .who, .plans label:hover input:not(:checked) + .plan { filter: brightness(1.14); }
+  }
   .field:focus { outline: none; border-color: var(--perfect-day-yellow); box-shadow: 0 0 0 3px rgba(252,175,23,0.3); }
   textarea.field { min-height: 5.5em; resize: vertical; line-height: 1.45; }
   .field[aria-invalid="true"] { border-color: var(--error); }
@@ -791,6 +798,17 @@ function send() {
 
 function setSending(on) { sending = on; $('btnSend').disabled = on; $('btnSend').textContent = on ? 'Sending…' : (isSelf() ? 'Send my order' : 'Send my gift order'); }
 
+// Enter in a field moves to the next field; on the last one it goes on to the next step.
+form.addEventListener('keydown', function(e) {
+  var t = e.target;
+  if (e.key !== 'Enter' || !t.classList || !t.classList.contains('field') || t.tagName === 'TEXTAREA') return;
+  var card = t.closest('.card'); if (!card) return;
+  e.preventDefault();
+  var fields = Array.prototype.filter.call(card.querySelectorAll('.field'), function(el) { return el.offsetParent !== null; });
+  var next = fields[fields.indexOf(t) + 1];
+  if (next) next.focus(); else { t.blur(); $('btnNext').click(); }
+});
+Array.prototype.forEach.call(document.querySelectorAll('input.field'), function(el) { el.setAttribute('enterkeyhint', 'next'); });
 form.addEventListener('submit', function(e) {
   e.preventDefault();
   if (sending) return;
