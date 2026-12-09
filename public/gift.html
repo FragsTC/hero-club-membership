@@ -336,10 +336,15 @@
   .summary .sum-who { font-size: 0.875rem; color: var(--text-2); overflow-wrap: anywhere; }
   .terms { display: flex; flex-direction: column; gap: 10px; padding: 2px 0 2px 16px; border-left: 3px solid var(--line); font-size: 0.9375rem; }
   .terms p { color: var(--text-2); }
-  .terms p:first-child { font-family: var(--font-display); font-size: 1.125rem; color: var(--white); }
-  .agree { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; cursor: pointer; }
+  .terms p:first-child { font-family: var(--font-display); font-size: 1.125rem; line-height: 1.3; color: var(--white); }
+  .terms p:first-child strong { font-weight: 600; }
+  #btnSend { white-space: nowrap; padding-left: 14px; padding-right: 14px; font-size: 1.0625rem; letter-spacing: 0.4px; }
+  .plan-price, .plan-was, .sum-price { font-variant-numeric: tabular-nums; }
+  .agree { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--field); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 400; color: var(--white); cursor: pointer; }
   .agree:has(:checked) { box-shadow: inset 0 0 0 1.5px var(--perfect-day-yellow); }
-  #agree { width: 24px; height: 24px; flex: none; margin: 0; accent-color: var(--perfect-day-yellow); }
+  /* a checkbox in the page's own materials: a recessed well that fills yellow, with a navy tick */
+  #agree { -webkit-appearance: none; appearance: none; width: 26px; height: 26px; flex: none; margin: 0; border-radius: 8px; background: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line), inset 0 2px 4px rgba(0,0,0,0.5); cursor: pointer; transition: background-color 0.15s ease-out, box-shadow 0.15s ease-out; }
+  #agree:checked { background: var(--perfect-day-yellow) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300263f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4.2 4.2L18.500 8'/%3E%3C/svg%3E") center / 20px no-repeat; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 12px -4px rgba(252,175,23,0.7); }
   .after { display: flex; flex-direction: column; gap: 10px; }
   .after > strong { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; color: var(--white); }
   .after p { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; color: var(--text-2); font-size: 0.9375rem; }
@@ -410,7 +415,7 @@
       <span class="big">Let us make the holidays easier</span>
       <span class="offer-pct">10% off</span>
       <span class="offer-what">Hero Club plans</span>
-      <p>As a Window Hero customer, you have exclusive access to our Hero Club plans at a discounted rate! Buy one for a family member or friend, or buy one for yourself. After all, you can't forget about yourself during the holidays, either!</p>
+      <p>As a Window Hero customer, you have exclusive access to our Hero Club plans at a discounted rate! Buy one for a family member or friend, or buy one for yourself. After all, you can’t forget about yourself during the holidays, either!</p>
     </div></div>
   </div>
   <section class="how reveal" id="how" aria-labelledby="hHow" aria-roledescription="carousel">
@@ -483,7 +488,7 @@
       <div class="fields">
         <div class="group"><label for="recName" data-self="Your name">Their name</label>
           <input class="field" id="recName" name="recipient-name" type="text" maxlength="80" autocomplete="off" autocapitalize="words" aria-required="true"></div>
-        <div class="group"><label for="recAddress" data-self="Your home's street address">Their home's street address</label>
+        <div class="group"><label for="recAddress" data-self="Your home’s street address">Their home’s street address</label>
           <input class="field" id="recAddress" name="address" type="text" maxlength="150" autocomplete="off" autocapitalize="words" aria-required="true"></div>
         <div class="group"><label for="recCity">City</label>
           <input class="field" id="recCity" name="city" type="text" maxlength="80" autocomplete="off" autocapitalize="words" aria-required="true"></div>
@@ -537,11 +542,11 @@
       <div class="terms" id="terms">
         <p class="gift-only"><strong>A gift is for the home in this order and cannot be moved to another home. Gifts are non-refundable and cannot be redeemed for cash.</strong></p>
         <p class="self-only"><strong>This plan is prepaid for the year. It is for the home in this order and cannot be moved to another home. It is non-refundable and cannot be redeemed for cash.</strong></p>
-        <p>We verify the home's square footage before we send your invoice. Your invoice is for the plan at the verified size, so it can differ from the price shown here.</p>
+        <p>We verify the home’s square footage before we send your invoice. Your invoice is for the plan at the verified size, so it can differ from the price shown here.</p>
         <p data-self="Once started, your plan runs for 12 months, and visits not used in that time do not carry over.">There is no deadline to start a gift. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
         <p><a href="gift-terms.html" target="_blank" rel="noopener" data-self="Read the full terms">Read the full gift terms</a></p>
       </div>
-      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span data-self="I understand that this plan is prepaid, cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify my home's square footage and invoice me for the plan at that size.">I understand that a gift cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify the home's square footage and invoice me for the plan at that size.</span></label>
+      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span data-self="I understand that this plan is prepaid, cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify my home’s square footage and invoice me for the plan at that size.">I understand that a gift cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify the home’s square footage and invoice me for the plan at that size.</span></label>
       <div class="after" id="afterSend">
         <strong>What happens when you send this</strong>
         <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>We email your invoice within one business day. Nothing is charged today.</span></p>
@@ -634,7 +639,7 @@ function showPrices() {
   ['bronze', 'silver', 'gold'].forEach(function(id) {
     var p = $('price-' + id), w = $('was-' + id), n = GIFT[id][size];
     p.classList.toggle('is-text', !n);
-    p.textContent = n ? money(giftPrice(n)) : (size === 'l' ? "We'll call you with a price before anything is invoiced." : 'Choose a home size above to see the price.');
+    p.textContent = n ? money(giftPrice(n)) : (size === 'l' ? "We’ll call you with a price before anything is invoiced." : 'Choose a home size above to see the price.');
     $('once-' + id).hidden = !n;
     // Show the regular price crossed out and the saving beside the gift price.
     w.textContent = '';
@@ -687,7 +692,7 @@ if (offerOn() && $('sizeNote')) $('intro').textContent += ' Order by ' + OFFER.e
 // Each entry: field, what to ask for on a gift, an optional check, and what
 // to ask for when the buyer is ordering for their own home.
 var REQUIRED = [
-  ['recName', 'their name', null, 'your name'], ['recAddress', "their home's street address", null, "your home's street address"], ['recCity', 'their city', null, 'your city'],
+  ['recName', 'their name', null, 'your name'], ['recAddress', "their home’s street address", null, "your home’s street address"], ['recCity', 'their city', null, 'your city'],
   ['recState', 'their state, like NC', function(v) { return /^[A-Za-z]{2}$/.test(v); }, 'your state, like NC'],
   ['buyName', 'your name'],
   ['buyPhone', 'your phone number with area code', function(v) { var d = v.replace(/\D/g, ''); return d.length >= 10 && d.length <= 15; }],

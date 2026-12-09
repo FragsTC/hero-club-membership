@@ -228,7 +228,7 @@ async function fill(page, over = {}, stopAt = 6) {
     // The terms a buyer agrees to are on the page and on their own page.
     ({ ctx, page, state } = await open(browser, server.origin));
     const onPage = await page.locator('#terms').innerText();
-    for (const need of [/non-refundable/i, /no deadline to start/i, /cannot be moved/i, /verify the home's square footage/i, /12 months/i]) assert.match(onPage, need);
+    for (const need of [/non-refundable/i, /no deadline to start/i, /cannot be moved/i, /verify the home[’']s square footage/i, /12 months/i]) assert.match(onPage, need);
     assert.doesNotMatch(await page.locator('body').innerText(), /never expires?/i, 'no unqualified "never expires"');
     assert.strictEqual(await page.getAttribute('#terms a', 'href'), 'gift-terms.html');
     await page.goto(server.origin + '/gift-terms.html');
