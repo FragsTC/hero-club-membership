@@ -999,7 +999,11 @@ def gift_plans():
             price(tier, "m", "Home 2,501 to 3,500 sq ft").replace('padding:12px 6px;', 'padding:12px 6px; background-color:#ffffff; border-right:1px solid #f1d38a;') + '</tr>'
             '<tr><td colspan="2" style="background-color:#ffffff; border:1px solid #f1d38a; border-radius:0 0 8px 8px; padding:12px 12px 10px 12px;">' + included + '</td></tr>'
             '</table>')
-    inner += spacer_block(8) + holiday_button(GIFT_URL, "Give the Gift of a Clean Home")
+    inner += spacer_block(10) + (
+        '<p style="margin:0 0 4px 0; ' + HFONT + ' font-size:20px; line-height:1.3; font-weight:bold; color:' + NAVY + '; text-align:center;">Ready to give?</p>'
+        '<p style="margin:0 0 14px 0; ' + FONT + ' font-size:15px; line-height:1.5; color:' + NAVY + '; text-align:center;">'
+        'Tap the button below to get started. It takes about three minutes, and nothing is charged today.</p>')
+    inner += holiday_button(GIFT_URL, "Give the Gift of a Clean Home")
     head = (
         '<tr><td bgcolor="' + NAVY + '" align="center" style="background-color:' + NAVY + '; border-radius:5px 5px 0 0; padding:0 0 20px 0; ' + FONT + ' font-size:16px; line-height:1.6; text-align:center;">'
         '<img src="' + GIFT_IMG + 'gift-holiday-lights.png" width="534" alt="" style="display:block; width:100%; height:auto; border:0; border-radius:5px 5px 0 0;">' +
