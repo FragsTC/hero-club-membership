@@ -1157,18 +1157,18 @@ def hero_club_gift_campaign_2():
 def hero_club_gift_campaign_3():
     b = greeting()
     b += holiday_hero("Still need a gift?", "This One Needs No Shipping",
-              "Order a Hero Club plan today and print a gift announcement the moment you order. Save 10% when you order by December 31.",
+              "Order a Hero Club plan today. Once your invoice is paid, we email you the gift certificate within one business day. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_ticks("Good to Know",
                ["Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, for the official certificate before Christmas.",
-                "Ordering later? Print the announcement right away. The certificate follows.",
+                "Ordering later? We still email the certificate within one business day of your invoice being paid, ready to print or forward.",
                 "We keep it a surprise until the date you choose.",
                 "It&rsquo;s a full year of gutters, house washing and windows, scheduled for them."])
     b += gift_plans()
     b += closing("We&rsquo;d love to care for someone special to you, too.").replace("margin:0 0 24px 0;", "margin:0 0 8px 0;")
     b += holiday_signoff()
     return page("A last-minute gift that needs no shipping",
-                "Save 10% on a year of home care. Order today and print a gift announcement straight away.",
+                "Save 10% on a year of home care. No shipping and no wrapping.",
                 b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
 
 
@@ -1176,21 +1176,21 @@ def hero_club_gift_campaign_3():
 def hero_club_gift_campaign_4():
     b = greeting()
     b += holiday_hero("Forgot someone?", "There&rsquo;s Still Time",
-              "The holidays aren&rsquo;t over yet. If there&rsquo;s someone you missed, or someone you&rsquo;re seeing in the next few days, give them a Hero Club plan. Order today and print a gift announcement right away. Save 10% when you order by December 31.",
+              "The holidays aren&rsquo;t over yet. If there&rsquo;s someone you missed, or someone you&rsquo;re seeing in the next few days, give them a Hero Club plan. Once your invoice is paid, we email you the gift certificate within one business day. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_ticks("Why It Works After the Holidays",
-               ["No shipping and no wrapping. Print a gift announcement the moment you order.",
+               ["No shipping and no wrapping. We email you the gift certificate within one business day of your invoice being paid.",
                 "Seeing them for New Year&rsquo;s? Pick the date, and we keep it a surprise until then.",
                 "It&rsquo;s a full year of gutters, house washing and windows, scheduled for them.",
                 "You pay once. They never get a bill."])
     b += holiday_card("Good to Know",
                ["The 10% holiday offer ends Thursday, December 31.",
-                "The official gift certificate follows by email once your invoice is paid.",
+                "Print the gift certificate or forward it by email, whichever suits you.",
                 "Nothing under the tree for you? You can order a plan for your own home, too."])
     b += gift_plans()
     b += holiday_signoff("gift-holiday-newyear.png", "Happy New Year! from all of us at Window Hero")
     return page("Forgot someone? There&rsquo;s still time",
-                "Order a Hero Club plan today, print a gift announcement right away, and save 10% through December 31.",
+                "Order a Hero Club plan today and save 10% through December 31. No shipping and no wrapping.",
                 b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
 
 
