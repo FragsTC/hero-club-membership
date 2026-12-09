@@ -1002,7 +1002,7 @@ def gift_plans():
     inner += spacer_block(10) + (
         '<p style="margin:0 0 4px 0; ' + HFONT + ' font-size:22px; line-height:1.3; font-weight:bold; color:' + NAVY + '; text-align:center;">Click the Button Below to Start Your Order</p>'
         '<p style="margin:0 0 6px 0; ' + FONT + ' font-size:15px; line-height:1.5; color:' + NAVY + '; text-align:center;">'
-        'It is the only way to order. You choose a plan there in about three minutes, and nothing is charged today.</p>'
+        'Choose a plan and tell us whose home it is for. It takes about three minutes.</p>'
         '<p style="margin:0 0 8px 0; font-size:22px; line-height:1; color:#b3202a; text-align:center;">&#9660;</p>')
     inner += holiday_button(GIFT_URL, "Give the Gift of a Clean Home")
     head = (
