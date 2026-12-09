@@ -423,11 +423,34 @@
   .wiz .card { border-radius: 14px; }
   .wiz .card::after { border-radius: 9px; }
   .holiday .wiz .card.current::before { left: 18px; right: 18px; }
-  /* who it is for: two tabs on a hairline */
-  .forwho { gap: 0; padding: 0; margin-bottom: 20px; border-radius: 0; background: none; box-shadow: inset 0 -1px 0 rgba(223,229,238,0.22); }
-  .forwho .who { min-height: 0; padding: 8px 4px 14px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; }
-  .forwho input:checked + .who { background: none; box-shadow: none; border-bottom-color: var(--perfect-day-yellow); }
-  .forwho label:active .who { transform: none; opacity: 0.8; }
+  /* who it is for: a gift-box switch. A gold-edged plate slides to the chosen side,
+     carrying a ribbon bow on its top edge; a sheen crosses the plate as it lands. */
+  .forwho { position: relative; gap: 0; padding: 5px; margin: 16px 0 22px; border-radius: 12px; background: linear-gradient(180deg, #000f1c, var(--field)); box-shadow: inset 0 0 0 1px rgba(223,229,238,0.16), inset 0 2px 10px rgba(0,0,0,0.6); }
+  .forwho::before { content: ''; position: absolute; z-index: 0; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 8px; border: 1.5px solid transparent;
+    background: linear-gradient(105deg, rgba(255,255,255,0) 42%, rgba(255,255,255,0.26) 50%, rgba(255,255,255,0) 58%) 130% 0 / 260% 100% no-repeat padding-box, linear-gradient(180deg, #0b4a7a, #003156) padding-box, var(--foil) border-box;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 12px 22px -12px rgba(252,175,23,0.85); transition: left 0.55s cubic-bezier(0.3, 1.35, 0.45, 1); }
+  .forwho::after { content: ''; position: absolute; z-index: 2; top: -12px; left: 25%; width: 38px; height: 22px; margin-left: -19px; pointer-events: none; transform-origin: 50% 70%; filter: drop-shadow(0 2px 3px rgba(0,17,29,0.65)); transition: left 0.55s cubic-bezier(0.3, 1.35, 0.45, 1);
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 20'%3E%3Cpath d='M14 12l-4 7 4-1 3-5zM20 12l4 7-4-1-3-5z' fill='%23e39600'/%3E%3Cpath d='M17 12C12 2 2 0 1 6c-1 6 8 8 16 6z' fill='%23fcaf17'/%3E%3Cpath d='M17 12C22 2 32 0 33 6c1 6-8 8-16 6z' fill='%23fcaf17'/%3E%3Cpath d='M16 11C13 6 7 5 6 8c0 3 5 4 10 3z' fill='%23b87300'/%3E%3Cpath d='M18 11C21 6 27 5 28 8c0 3-5 4-10 3z' fill='%23b87300'/%3E%3Crect x='13.5' y='7.5' width='7' height='7' rx='2.2' fill='%23ffd873'/%3E%3C/svg%3E"); }
+  .self-order .forwho::before { left: 50%; }
+  .self-order .forwho::after { left: 75%; }
+  .forwho .who { position: relative; z-index: 1; min-height: 62px; padding: 10px 8px 10px 12px; border: 0; border-radius: 8px; }
+  .forwho input:checked + .who { background: none; box-shadow: none; }
+  .forwho label:active .who { transform: none; opacity: 0.85; }
+  @media (prefers-reduced-motion: no-preference) {
+    .anim .forwho::before { animation: plateGift 0.9s 0.1s ease-out both; }
+    .anim.self-order .forwho::before { animation-name: plateSelf; }
+    .anim .forwho::after { animation: bowGift 0.7s 0.15s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+    .anim.self-order .forwho::after { animation-name: bowSelf; }
+    .anim .forwho input:checked + .who svg { animation: whoPop 0.5s 0.2s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+    @keyframes plateGift { from { background-position: 130% 0, 0 0, 0 0; } to { background-position: -40% 0, 0 0, 0 0; } }
+    @keyframes plateSelf { from { background-position: 130% 0, 0 0, 0 0; } to { background-position: -40% 0, 0 0, 0 0; } }
+    @keyframes bowGift { 0% { transform: rotate(14deg) scale(0.9); } 45% { transform: rotate(-9deg) scale(1.08); } 75% { transform: rotate(4deg); } 100% { transform: none; } }
+    @keyframes bowSelf { 0% { transform: rotate(-14deg) scale(0.9); } 45% { transform: rotate(9deg) scale(1.08); } 75% { transform: rotate(-4deg); } 100% { transform: none; } }
+    @keyframes whoPop { 0% { transform: scale(0.8); } 60% { transform: scale(1.18); } 100% { transform: none; } }
+  }
+  /* plan cards: no pill, a finer selector */
+  .plan-visits { padding: 0; border-radius: 0; background: none; box-shadow: none; font-style: italic; font-weight: 500; font-size: 0.9375rem; text-shadow: 0 1px 8px rgba(0,17,29,0.95); }
+  .wiz .plan-pick { width: 22px; height: 22px; background-size: 12px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.85); }
   /* step counter: a quiet italic line and a fine gold track */
   .wiz .step { font-style: italic; font-weight: 500; font-size: 1rem; letter-spacing: 0; text-transform: none; }
   .wiz .step::after { width: 96px; height: 2px; border-radius: 1px; -webkit-mask: none; mask: none; filter: none; }
@@ -455,6 +478,13 @@
   .field { border-width: 1px; border-radius: 8px; }
   .plan { border-radius: 12px; }
   .summary, .agree, .note { border-radius: 10px; }
+  /* the confirmation card and the terms rule take the same frame and corners */
+  #done { position: relative; border-radius: 14px; padding: 30px 24px 26px; }
+  @media print { #done::after { display: none; } }
+  #done::after { content: ''; position: absolute; inset: 7px; border-radius: 9px; border: 1px solid rgba(252,175,23,0.45); box-shadow: inset 0 0 0 4px rgba(0,0,0,0), inset 0 0 0 5px rgba(252,175,23,0.16); pointer-events: none; }
+  .holiday #done::before { left: 18px; right: 18px; }
+  .terms { border-left: 2px solid rgba(252,175,23,0.6); }
+  .done-mark { width: 48px; height: 48px; background-size: 26px; box-shadow: 0 0 0 5px rgba(252,175,23,0.16); }
 </style>
 </head>
 <body>
