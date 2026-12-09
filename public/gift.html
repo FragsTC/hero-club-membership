@@ -236,7 +236,12 @@
   .self-only { display: none !important; }
   .self-order .self-only { display: revert !important; }
   .self-order .gift-only { display: none !important; }
-  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .seg label.wide { grid-column: 1 / -1; }
+  .seg .wide .opt { flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 76px; padding: 10px 44px 10px 16px; }
+  .seg .wide svg { flex: none; width: 74px; margin: 0 8px 0 0; }
+  .seg .wide em, .seg .wide small { align-self: center; padding-top: 5px; }
+  .seg .wide .opt::after { top: 50%; right: 14px; margin-top: -10px; }
   .seg label, .plans label { cursor: pointer; display: block; }
   .seg input, .plans input { position: absolute; opacity: 0; pointer-events: none; }
   .seg .opt { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-height: 136px; text-align: center; padding: 14px 4px 13px; border-radius: 20px;
@@ -445,7 +450,7 @@
       <div class="seg" id="segSize" role="radiogroup" aria-labelledby="hSize">
         <label><input type="radio" name="size-choice" value="s"><span class="opt"><svg viewBox="0 0 78 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M25 24 39 12l14 12M29 22v20h20V22M12 42h54"/><path class="acc" d="M36 42v-9h6v9"/></svg><em>Up to</em><b>2,500</b><small>sq ft</small></span></label>
         <label><input type="radio" name="size-choice" value="m"><span class="opt"><svg viewBox="0 0 78 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 23 39 6l22 17M22 20v22h34V20M50 14V8h4v9M6 42h66"/><path d="M27 27h6v6h-6zM45 27h6v6h-6z"/><path class="acc" d="M36 42V31h6v11"/></svg><em>2,501 to</em><b>3,500</b><small>sq ft</small></span></label>
-        <label><input type="radio" name="size-choice" value="l"><span class="opt"><svg viewBox="0 0 78 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19 39 4l17 15M26 16v26h26V16M26 26H8v16M52 26h18v16M4 26l4-4h14M74 26l-4-4H56M2 42h74"/><path d="M13 31h6v5h-6zM59 31h6v5h-6zM36 13h6v5h-6z"/><path class="acc" d="M35 42V29h8v13"/></svg><em>From</em><b>3,501+</b><small>sq ft</small></span></label>
+        <label class="wide"><input type="radio" name="size-choice" value="l"><span class="opt"><svg viewBox="0 0 78 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19 39 4l17 15M26 16v26h26V16M26 26H8v16M52 26h18v16M4 26l4-4h14M74 26l-4-4H56M2 42h74"/><path d="M13 31h6v5h-6zM59 31h6v5h-6zM36 13h6v5h-6z"/><path class="acc" d="M35 42V29h8v13"/></svg><em>From</em><b>3,501+</b><small>sq ft</small></span></label>
       </div>
       <p class="hint" id="sizeNote">Not sure? Pick your best guess. We verify the square footage before we send your invoice.</p>
     </section>
