@@ -936,7 +936,17 @@ def gift_plans():
     inner = ""
     for k in ("bronze", "silver", "gold"):
         tier = t[k]
-        included = " &middot; ".join(esc(x) for x in tier["services"])
+        cells = ""
+        for i, x in enumerate(tier["services"]):
+            if i and i % 2 == 0:
+                cells += '</tr><tr>'
+            free = x.lower().startswith("free")
+            label = ('<strong style="color:' + NAVY + ';">' + esc(x) + '</strong>') if free else esc(x)
+            cells += ('<td class="stack" width="50%" valign="top" style="padding:4px 6px; ' + FONT + ' font-size:14px; line-height:1.45; color:' + GREY +
+                      '; text-align:left;"><span style="color:#0075aa; font-weight:bold;">&#10003;</span>&nbsp; ' + label + '</td>')
+        included = ('<p style="margin:0 0 6px 0; ' + HFONT + ' font-size:13px; line-height:1.3; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:' + NAVY +
+                    '; text-align:center;">What&rsquo;s included</p>'
+                    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' + cells + '</tr></table>')
         inner += (
             '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:0 0 14px 0;">'
             '<tr><td colspan="2" bgcolor="' + NAVY + '" style="background-color:' + NAVY + '; border-radius:8px 8px 0 0; padding:10px 14px; ' + HFONT +
@@ -944,8 +954,7 @@ def gift_plans():
             ' <span style="' + FONT + ' font-size:14px; font-weight:normal; text-transform:none; letter-spacing:0; color:' + GOLD + ';">&nbsp;' + str(tier["visits"]) + ' visits a year</span></td></tr>'
             '<tr>' + price(tier, "s", "Home up to 2,500 sq ft").replace('padding:12px 6px;', 'padding:12px 6px; background-color:#ffffff; border-left:1px solid #f1d38a; border-right:1px solid #f1d38a;') +
             price(tier, "m", "Home 2,501 to 3,500 sq ft").replace('padding:12px 6px;', 'padding:12px 6px; background-color:#ffffff; border-right:1px solid #f1d38a;') + '</tr>'
-            '<tr><td colspan="2" style="background-color:#ffffff; border:1px solid #f1d38a; border-radius:0 0 8px 8px; padding:10px 14px; ' + FONT +
-            ' font-size:13px; line-height:1.55; color:' + GREY + '; text-align:center;"><strong style="color:' + NAVY + ';">Includes:</strong> ' + included + '</td></tr>'
+            '<tr><td colspan="2" style="background-color:#ffffff; border:1px solid #f1d38a; border-radius:0 0 8px 8px; padding:12px 12px 10px 12px;">' + included + '</td></tr>'
             '</table>')
     inner += callout("<strong>" + GIFT_OFFER + ".</strong> Home over 3,500 sq ft? Order the same way and we&rsquo;ll call you with a price. " + GIFT_TERMS, top=4)
     inner += spacer_block(20) + gift_button("Choose a Plan and Order")
