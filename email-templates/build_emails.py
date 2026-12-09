@@ -904,7 +904,8 @@ def gift_prices_card():
         rows.append((t[k]["name"], '<s style="color:' + GREY + ';">' + money(full) + '</s> <strong>' + money(gift) +
                      '</strong> for the year. <strong>You save ' + money(save) + '.</strong>'))
     return summary("Holiday Gift Offer: " + str(GIFT_OFF) + "% Off", rows,
-                   note="<strong>" + GIFT_OFFER + ".</strong> Prices shown are for homes up to 2,500 sq ft. " + GIFT_TERMS)
+                   note="<strong>" + GIFT_OFFER + ".</strong> Prices shown are for homes up to 2,500 sq ft. " +
+                        "Silver and Gold also include an annual reward: a $100 gift certificate to give to a friend or family member. " + GIFT_TERMS)
 
 
 def gift_offer_banner():
