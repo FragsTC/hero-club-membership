@@ -136,6 +136,8 @@ img { border:0; outline:none; text-decoration:none; }
   .details { padding:0 !important; text-align:center !important; }
   .h1 { font-size:24px !important; }
   .btn a { font-size:18px !important; padding:14px 20px !important; }
+  .btn-web a { font-size:14px !important; padding:13px 12px !important; }
+  .hide-m { display:none !important; }
 }
 </style>
 </head>
@@ -920,6 +922,21 @@ def holiday_hero(kicker, title, text, extra=""):
         NAVY, border=GOLD, align="center", color="#ffffff").replace("border:1px solid " + GOLD, "border:3px solid " + GOLD)
 
 
+def holiday_button(href, label):
+    """The order button in holiday dress: red with a gold edge and a gold star either side of the web address."""
+    red = "#b3202a"
+    star = '<span class="hide-m" style="color:' + GOLD + ';">&#10022;&nbsp;&nbsp;</span>'
+    star2 = '<span class="hide-m" style="color:' + GOLD + ';">&nbsp;&nbsp;&#10022;</span>'
+    return (
+        '<table role="presentation" class="btn-web" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">'
+        '<tr><td align="center" bgcolor="' + red + '" style="background-color:' + red + '; border:2px solid ' + GOLD +
+        '; border-radius:6px; mso-padding-alt:14px 22px;">'
+        '<a href="' + href + '" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:14px 22px; ' + HFONT +
+        ' font-size:18px; line-height:1.2; font-weight:bold; color:#ffffff; text-decoration:none; border-radius:6px;">' +
+        star + label + star2 + '</a></td></tr></table>'
+        '<p style="margin:8px 0 0 0; ' + HFONT + ' font-style:italic; font-weight:500; font-size:15px; line-height:1.3; color:' + NAVY + '; text-align:center;">Tap to choose a plan and order</p>')
+
+
 def gift_plans():
     """Every plan at both home sizes, with what the year includes."""
     t = load_tiers()
@@ -936,17 +953,40 @@ def gift_plans():
     inner = ""
     for k in ("bronze", "silver", "gold"):
         tier = t[k]
-        cells = ""
-        for i, x in enumerate(tier["services"]):
-            if i and i % 2 == 0:
-                cells += '</tr><tr>'
-            free = x.lower().startswith("free")
-            label = ('<strong style="color:' + NAVY + ';">' + esc(x) + '</strong>') if free else esc(x)
-            cells += ('<td class="stack" width="50%" valign="top" style="padding:4px 6px; ' + FONT + ' font-size:14px; line-height:1.45; color:' + GREY +
-                      '; text-align:left;"><span style="color:#0075aa; font-weight:bold;">&#10003;</span>&nbsp; ' + label + '</td>')
-        included = ('<p style="margin:0 0 6px 0; ' + HFONT + ' font-size:13px; line-height:1.3; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:' + NAVY +
-                    '; text-align:center;">What&rsquo;s included</p>'
-                    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>' + cells + '</tr></table>')
+        def is_perk(x):
+            x = x.lower()
+            return x.startswith("free") or x.startswith("$") or "first-in-line" in x or "add-on" in x
+
+        def grid(items, cell):
+            out = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>'
+            for i, x in enumerate(items):
+                if i and i % 2 == 0:
+                    out += '</tr><tr>'
+                out += cell(x)
+            return out + '</tr></table>'
+
+        def label(text):
+            return ('<p style="margin:0 0 6px 0; ' + HFONT + ' font-size:13px; line-height:1.3; font-weight:bold; letter-spacing:1px; text-transform:uppercase; color:' + NAVY +
+                    '; text-align:center;">' + text + '</p>')
+
+        def visit_cell(x):
+            return ('<td class="stack" width="50%" valign="top" style="padding:4px 6px; ' + FONT + ' font-size:14px; line-height:1.45; color:' + GREY +
+                    '; text-align:left;"><span style="color:#0075aa; font-weight:bold;">&#10003;</span>&nbsp; ' + esc(x) + '</td>')
+
+        def perk_cell(x):
+            return ('<td class="stack" width="50%" valign="top" style="padding:4px 6px;">'
+                    '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
+                    '<td width="26" valign="top" style="padding:1px 0 0 0;"><img src="' + GIFT_IMG + 'gift-holiday-giftdot.png" width="18" height="18" alt="" style="display:block; width:18px; height:18px; border:0;"></td>'
+                    '<td valign="top" style="' + FONT + ' font-size:14px; line-height:1.45; font-weight:bold; color:' + NAVY + '; text-align:left;">' + esc(x) + '</td>'
+                    '</tr></table></td>')
+
+        visits = [x for x in tier["services"] if not is_perk(x)]
+        perks = [x for x in tier["services"] if is_perk(x)]
+        included = (
+            label("What&rsquo;s included") + grid(visits, visit_cell) +
+            '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:10px 0 0 0;">'
+            '<tr><td bgcolor="#eef5fb" style="background-color:#eef5fb; border-radius:6px; padding:10px 8px 8px 8px;">' +
+            label("Plus these perks") + grid(perks, perk_cell) + '</td></tr></table>')
         inner += (
             '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:0 0 14px 0;">'
             '<tr><td colspan="2" bgcolor="' + NAVY + '" style="background-color:' + NAVY + '; border-radius:8px 8px 0 0; padding:10px 14px; ' + HFONT +
@@ -956,11 +996,18 @@ def gift_plans():
             price(tier, "m", "Home 2,501 to 3,500 sq ft").replace('padding:12px 6px;', 'padding:12px 6px; background-color:#ffffff; border-right:1px solid #f1d38a;') + '</tr>'
             '<tr><td colspan="2" style="background-color:#ffffff; border:1px solid #f1d38a; border-radius:0 0 8px 8px; padding:12px 12px 10px 12px;">' + included + '</td></tr>'
             '</table>')
-    inner += callout("<strong>" + GIFT_OFFER + ".</strong> Home over 3,500 sq ft? Order the same way and we&rsquo;ll call you with a price. " + GIFT_TERMS, top=4)
-    inner += spacer_block(20) + gift_button("Choose a Plan and Order")
-    inner += spacer_block(12) + p('Or go to <a href="' + GIFT_URL + '" target="_blank" rel="noopener noreferrer" style="color:' + NAVY +
-               '; font-weight:bold; text-decoration:underline;">heroclub-membership.netlify.app/gift.html</a>',
-               mb=0, color=NAVY, size=14, align="center")
+    notes = (("Order by December 31", "Save " + str(GIFT_OFF) + "% on any plan."),
+             ("Home over 3,500 sq ft?", "Order the same way and we&rsquo;ll call you with a price."),
+             ("Good to know", GIFT_TERMS))
+    rows = ""
+    for n, (lead, text) in enumerate(notes):
+        line = "" if n == 0 else " border-top:1px solid #f1d38a;"
+        rows += ('<tr><td align="center" style="padding:12px 16px;' + line + ' ' + FONT + ' font-size:14px; line-height:1.5; color:' + GREY + '; text-align:center;">'
+                 '<span style="' + HFONT + ' font-size:16px; line-height:1.3; font-weight:bold; color:' + NAVY + ';">' + lead + '</span><br>' + text + '</td></tr>')
+    inner += ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:6px 0 0 0;">'
+              '<tr><td bgcolor="#ffffff" style="background-color:#ffffff; border:1px solid #f1d38a; border-radius:8px; padding:2px 0;">'
+              '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows + '</table></td></tr></table>')
+    inner += spacer_block(20) + holiday_button(GIFT_URL, "heroclub-membership.netlify.app/gift.html")
     head = (
         '<tr><td bgcolor="' + NAVY + '" align="center" style="background-color:' + NAVY + '; border-radius:5px 5px 0 0; padding:0 0 20px 0; ' + FONT + ' font-size:16px; line-height:1.6; text-align:center;">'
         '<img src="' + GIFT_IMG + 'gift-holiday-lights.png" width="534" alt="" style="display:block; width:100%; height:auto; border:0; border-radius:5px 5px 0 0;">' +
