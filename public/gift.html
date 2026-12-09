@@ -472,7 +472,7 @@
         <label><input type="radio" name="size-choice" value="m"><span class="opt"><svg viewBox="0 0 78 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 23 39 6l22 17M22 20v22h34V20M50 14V8h4v9M6 42h66"/><path d="M27 27h6v6h-6zM45 27h6v6h-6z"/><path class="acc" d="M36 42V31h6v11"/></svg><em>2,501 to</em><b>3,500</b><small>sq ft</small></span></label>
         <label class="wide"><input type="radio" name="size-choice" value="l"><span class="opt"><svg viewBox="0 0 78 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 19 39 4l17 15M26 16v26h26V16M26 26H8v16M52 26h18v16M4 26l4-4h14M74 26l-4-4H56M2 42h74"/><path d="M13 31h6v5h-6zM59 31h6v5h-6zM36 13h6v5h-6z"/><path class="acc" d="M35 42V29h8v13"/></svg><em>From</em><b>3,501+</b><small>sq ft</small></span></label>
       </div>
-      <p class="hint" id="sizeNote">Not sure? Pick your best guess. We verify the square footage before we send your invoice.</p>
+      <p class="hint" id="sizeNote">Not sure what to pick? Search their address and verify it against listing websites like Zillow and Realtor.com.</p>
     </section>
 
     <section class="card reveal" id="planCard" aria-labelledby="hPlan">
@@ -648,9 +648,7 @@ function showPrices() {
       w.appendChild(document.createTextNode('Regularly ')); w.appendChild(s); w.appendChild(document.createTextNode(' \u00b7 ')); w.appendChild(save);
     }
   });
-  $('sizeNote').textContent = size === 'l'
-    ? 'Homes over 3,500 sq ft get a plan built for them. Send your order and we will call you with a price before anything is invoiced.'
-    : 'Not sure? Pick your best guess. We verify the square footage before we send your invoice.';
+  sizeNote();
   showSummary();
 }
 // The gift as chosen so far, shown again above the terms.
@@ -703,6 +701,11 @@ var REQUIRED = [
 function isSelf() { return picked('order-for') === 'For me'; }
 var dateTouched = false;
 $('deliverOn').addEventListener('input', function() { dateTouched = true; });
+function sizeNote() {
+  $('sizeNote').textContent = picked('size-choice') === 'l'
+    ? 'Homes over 3,500 sq ft get a plan built for them. Send your order and we will call you with a price before anything is invoiced.'
+    : 'Not sure what to pick? Search ' + (isSelf() ? 'your' : 'their') + ' address and verify it against listing websites like Zillow and Realtor.com.';
+}
 function showFor() {
   var self = isSelf();
   document.body.classList.toggle('self-order', self);
@@ -711,6 +714,7 @@ function showFor() {
     el.textContent = el.getAttribute(self ? 'data-self' : 'data-gift');
   });
   $('btnSend').textContent = self ? 'Send my order' : 'Send my gift order';
+  sizeNote();
   if (!dateTouched) { var today = isoDate(new Date()); $('deliverOn').value = (!self && today <= '2026-12-25') ? '2026-12-25' : today; }
   showSummary();
 }
