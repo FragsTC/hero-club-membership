@@ -6,39 +6,62 @@
   font-family: 'Noto Sans', Tahoma, sans-serif; text-align: center;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4); max-width: 640px; margin: 0 auto; width: 100%;
 }
-.gift-card .gc-top { background: var(--gc-navy); padding: 22px 20px 18px; border-bottom: 6px solid var(--gc-yellow); }
-.gift-card .gc-top img { display: block; margin: 0 auto; width: 190px; max-width: 60%; height: auto; }
-.gift-card .gc-kind { margin: 12px 0 0; font-family: 'Barlow', Tahoma, sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gc-yellow); }
-.gift-card .gc-body { padding: 26px 24px 22px; }
-.gift-card .gc-lead { margin: 0; font-family: 'Barlow', Tahoma, sans-serif; font-style: italic; font-weight: 500; font-size: 1.25rem; color: var(--gc-navy); }
-.gift-card .gc-plan { margin: 2px 0 0; font-family: 'Barlow', Tahoma, sans-serif; font-weight: 700; font-size: 2.1rem; line-height: 1.05; text-transform: uppercase; color: var(--gc-navy); }
+.gift-card { --gc-gold: #d9a441; }
+.gift-card .gc-top { background: var(--gc-navy); padding: 20px 28px 18px; border-bottom: 3px solid var(--gc-gold); box-shadow: inset 0 -5px 0 var(--gc-navy), inset 0 -6px 0 var(--gc-gold); }
+.gift-card .gc-brand { display: flex; align-items: center; gap: 18px; }
+.gift-card .gc-brand::before, .gift-card .gc-brand::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gc-gold)); }
+.gift-card .gc-brand::after { background: linear-gradient(270deg, transparent, var(--gc-gold)); }
+.gift-card .gc-brand img { display: block; width: 168px; max-width: 46%; height: auto; }
+.gift-card .gc-kind { margin: 12px 0 0; font-family: 'Barlow', Tahoma, sans-serif; font-weight: 600; font-size: 1.15rem; letter-spacing: 0.42em; text-indent: 0.42em; text-transform: uppercase; color: #f3cf7a; }
+.gift-card .gc-body { padding: 20px 40px 18px; }
+.gift-card .gc-lead { margin: 0; font-family: 'Barlow', Tahoma, sans-serif; font-style: italic; font-weight: 500; font-size: 1.2rem; color: #0075aa; }
+.gift-card .gc-plan { margin: 0; font-family: 'Barlow', Tahoma, sans-serif; font-weight: 700; font-size: 2.5rem; line-height: 1.05; text-transform: uppercase; color: var(--gc-navy); }
 .gift-card .gc-plan span { color: #0075aa; }
-.gift-card .gc-who { margin: 20px auto 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; max-width: 420px; text-align: left; align-items: baseline; }
-.gift-card .gc-who dt { font-family: 'Barlow', Tahoma, sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: #0075aa; margin: 0; }
-.gift-card .gc-who dd { margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--gc-navy); overflow-wrap: anywhere; border-bottom: 1px solid var(--gc-gray); padding-bottom: 3px; }
-.gift-card .gc-message { margin: 18px auto 0; max-width: 44ch; font-size: 1rem; line-height: 1.5; color: var(--gc-navy); overflow-wrap: anywhere; font-style: italic; }
-.gift-card .gc-includes { margin: 18px 0 0; font-size: 0.9rem; line-height: 1.5; color: #4f5b66; }
-.gift-card .gc-foot { background: var(--gc-gray); padding: 12px 20px; font-size: 0.82rem; line-height: 1.45; color: var(--gc-navy-dark); }
+.gift-card .gc-who { margin: 16px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; text-align: left; }
+.gift-card .gc-who dt { font-family: 'Barlow', Tahoma, sans-serif; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: #a8741a; margin: 0; }
+.gift-card .gc-who dd { margin: 0; font-size: 1.2rem; font-weight: 600; color: var(--gc-navy); overflow-wrap: anywhere; border-bottom: 1px solid var(--gc-gold); padding: 1px 0 4px; }
+.gift-card .gc-message { margin: 14px auto 0; max-width: 52ch; font-size: 1rem; line-height: 1.45; color: var(--gc-navy); overflow-wrap: anywhere; font-style: italic; }
+.gift-card .gc-includes { margin: 16px 0 0; font-family: 'Barlow', Tahoma, sans-serif; font-style: italic; font-weight: 500; font-size: 1rem; color: #4f5b66; }
+.gift-card .gc-items { list-style: none; margin: 8px 0 0; padding: 10px 0; display: flex; border-top: 1px solid var(--gc-gold); border-bottom: 1px solid var(--gc-gold); }
+.gift-card .gc-items li { flex: 1 1 0; min-width: 0; padding: 0 8px; border-left: 1px solid #e6d3a6; }
+.gift-card .gc-items li:first-child { border-left: 0; }
+.gift-card .gc-items .gc-n { display: block; font-family: 'Barlow', Tahoma, sans-serif; font-weight: 700; font-size: 2rem; line-height: 1; color: var(--gc-navy); }
+.gift-card .gc-items .gc-l { display: block; margin-top: 4px; font-size: 0.78rem; line-height: 1.25; font-weight: 600; color: var(--gc-navy); }
+.gift-card .gc-foot { background: var(--gc-navy); padding: 11px 24px; font-size: 0.82rem; line-height: 1.45; color: #ffffff; }
+@media (max-width: 520px) { .gift-card .gc-who { grid-template-columns: minmax(0, 1fr); } .gift-card .gc-items { flex-wrap: wrap; row-gap: 12px; } .gift-card .gc-items li { flex-basis: 50%; } .gift-card .gc-items li:nth-child(odd) { border-left: 0; } .gift-card .gc-body { padding-inline: 22px; } }
 
-/* Holiday look: lights across the navy top, a gold frame, pine sprig and the script sign-off. */
-.gift-card.gc-holiday { --gc-gold: #d9a441; border-radius: 6px; position: relative; background: #fffdf8; }
-.gift-card.gc-holiday::after { content: ""; position: absolute; inset: 9px; border: 1.5px solid var(--gc-gold); outline: 1px solid var(--gc-gold); outline-offset: 3px; border-radius: 2px; pointer-events: none; }
-.gift-card.gc-holiday .gc-top { padding: 0 20px 20px; border-bottom: 0; background: var(--gc-navy); }
-.gift-card.gc-holiday .gc-lights { display: block; width: calc(100% + 40px); max-width: none; margin: 0 -20px 6px; height: auto; }
-.gift-card.gc-holiday .gc-kind { color: #f3cf7a; font-size: 0.95rem; margin-top: 6px; }
-.gift-card.gc-holiday .gc-kind::before, .gift-card.gc-holiday .gc-kind::after { content: "\2726"; margin: 0 0.8em; font-size: 0.8em; letter-spacing: 0; color: var(--gc-gold); }
-.gift-card.gc-holiday .gc-body { padding: 26px 34px 16px; }
-.gift-card.gc-holiday .gc-sprig { display: block; margin: 12px auto 0; width: 180px; max-width: 50%; height: auto; }
-.gift-card.gc-holiday .gc-who dd { border-bottom-color: var(--gc-gold); }
-.gift-card.gc-holiday .gc-who dt { color: #a8741a; }
-.gift-card.gc-holiday .gc-signoff { display: block; margin: 16px auto 0; width: 300px; max-width: 70%; height: auto; }
-.gift-card.gc-holiday .gc-foot { background: var(--gc-navy); color: #ffffff; padding: 14px 34px 24px; }
+/* Holiday look: lights across the navy top, a gold frame, pine sprig and a script greeting. */
+.gift-card.gc-holiday { border-radius: 4px; position: relative; background: #fffdf8; }
+.gift-card.gc-holiday::after { content: ""; position: absolute; inset: 8px; border: 1.5px solid var(--gc-gold); outline: 1px solid var(--gc-gold); outline-offset: 3px; pointer-events: none; }
+.gift-card.gc-holiday .gc-top { padding-top: 0; }
+.gift-card.gc-holiday .gc-lights { display: block; width: calc(100% + 56px); max-width: none; margin: 0 -28px 4px; height: auto; }
+.gift-card.gc-holiday .gc-sprig { display: block; margin: 6px auto 0; width: 150px; max-width: 40%; height: auto; }
+.gift-card.gc-holiday .gc-signoff { display: block; margin: 10px auto 0; width: 250px; max-width: 60%; height: auto; }
+.gift-card.gc-holiday .gc-foot { padding-bottom: 20px; }
 
 @media print {
-  @page { margin: 0.5in; }
+  @page { size: letter landscape; margin: 0.4in; }
   body.printing-card { background: #ffffff !important; }
   body.printing-card > *:not(.print-root), body.printing-card .no-print { display: none !important; }
   body.printing-card .print-root { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
   body.printing-card .print-root > *:not(.print-keep) { display: none !important; }
-  .gift-card { box-shadow: none; border: 1.5pt solid #003b64; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gift-card { box-shadow: none; border: 1.5pt solid #003b64; max-width: none; height: 7.55in; display: flex; flex-direction: column; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gift-card .gc-body { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 6px 64px 8px; }
+  .gift-card .gc-body > * { margin-top: 0 !important; }
+  .gift-card .gc-message { margin-inline: auto !important; }
+  .gift-card.gc-holiday .gc-lights { width: calc(100% + 56px); height: 62px; object-fit: cover; object-position: top; }
+  .gift-card .gc-who { gap: 10px 48px; }
+  .gift-card .gc-brand img { width: 220px; }
+  .gift-card .gc-kind { font-size: 1.35rem; margin-top: 10px; }
+  .gift-card .gc-lead { font-size: 1.45rem; }
+  .gift-card .gc-plan { font-size: 3.3rem; }
+  .gift-card .gc-who dt { font-size: 0.8rem; }
+  .gift-card .gc-who dd { font-size: 1.45rem; }
+  .gift-card .gc-message { font-size: 1.15rem; max-width: 62ch; }
+  .gift-card .gc-includes { font-size: 1.15rem; }
+  .gift-card .gc-items { padding: 8px 0; }
+  .gift-card .gc-items .gc-n { font-size: 2.5rem; }
+  .gift-card .gc-items .gc-l { font-size: 0.95rem; }
+  .gift-card.gc-holiday .gc-signoff { width: 290px; }
+  .gift-card .gc-foot { font-size: 0.95rem; }
 }

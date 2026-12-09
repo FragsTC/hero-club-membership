@@ -8,9 +8,9 @@
 // the string of lights, pine sprig, gold frame and script sign-off.
 (function (root) {
   var PLANS = {
-    bronze: { name: 'Bronze', includes: '2 gutter cleanings, an exterior window cleaning and a house washing' },
-    silver: { name: 'Silver', includes: '3 gutter cleanings, 2 exterior window cleanings, an interior window cleaning and a house washing' },
-    gold: { name: 'Gold', includes: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings and 2 house washings' }
+    bronze: { name: 'Bronze', items: [[2, 'Gutter cleanings'], [1, 'Exterior window cleaning'], [1, 'House washing']], includes: '2 gutter cleanings, an exterior window cleaning and a house washing' },
+    silver: { name: 'Silver', items: [[3, 'Gutter cleanings'], [2, 'Exterior window cleanings'], [1, 'Interior window cleaning'], [1, 'House washing']], includes: '3 gutter cleanings, 2 exterior window cleanings, an interior window cleaning and a house washing' },
+    gold: { name: 'Gold', items: [[4, 'Gutter cleanings'], [4, 'Exterior window cleanings'], [2, 'Interior window cleanings'], [2, 'House washings']], includes: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings and 2 house washings' }
   };
   var PHONE = '919-746-4485';
 
@@ -32,10 +32,12 @@
 
     var top = el('div', 'gc-top');
     if (holiday) top.appendChild(pic('email/gift-holiday-lights.png', 'gc-lights', 600, 52));
+    var brand = el('div', 'gc-brand');
     var logo = el('img'); logo.src = 'icons/window-hero-logo-white.png'; logo.alt = 'Window Hero'; logo.width = 190;
-    top.appendChild(logo);
-    if (holiday) top.appendChild(pic('email/gift-holiday-sprig.png', 'gc-sprig', 180, 39));
+    brand.appendChild(logo);
+    top.appendChild(brand);
     top.appendChild(el('p', 'gc-kind', isCert ? 'Gift Certificate' : 'A gift is on its way'));
+    if (holiday) top.appendChild(pic('email/gift-holiday-sprig.png', 'gc-sprig', 180, 39));
     card.appendChild(top);
 
     var body = el('div', 'gc-body');
@@ -46,14 +48,19 @@
     body.appendChild(title);
 
     var who = el('dl', 'gc-who');
-    who.appendChild(el('dt', null, 'For')); who.appendChild(el('dd', null, tidy(d.to, 80) || ' '));
-    who.appendChild(el('dt', null, 'From')); who.appendChild(el('dd', null, tidy(d.from, 80) || ' '));
+    var a = el('div'); a.appendChild(el('dt', null, 'For')); a.appendChild(el('dd', null, tidy(d.to, 80) || '\u00a0')); who.appendChild(a);
+    var f = el('div'); f.appendChild(el('dt', null, 'From')); f.appendChild(el('dd', null, tidy(d.from, 80) || '\u00a0')); who.appendChild(f);
     body.appendChild(who);
 
     var message = tidy(d.message, 300);
-    if (message) body.appendChild(el('p', 'gc-message', '“' + message + '”'));
-    if (plan) body.appendChild(el('p', 'gc-includes', 'Twelve months of home care from Window Hero: ' + plan.includes + ', all scheduled for you.'));
-    if (holiday) { var so = pic('email/gift-holiday-signoff.png', 'gc-signoff', 300, 93); so.alt = 'From our family to yours, Happy Holidays!'; body.appendChild(so); }
+    if (message) body.appendChild(el('p', 'gc-message', '\u201c' + message + '\u201d'));
+    if (plan) {
+      body.appendChild(el('p', 'gc-includes', 'Twelve months of home care, all scheduled for you'));
+      var list = el('ul', 'gc-items');
+      plan.items.forEach(function (it) { var li = el('li'); li.appendChild(el('span', 'gc-n', String(it[0]))); li.appendChild(el('span', 'gc-l', it[1])); list.appendChild(li); });
+      body.appendChild(list);
+    }
+    if (holiday) { var so = pic('email/gift-holiday-happy.png', 'gc-signoff', 380, 75); so.alt = 'Happy Holidays!'; body.appendChild(so); }
     card.appendChild(body);
 
     // non-breaking hyphens, so the phone number never splits across two lines
