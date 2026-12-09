@@ -872,8 +872,7 @@ def hero_club_referral_credit():
 # paid once by the buyer. Prices are worked out from the signup page.
 
 GIFT_URL = "https://heroclub-membership.netlify.app/gift.html"
-GIFT_TERMS = ("Gifts are prepaid for the year and non-refundable. There is no deadline to start one, "
-              "and it can be moved to another home we service before the first visit.")
+GIFT_TERMS = "Gifts are prepaid for the year and non-refundable. There is no deadline to start one."
 
 
 # Holiday offer: 10% off the year's total, for gifts ordered by December 31, 2026.
