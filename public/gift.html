@@ -174,11 +174,9 @@
   .how-art { grid-row: 3; grid-column: 2; align-self: start; width: 76px; height: 76px; color: var(--white); opacity: 0.9; }
   @media (min-width: 700px) { .how-track { margin: 0; padding: 0; scroll-padding: 0; } .how-track li { min-height: 170px; } .how-art { width: 96px; height: 96px; } }
   @media (prefers-reduced-motion: no-preference) {
-    .how-track li > * { transition: opacity 0.55s ease, transform 0.7s cubic-bezier(0.22, 0.8, 0.24, 1); }
-    .how.js .how-track li:not(.on) > * { opacity: 0; transform: translateX(22px); }
+    .how-track li > * { transition: opacity 0.5s ease; }
+    .how.js .how-track li:not(.on) > * { opacity: 0; }
     .how.js .how-track li.on strong { transition-delay: 0.06s; } .how.js .how-track li.on p { transition-delay: 0.12s; }
-    .how.js .how-track li:not(.on) .how-art { transform: translateX(22px) scale(0.86); }
-    .how.js .how-track li.on .how-art { transition-delay: 0.2s; }
   }
 
   /* ── STEP CARDS ── */
