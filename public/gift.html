@@ -822,7 +822,8 @@ form.addEventListener('submit', function(e) {
   var still = !window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur = 0, timer = null, settle = null, playing = !still, seen = false, DUR = 4000, anim = 0;
   box.classList.add('js'); box.style.setProperty('--dur', DUR + 'ms');
-  function queue() { clearTimeout(timer); box.classList.toggle('auto', playing && seen); if (playing && seen) timer = setTimeout(function() { go(cur + 1); }, DUR); }
+  // The bar and the timer always start together: whenever the wait restarts (a touch, a scroll, coming back into view), the bar restarts from empty too, so a full bar always means the slide turns.
+  function queue() { clearTimeout(timer); box.classList.remove('auto'); if (playing && seen) { void box.offsetWidth; box.classList.add('auto'); timer = setTimeout(function() { go(cur + 1); }, DUR); } }
   function mark(i) {
     cur = i;
     for (var j = 0; j < n; j++) {
