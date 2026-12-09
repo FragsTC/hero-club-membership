@@ -20,6 +20,20 @@
 .gift-card .gc-includes { margin: 18px 0 0; font-size: 0.9rem; line-height: 1.5; color: #4f5b66; }
 .gift-card .gc-foot { background: var(--gc-gray); padding: 12px 20px; font-size: 0.82rem; line-height: 1.45; color: var(--gc-navy-dark); }
 
+/* Holiday look: lights across the navy top, a gold frame, pine sprig and the script sign-off. */
+.gift-card.gc-holiday { --gc-gold: #d9a441; border-radius: 6px; position: relative; background: #fffdf8; }
+.gift-card.gc-holiday::after { content: ""; position: absolute; inset: 9px; border: 1.5px solid var(--gc-gold); outline: 1px solid var(--gc-gold); outline-offset: 3px; border-radius: 2px; pointer-events: none; }
+.gift-card.gc-holiday .gc-top { padding: 0 20px 20px; border-bottom: 0; background: var(--gc-navy); }
+.gift-card.gc-holiday .gc-lights { display: block; width: calc(100% + 40px); max-width: none; margin: 0 -20px 6px; height: auto; }
+.gift-card.gc-holiday .gc-kind { color: #f3cf7a; font-size: 0.95rem; margin-top: 6px; }
+.gift-card.gc-holiday .gc-kind::before, .gift-card.gc-holiday .gc-kind::after { content: "\2726"; margin: 0 0.8em; font-size: 0.8em; letter-spacing: 0; color: var(--gc-gold); }
+.gift-card.gc-holiday .gc-body { padding: 26px 34px 16px; }
+.gift-card.gc-holiday .gc-sprig { display: block; margin: 12px auto 0; width: 180px; max-width: 50%; height: auto; }
+.gift-card.gc-holiday .gc-who dd { border-bottom-color: var(--gc-gold); }
+.gift-card.gc-holiday .gc-who dt { color: #a8741a; }
+.gift-card.gc-holiday .gc-signoff { display: block; margin: 16px auto 0; width: 300px; max-width: 70%; height: auto; }
+.gift-card.gc-holiday .gc-foot { background: var(--gc-navy); color: #ffffff; padding: 14px 34px 24px; }
+
 @media print {
   @page { margin: 0.5in; }
   body.printing-card { background: #ffffff !important; }

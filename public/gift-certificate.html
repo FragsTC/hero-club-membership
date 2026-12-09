@@ -32,11 +32,16 @@
   .btn { min-height: 56px; padding: 12px 24px; background: var(--perfect-day-yellow); color: var(--navy-dark); border: 0; border-radius: 999px;
     font-family: var(--font-display); font-size: 1.0625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; cursor: pointer; }
   .hint { font-size: 0.875rem; color: var(--text-3); }
+  .panel { border: 1.5px solid #d9a441; border-radius: 10px; padding-top: 0; overflow: hidden; }
+  .panel-lights { display: block; width: calc(100% + 36px); max-width: none; margin: 0 -18px; height: auto; }
+  .field { border-radius: 8px; }
+  .btn { border-radius: 8px; }
 </style>
 </head>
 <body>
 <main class="print-root">
   <div class="panel no-print">
+    <img class="panel-lights" src="email/gift-holiday-lights.png" alt="" width="600" height="52">
     <div>
       <h1><em>Hero Club</em> Gift certificate maker</h1>
       <p class="hint">For the Window Hero office. Make the certificate once the gift invoice is paid, then email it to the buyer.</p>
@@ -51,6 +56,11 @@
         <option value="silver" selected>Silver</option>
         <option value="gold">Gold</option>
       </select></label>
+    <label for="certStyle">Look
+      <select class="field" id="certStyle">
+        <option value="holiday" selected>Holiday</option>
+        <option value="">Everyday</option>
+      </select></label>
     <label for="certMessage">Message (optional)
       <textarea class="field" id="certMessage" maxlength="200"></textarea></label>
     <button type="button" class="btn" id="btnPrint">Print or save as PDF</button>
@@ -62,9 +72,9 @@
 <script>
 function $(id) { return document.getElementById(id); }
 function draw() {
-  HeroGift.render($('certificate'), { to: $('certTo').value, from: $('certFrom').value, plan: $('certPlan').value, message: $('certMessage').value, kind: 'certificate' });
+  HeroGift.render($('certificate'), { to: $('certTo').value, from: $('certFrom').value, plan: $('certPlan').value, message: $('certMessage').value, kind: 'certificate', theme: $('certStyle').value });
 }
-['certTo', 'certFrom', 'certPlan', 'certMessage'].forEach(function(id) { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+['certTo', 'certFrom', 'certPlan', 'certStyle', 'certMessage'].forEach(function(id) { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
 $('btnPrint').addEventListener('click', function() { document.body.classList.add('printing-card'); window.print(); });
 window.addEventListener('afterprint', function() { document.body.classList.remove('printing-card'); });
 draw();

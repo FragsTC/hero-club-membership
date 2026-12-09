@@ -66,7 +66,8 @@ also works.
 1. Open the certificate maker:
    `https://heroclub-membership.netlify.app/gift-certificate.html`
 2. Type the recipient's name, the buyer's name, the plan and the gift
-   message from the order. Choose **Print or save as PDF** and save the file.
+   message from the order. Leave **Look** on Holiday, or pick Everyday for
+   a plain certificate. Choose **Print or save as PDF** and save the file.
 3. Email the buyer using the template `hero-club-gift-order-confirmed`, with
    the certificate attached. Fill in the plan, the recipient's name and the
    delivery date.
@@ -74,7 +75,6 @@ also works.
    "paid, certificate sent" in **Next step**. Move it to **Needs a date**.
 
 Orders that arrive after December 23 are invoiced when the office reopens.
-The buyer already has a printable announcement from the gift page.
 
 ## 4. On the delivery date
 
