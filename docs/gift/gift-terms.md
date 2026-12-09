@@ -33,8 +33,6 @@ before that review; have it checked when the Hero Club agreement is.
 
 ## No refunds
 
-- **A plan cannot be moved.** It is for the home named in the order and
-  cannot be transferred to another home.
 - **A plan is non-refundable once it is paid, and cannot be redeemed for
   cash.**
 - **There is no deadline to start a plan.** A plan that has not been started
