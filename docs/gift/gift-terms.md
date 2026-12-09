@@ -9,8 +9,7 @@ before that review; have it checked when the membership agreement is.
 ## What is given
 
 - Twelve months of the Hero Club plan the buyer chose, for one home.
-- The same services, scheduling, reminders, visit summaries and 7-day
-  make-it-right guarantee as any member on that plan.
+- The same services, scheduling, reminders and visit summaries as any member on that plan.
 - First-in-line scheduling, and the member discount on any add-on the recipient
   asks for. Add-ons are billed to the recipient.
 
