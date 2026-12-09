@@ -63,7 +63,9 @@
   .holiday .wiz .card.current::before, .holiday #done::before { content: ''; position: absolute; left: 20px; right: 20px; top: -9px; height: 17px; border-radius: 11px 11px 0 0; background: linear-gradient(#ffffff, #dbe7f2); pointer-events: none;
     -webkit-mask: radial-gradient(14px 17px at 50% 0, #000 96%, transparent 100%) 0 0 / 26px 100% repeat-x; mask: radial-gradient(14px 17px at 50% 0, #000 96%, transparent 100%) 0 0 / 26px 100% repeat-x; filter: drop-shadow(0 1px 0 rgba(0,17,29,0.3)); }
   .holiday main { position: relative; z-index: 1; }
-  .holiday { overflow-x: clip; }
+  /* Nothing may widen the page: decorations that reach past the edge are cut off at both the page and the body, so a phone cannot pan sideways. */
+  html { overflow-x: hidden; overflow-x: clip; }
+  body { overflow-x: clip; }
   /* snow falls behind the words at the top, in front of the photo */
   .holiday .hero { isolation: auto; } .holiday .hero-in { position: relative; z-index: 1; }
   .tag { display: inline-flex; align-items: center; gap: 8px; margin-top: 196px; padding: 8px 14px 8px 11px; border-radius: 999px; background: rgba(0,17,29,0.72); box-shadow: inset 0 0 0 1.5px rgba(223,229,238,0.5);
@@ -1007,11 +1009,11 @@ function celebrate() {
   // width changes or the window grows taller than it has been, and its
   // pixel count is capped so a very tall window cannot overrun the canvas.
   function size() {
-    var w = window.innerWidth, h = window.innerHeight;
+    var w = document.documentElement.clientWidth || window.innerWidth, h = window.innerHeight;
     if (w === W && h <= H) return;
     H = w === W ? Math.max(H, h) : h; W = w;
     var k = Math.min(d, Math.sqrt(2400000 / (W * H)));
-    c.style.width = W + 'px'; c.style.height = H + 'px'; c.style.bottom = 'auto'; c.style.right = 'auto';
+    c.style.height = H + 'px'; c.style.bottom = 'auto';
     c.width = Math.round(W * k); c.height = Math.round(H * k); x.setTransform(c.width / W, 0, 0, c.height / H, 0, 0);
     var n = Math.round(Math.max(60, Math.min(150, W / 5.5)) * Math.max(1, Math.min(3, H / 900)));
     while (flakes.length < n) flakes.push(make(true));
