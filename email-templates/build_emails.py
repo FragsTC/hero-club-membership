@@ -1065,6 +1065,43 @@ def gift_ticks(title, items):
         '</td></tr></table></td></tr>' + spacer(24) + '</table>')
 
 
+def holiday_signoff():
+    """The script sign-off picture: from our family to yours, Happy Holidays!"""
+    return ('<p style="margin:0 0 24px 0; text-align:center;"><img src="' + GIFT_IMG + 'gift-holiday-signoff.png" width="380" alt="from our family to yours, Happy Holidays!" '
+            'style="display:inline-block; width:380px; max-width:90%; height:auto; border:0; font-family:Georgia, serif; font-style:italic; font-size:24px; line-height:1.3; color:' + NAVY + ';"></p>')
+
+
+def holiday_card(title, items, numbered=False, note=""):
+    """A list card in holiday dress: navy top with a pine sprig, then numbered red ornaments (steps) or red stars (notes)."""
+    red = "#b3202a"
+    rows = ""
+    for n, item in enumerate(items, 1):
+        if numbered:
+            mark = ('<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td width="28" height="28" align="center" valign="middle" bgcolor="' + red +
+                    '" style="background-color:' + red + '; border:2px solid ' + GOLD + '; border-radius:16px; ' + HFONT + ' font-size:15px; line-height:1; font-weight:bold; color:#ffffff; text-align:center;">' + str(n) + '</td></tr></table>')
+            w = "44"
+        else:
+            mark = '<span style="font-size:18px; line-height:1.3; color:' + red + ';">&#10022;</span>'
+            w = "30"
+        rows += ('<tr><td width="' + w + '" valign="top" style="padding:8px 0;">' + mark + '</td>'
+                 '<td valign="top" style="padding:8px 0; ' + FONT + ' font-size:16px; line-height:1.5; color:' + NAVY + '; text-align:left;">' + item + '</td></tr>')
+    extra = ""
+    if note:
+        extra = ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:12px 0 0 0;">'
+                 '<tr><td bgcolor="#ffffff" style="background-color:#ffffff; border:2px solid ' + GOLD + '; border-radius:8px; padding:14px 16px; ' + FONT +
+                 ' font-size:15px; line-height:1.6; color:' + GREY + '; text-align:center;">' + note + '</td></tr></table>')
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">'
+        '<tr><td bgcolor="#fff9e8" style="background-color:#fff9e8; border:2px solid ' + GOLD + '; border-radius:8px; padding:0;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">'
+        '<tr><td bgcolor="' + NAVY + '" align="center" style="background-color:' + NAVY + '; border-radius:6px 6px 0 0; padding:12px 16px 14px 16px; text-align:center;">'
+        '<img src="' + GIFT_IMG + 'gift-holiday-sprig.png" width="180" alt="" style="display:block; width:180px; max-width:70%; height:auto; border:0; margin:0 auto 4px auto;">' +
+        heading(title, color="#ffffff", mb=0).replace('<h2 style="', '<h2 style="text-transform:uppercase; ') + '</td></tr>'
+        '<tr><td class="card" style="padding:14px 26px 20px 26px;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows + '</table>' + extra +
+        '</td></tr></table></td></tr>' + spacer(24) + '</table>')
+
+
 def gift_offer_banner():
     return card(
         heading("Save " + str(GIFT_OFF) + "% This Holiday", size=26, color=NAVY, mb=6) +
@@ -1085,8 +1122,7 @@ def hero_club_gift_campaign_1():
                 "It arrives as a certificate you can print or email."])
     b += gift_plans()
     b += closing("Thank you for trusting {organization.name} with your home. It would mean the world to us to care for the home of someone you love, too.").replace("margin:0 0 24px 0;", "margin:0 0 8px 0;")
-    b += ('<p style="margin:0 0 24px 0; text-align:center;"><img src="' + GIFT_IMG + 'gift-holiday-signoff.png" width="380" alt="from our family to yours, Happy Holidays!" '
-          'style="display:inline-block; width:380px; max-width:90%; height:auto; border:0; font-family:Georgia, serif; font-style:italic; font-size:24px; line-height:1.3; color:' + NAVY + ';"></p>')
+    b += holiday_signoff()
     return page("Give them a clean home, all year: 10% off",
                 "Save 10% when you give a Hero Club plan: a year of home care, scheduled for them.",
                 b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
@@ -1103,16 +1139,15 @@ def hero_club_gift_campaign_2():
                 "New homeowners finding out how much there is to keep up with.",
                 "The person who says they don&rsquo;t need anything.",
                 "Anyone who would rather spend their weekends on something else."])
-    b += card(
-        heading("How It Works", align="left", mb=10) +
-        check_rows(["Choose a plan and tell us who it&rsquo;s for. It takes a few minutes.",
-                    "We email your invoice, and your gift certificate as soon as it&rsquo;s paid.",
-                    "After the date you choose, we welcome them and book their first visit."],
-                   NAVY, cols=1, pad="4px 0") +
-        callout("<strong>Order by Tuesday, December 22</strong> and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. " + GIFT_TERMS, top=16),
-        "#f7f9fc", border="#d9e2ec")
+    b += holiday_card("How It Works",
+               ["Choose a plan and tell us who it&rsquo;s for. It takes a few minutes.",
+                "We email your invoice, and your gift certificate as soon as it&rsquo;s paid.",
+                "After the date you choose, we welcome them and book their first visit."],
+               numbered=True,
+               note="<strong style=\"color:" + NAVY + ";\">Order by Tuesday, December 22</strong> and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. " + GIFT_TERMS)
     b += gift_plans()
-    b += closing("We keep it a surprise until the date you pick. Happy holidays from all of us at {organization.name}.")
+    b += closing("We keep it a surprise until the date you pick. Thank you for trusting {organization.name} with your home.").replace("margin:0 0 24px 0;", "margin:0 0 8px 0;")
+    b += holiday_signoff()
     return page("The gift that shows up all year",
                 "Save 10% on a year of home care from Window Hero. Order by December 22 for a certificate before Christmas.",
                 b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
@@ -1130,7 +1165,8 @@ def hero_club_gift_campaign_3():
                 "We keep it a surprise until the date you choose.",
                 "It&rsquo;s a full year of gutters, house washing and windows, scheduled for them."])
     b += gift_plans()
-    b += closing("Happy holidays from all of us at {organization.name}.")
+    b += closing("Thank you for trusting {organization.name} with your home. We&rsquo;d love to care for someone special to you, too.").replace("margin:0 0 24px 0;", "margin:0 0 8px 0;")
+    b += holiday_signoff()
     return page("A last-minute gift that needs no shipping",
                 "Save 10% on a year of home care. Order today and print a gift announcement straight away.",
                 b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
@@ -1147,13 +1183,10 @@ def hero_club_gift_campaign_4():
                 "Seeing them for New Year&rsquo;s? Pick the date, and we keep it a surprise until then.",
                 "It&rsquo;s a full year of gutters, house washing and windows, scheduled for them.",
                 "You pay once. They never get a bill."])
-    b += card(
-        heading("Good to Know", align="left", mb=10) +
-        check_rows(["The 10% holiday offer ends Thursday, December 31.",
-                    "The official gift certificate follows by email once your invoice is paid.",
-                    "Nothing under the tree for you? You can order a plan for your own home, too."],
-                   NAVY, cols=1, pad="4px 0"),
-        "#f7f9fc", border="#d9e2ec")
+    b += holiday_card("Good to Know",
+               ["The 10% holiday offer ends Thursday, December 31.",
+                "The official gift certificate follows by email once your invoice is paid.",
+                "Nothing under the tree for you? You can order a plan for your own home, too."])
     b += gift_plans()
     b += closing("Happy New Year from all of us at {organization.name}.")
     return page("Forgot someone? There&rsquo;s still time",
