@@ -129,7 +129,9 @@ function main() {
   if (fs.existsSync(giftPage)) {
     const gift = fs.readFileSync(giftPage, 'utf8');
     const totals = new Set(rows.map((r) => r.total));
-    for (const n of amountsIn(gift)) assert(totals.has(n), `gift.html: quotes ${money(n)}, which is not a plan's year total`);
+    // Silver and Gold include an annual reward: a $100 gift certificate.
+    const REWARD = 100;
+    for (const n of amountsIn(gift)) assert(totals.has(n) || n === REWARD, `gift.html: quotes ${money(n)}, which is not a plan's year total`);
     for (const r of rows) {
       assert(new RegExp('\\b' + r.total + '\\b').test(gift), `gift.html: missing the ${r.name}, ${SIZE_LABEL[r.size]} year total ${money(r.total)}`);
     }

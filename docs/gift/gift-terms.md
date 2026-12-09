@@ -10,10 +10,12 @@ before that review; have it checked when the Hero Club agreement is.
 ## What you get
 
 - Twelve months of the Hero Club plan the buyer chose, for one home.
-- The same services, scheduling, reminders and visit summaries as everyone
-  on that plan.
-- First-in-line scheduling, and the Hero Club discount on any add-on asked
-  for. Add-ons are billed to the person who asks for them.
+- The same services, scheduling and reminders as everyone on that plan.
+- First-in-line scheduling on every plan.
+- A discount on any add-on asked for: 5% on Bronze, 10% on Silver and 15% on
+  Gold. Add-ons are billed to the person who asks for them.
+- Silver and Gold also include a free screen detailing and an annual reward:
+  a $100 gift certificate to give to a friend or family member.
 
 ## Price and payment
 

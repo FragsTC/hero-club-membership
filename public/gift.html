@@ -480,7 +480,7 @@
     <section class="card reveal" id="planCard" aria-labelledby="hPlan">
       <h2 id="hPlan"><span class="step" style="--n:2">Step 2 of 6</span><span data-self="Choose your plan">Choose their plan</span></h2>
       <div class="plans" id="plans" role="radiogroup" aria-labelledby="hPlan"></div>
-      <p class="hint">One payment covers the whole year. Every plan includes first-in-line scheduling, reminders and a photo summary after each visit.</p>
+      <p class="hint">One payment covers the whole year.</p>
     </section>
 
     <section class="card reveal" aria-labelledby="hFor">
@@ -589,9 +589,9 @@
 // charges, from TIERS in index.html. scripts/check-agreement.js fails if
 // these drift.
 var GIFT = {
-  bronze: { name: 'Bronze', visits: 2, photo: 'photos/plan-bronze-v5.jpg', s: 815, m: 1000, what: '2 gutter cleanings, 1 exterior window cleaning, 1 house washing' },
-  silver: { name: 'Silver', visits: 3, photo: 'photos/plan-silver-v5.jpg', s: 1240, m: 1650, what: '3 gutter cleanings, 2 exterior window cleanings, 1 interior window cleaning, 1 house washing, free gutter inspection and screen detailing' },
-  gold:   { name: 'Gold',   visits: 4, photo: 'photos/plan-gold-v5.jpg', s: 2130, m: 2900, what: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings, 2 house washings, free gutter inspection and screen detailing' }
+  bronze: { name: 'Bronze', visits: 2, photo: 'photos/plan-bronze-v5.jpg', s: 815, m: 1000, what: '2 gutter cleanings, 1 exterior window cleaning, 1 house washing, first-in-line scheduling, 5% off add-ons' },
+  silver: { name: 'Silver', visits: 3, photo: 'photos/plan-silver-v5.jpg', s: 1240, m: 1650, what: '3 gutter cleanings, 2 exterior window cleanings, 1 interior window cleaning, 1 house washing, free gutter inspection, free screen detailing, first-in-line scheduling, 10% off add-ons, annual reward: a $100 gift certificate to give to a friend or family member' },
+  gold:   { name: 'Gold',   visits: 4, photo: 'photos/plan-gold-v5.jpg', s: 2130, m: 2900, what: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings, 2 house washings, free gutter inspection, free screen detailing, first-in-line scheduling, 15% off add-ons, annual reward: a $100 gift certificate to give to a friend or family member' }
 };
 // Holiday offer: 10% off the year's total for gifts ordered by the end date.
 // After that day the page goes back to the regular price by itself.
