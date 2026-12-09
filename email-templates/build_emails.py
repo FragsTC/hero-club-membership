@@ -12,7 +12,9 @@ import os
 NAVY = "#003b64"
 GOLD = "#fcaf17"
 GREY = "#4f5b66"
-FONT = "font-family:Arial, Helvetica, sans-serif;"
+# Brand manual, Typography: Barlow for headers and call-outs, Noto Sans for body copy, Tahoma where neither can load.
+FONT = "font-family:'Noto Sans', Tahoma, Verdana, sans-serif;"
+HFONT = "font-family:Barlow, Tahoma, Verdana, sans-serif;"
 IMG = "https://d1m4vp65okes21.cloudfront.net/t/o/2034/e/"
 YEAR = "2026"
 
@@ -55,7 +57,7 @@ def button(href, label, size=20, bg=GOLD, fg=NAVY, newtab=True):
         '<table role="presentation" class="btn" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">'
         '<tr><td align="center" bgcolor="' + bg + '" style="background-color:' + bg +
         '; border-radius:6px; mso-padding-alt:15px 30px;">'
-        '<a href="' + href + '"' + t + ' style="display:inline-block; padding:15px 30px; ' + FONT +
+        '<a href="' + href + '"' + t + ' style="display:inline-block; padding:15px 30px; ' + HFONT +
         ' font-size:' + s + 'px; line-height:1.2; font-weight:bold; color:' + fg +
         '; text-decoration:none; border-radius:6px;">' + label + '</a></td></tr></table>'
     )
@@ -63,7 +65,7 @@ def button(href, label, size=20, bg=GOLD, fg=NAVY, newtab=True):
 
 def heading(text, size=22, color=NAVY, align="center", mb=16, tag="h2", cls=""):
     c = (' class="' + cls + '"') if cls else ""
-    return ('<' + tag + c + ' style="margin:0 0 ' + str(mb) + 'px 0; ' + FONT + ' font-size:' + str(size) +
+    return ('<' + tag + c + ' style="margin:0 0 ' + str(mb) + 'px 0; ' + HFONT + ' font-size:' + str(size) +
             'px; line-height:1.25; font-weight:bold; color:' + color + '; text-align:' + align + ';">' +
             text + '</' + tag + '>')
 
@@ -117,6 +119,10 @@ def page(title, preheader, body, foot, top="", head=True):
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
 <title>''' + title + '''</title>
+<!--[if !mso]><!-->
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,700;1,500;1,700&family=Noto+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!--<![endif]-->
+<!--[if mso]><style>body, table, td, p, a, h1, h2, h3, span, strong { font-family:Tahoma, Verdana, sans-serif !important; }</style><![endif]-->
 <style>
 body { margin:0; padding:0; }
 img { border:0; outline:none; text-decoration:none; }
@@ -906,8 +912,8 @@ def holiday_hero(kicker, title, text, extra=""):
     return card(
         '<img src="' + GIFT_IMG + 'gift-holiday-sprig.png" width="220" alt="" '
         'style="display:block; width:220px; max-width:80%; height:auto; border:0; margin:0 auto 10px auto;">' +
-        p(kicker, mb=6, color=GOLD, size=18, lh=1.3).replace('<p style="', '<p style="font-style:italic; ') +
-        heading(title, size=30, color="#ffffff", mb=14, tag="h1", cls="h1") +
+        p(kicker, mb=6, color=GOLD, size=19, lh=1.3).replace('<p style="', '<p style="' + HFONT + ' font-style:italic; font-weight:500; ') +
+        heading(title, size=30, color="#ffffff", mb=14, tag="h1", cls="h1").replace('<h1 class="h1" style="', '<h1 class="h1" style="text-transform:uppercase; ') +
         p(text, mb=(24 if extra else 0), color="#ffffff", size=17, lh=1.7) + extra,
         NAVY, border=GOLD, align="center", color="#ffffff").replace("border:1px solid " + GOLD, "border:3px solid " + GOLD)
 
@@ -922,7 +928,7 @@ def gift_plans():
         return ('<td width="50%" style="' + cell + ' padding:12px 6px;">'
                 '<span style="font-size:13px; color:' + GREY + ';">' + label + '</span><br>'
                 '<s style="color:' + GREY + ';">' + money(full) + '</s><br>'
-                '<strong style="font-size:22px; line-height:1.2;">' + money(gift) + '</strong><br>'
+                '<strong style="' + HFONT + ' font-size:23px; line-height:1.2;">' + money(gift) + '</strong><br>'
                 '<span style="font-size:13px;">You save ' + money(save) + '</span></td>')
 
     inner = ""
@@ -931,20 +937,20 @@ def gift_plans():
         included = " &middot; ".join(esc(x) for x in tier["services"])
         inner += (
             '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:0 0 14px 0;">'
-            '<tr><td colspan="2" bgcolor="' + NAVY + '" style="background-color:' + NAVY + '; border-radius:8px 8px 0 0; padding:10px 14px; ' + FONT +
-            ' font-size:18px; line-height:1.3; font-weight:bold; color:#ffffff; text-align:left;">' + tier["name"] +
-            ' <span style="font-size:14px; font-weight:normal; color:' + GOLD + ';">&nbsp;' + str(tier["visits"]) + ' visits a year</span></td></tr>'
+            '<tr><td colspan="2" bgcolor="' + NAVY + '" style="background-color:' + NAVY + '; border-radius:8px 8px 0 0; padding:10px 14px; ' + HFONT +
+            ' font-size:19px; line-height:1.3; font-weight:bold; color:#ffffff; text-align:center; text-transform:uppercase; letter-spacing:.5px;">' + tier["name"] +
+            ' <span style="' + FONT + ' font-size:14px; font-weight:normal; text-transform:none; letter-spacing:0; color:' + GOLD + ';">&nbsp;' + str(tier["visits"]) + ' visits a year</span></td></tr>'
             '<tr>' + price(tier, "s", "Home up to 2,500 sq ft").replace('padding:12px 6px;', 'padding:12px 6px; background-color:#ffffff; border-left:1px solid #f1d38a; border-right:1px solid #f1d38a;') +
             price(tier, "m", "Home 2,501 to 3,500 sq ft").replace('padding:12px 6px;', 'padding:12px 6px; background-color:#ffffff; border-right:1px solid #f1d38a;') + '</tr>'
             '<tr><td colspan="2" style="background-color:#ffffff; border:1px solid #f1d38a; border-radius:0 0 8px 8px; padding:10px 14px; ' + FONT +
-            ' font-size:13px; line-height:1.55; color:' + GREY + '; text-align:left;"><strong style="color:' + NAVY + ';">Includes:</strong> ' + included + '</td></tr>'
+            ' font-size:13px; line-height:1.55; color:' + GREY + '; text-align:center;"><strong style="color:' + NAVY + ';">Includes:</strong> ' + included + '</td></tr>'
             '</table>')
     inner += callout("<strong>" + GIFT_OFFER + ".</strong> Home over 3,500 sq ft? Order the same way and we&rsquo;ll call you with a price. " + GIFT_TERMS, top=4)
     head = (
         '<tr><td bgcolor="' + NAVY + '" align="center" style="background-color:' + NAVY + '; border-radius:5px 5px 0 0; padding:0 0 20px 0; ' + FONT + ' font-size:16px; line-height:1.6; text-align:center;">'
         '<img src="' + GIFT_IMG + 'gift-holiday-lights.png" width="534" alt="" style="display:block; width:100%; height:auto; border:0; border-radius:5px 5px 0 0;">' +
-        p("Our holiday gift to you", mb=4, color=GOLD, size=18, lh=1.3).replace('<p style="', '<p style="font-style:italic; padding:0 16px; ') +
-        heading(str(GIFT_OFF) + "% Off Every Plan", size=28, color="#ffffff", mb=6).replace('<h2 style="', '<h2 style="padding:0 16px; ') +
+        p("Our holiday gift to you", mb=4, color=GOLD, size=19, lh=1.3).replace('<p style="', '<p style="' + HFONT + ' font-style:italic; font-weight:500; padding:0 16px; ') +
+        heading(str(GIFT_OFF) + "% Off Every Plan", size=28, color="#ffffff", mb=6).replace('<h2 style="', '<h2 style="text-transform:uppercase; padding:0 16px; ') +
         p("One payment covers the whole year.", mb=0, color="#ffffff", size=16).replace('<p style="', '<p style="padding:0 16px; ') +
         '</td></tr>')
     return (
