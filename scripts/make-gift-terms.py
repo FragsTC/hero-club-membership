@@ -17,7 +17,7 @@ HEAD = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hero Club gift membership terms | Window Hero</title>
+<title>Hero Club plan terms | Window Hero</title>
 <meta name="theme-color" content="#00111d">
 <link rel="icon" href="icons/icon-192.png">
 <style>
@@ -45,9 +45,9 @@ HEAD = """<!DOCTYPE html>
 <body>
 <main>
   <img src="icons/window-hero-logo-white.png" alt="Window Hero" width="170">
-  <h1><em>Hero Club</em> Gift membership terms</h1>
+  <h1><em>Hero Club</em> Plan terms</h1>
 """
-FOOT = """  <a href="gift.html">Give a Hero Club membership</a>
+FOOT = """  <a href="gift.html">Back to Hero Club plans</a>
 </main>
 </body>
 </html>
