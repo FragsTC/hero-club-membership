@@ -136,7 +136,7 @@ img { border:0; outline:none; text-decoration:none; }
   .details { padding:0 !important; text-align:center !important; }
   .h1 { font-size:24px !important; }
   .btn a { font-size:18px !important; padding:14px 20px !important; }
-  .btn-web a { font-size:14px !important; padding:13px 12px !important; }
+  .btn-web a { font-size:17px !important; padding:13px 16px !important; }
   .hide-m { display:none !important; }
 }
 </style>
@@ -934,7 +934,9 @@ def holiday_button(href, label):
         '<a href="' + href + '" target="_blank" rel="noopener noreferrer" style="display:inline-block; padding:14px 22px; ' + HFONT +
         ' font-size:18px; line-height:1.2; font-weight:bold; color:#ffffff; text-decoration:none; border-radius:6px;">' +
         star + label + star2 + '</a></td></tr></table>'
-        '<p style="margin:8px 0 0 0; ' + HFONT + ' font-style:italic; font-weight:500; font-size:15px; line-height:1.3; color:' + NAVY + '; text-align:center;">Tap to choose a plan and order</p>')
+        '<p style="margin:8px 0 0 0; ' + HFONT + ' font-style:italic; font-weight:500; font-size:15px; line-height:1.3; color:' + NAVY + '; text-align:center;">Choose a plan and order at<br>'
+        '<a href="' + href + '" target="_blank" rel="noopener noreferrer" style="' + FONT + ' font-style:normal; font-weight:bold; font-size:14px; color:' + NAVY +
+        '; text-decoration:underline;">heroclub-membership.netlify.app/gift.html</a></p>')
 
 
 def gift_plans():
@@ -1007,7 +1009,7 @@ def gift_plans():
     inner += ('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate; margin:6px 0 0 0;">'
               '<tr><td bgcolor="#ffffff" style="background-color:#ffffff; border:1px solid #f1d38a; border-radius:8px; padding:2px 0;">'
               '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows + '</table></td></tr></table>')
-    inner += spacer_block(20) + holiday_button(GIFT_URL, "heroclub-membership.netlify.app/gift.html")
+    inner += spacer_block(20) + holiday_button(GIFT_URL, "Give the Gift of a Clean Home")
     head = (
         '<tr><td bgcolor="' + NAVY + '" align="center" style="background-color:' + NAVY + '; border-radius:5px 5px 0 0; padding:0 0 20px 0; ' + FONT + ' font-size:16px; line-height:1.6; text-align:center;">'
         '<img src="' + GIFT_IMG + 'gift-holiday-lights.png" width="534" alt="" style="display:block; width:100%; height:auto; border:0; border-radius:5px 5px 0 0;">' +
