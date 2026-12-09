@@ -8,9 +8,9 @@
 // the string of lights, pine sprig, gold frame and script sign-off.
 (function (root) {
   var PLANS = {
-    bronze: { name: 'Bronze', items: [[2, 'Gutter cleanings'], [1, 'Exterior window cleaning'], [1, 'House washing']], includes: '2 gutter cleanings, an exterior window cleaning and a house washing' },
-    silver: { name: 'Silver', items: [[3, 'Gutter cleanings'], [2, 'Exterior window cleanings'], [1, 'Interior window cleaning'], [1, 'House washing']], includes: '3 gutter cleanings, 2 exterior window cleanings, an interior window cleaning and a house washing' },
-    gold: { name: 'Gold', items: [[4, 'Gutter cleanings'], [4, 'Exterior window cleanings'], [2, 'Interior window cleanings'], [2, 'House washings']], includes: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings and 2 house washings' }
+    bronze: { name: 'Bronze', perks: ['First-in-line scheduling', '5% off add-ons'], items: [[2, 'Gutter cleanings'], [1, 'Exterior window cleaning'], [1, 'House washing']], includes: '2 gutter cleanings, an exterior window cleaning and a house washing' },
+    silver: { name: 'Silver', perks: ['Free gutter inspection', 'Free screen detailing', '$100 gift certificate to give a friend or family member', 'First-in-line scheduling', '10% off add-ons'], items: [[3, 'Gutter cleanings'], [2, 'Exterior window cleanings'], [1, 'Interior window cleaning'], [1, 'House washing']], includes: '3 gutter cleanings, 2 exterior window cleanings, an interior window cleaning and a house washing' },
+    gold: { name: 'Gold', perks: ['Free gutter inspection', 'Free screen detailing', '$100 gift certificate to give a friend or family member', 'First-in-line scheduling', '15% off add-ons'], items: [[4, 'Gutter cleanings'], [4, 'Exterior window cleanings'], [2, 'Interior window cleanings'], [2, 'House washings']], includes: '4 gutter cleanings, 4 exterior window cleanings, 2 interior window cleanings and 2 house washings' }
   };
   var PHONE = '919-746-4485';
 
@@ -59,6 +59,10 @@
       var list = el('ul', 'gc-items');
       plan.items.forEach(function (it) { var li = el('li'); li.appendChild(el('span', 'gc-n', String(it[0]))); li.appendChild(el('span', 'gc-l', it[1])); list.appendChild(li); });
       body.appendChild(list);
+      var perks = el('ul', 'gc-perks');
+      perks.appendChild(el('li', 'gc-plus', 'Plus'));
+      plan.perks.forEach(function (t) { perks.appendChild(el('li', null, t)); });
+      body.appendChild(perks);
     }
     if (holiday) { var so = pic('email/gift-holiday-happy.png', 'gc-signoff', 380, 75); so.alt = 'Happy Holidays!'; body.appendChild(so); }
     card.appendChild(body);
