@@ -916,6 +916,7 @@ def holiday_hero(kicker, title, text, extra=""):
     return card(
         '<img src="' + GIFT_IMG + 'gift-holiday-sprig.png" width="220" alt="" '
         'style="display:block; width:220px; max-width:80%; height:auto; border:0; margin:0 auto 10px auto;">' +
+        '<p style="margin:0 0 12px 0; ' + HFONT + ' font-size:22px; line-height:1.3; font-weight:bold; color:#ffffff; text-align:center;">Hey {contact.first_name},</p>' +
         p(kicker, mb=6, color=GOLD, size=19, lh=1.3).replace('<p style="', '<p style="' + HFONT + ' font-style:italic; font-weight:500; ') +
         heading(title, size=30, color="#ffffff", mb=14, tag="h1", cls="h1").replace('<h1 class="h1" style="', '<h1 class="h1" style="text-transform:uppercase; ') +
         p(text, mb=(24 if extra else 0), color="#ffffff", size=17, lh=1.7) + extra,
@@ -1111,8 +1112,7 @@ def gift_offer_banner():
 
 # Campaign 1, send about December 11.
 def hero_club_gift_campaign_1():
-    b = greeting()
-    b += holiday_hero("This holiday, give them", "A Clean Home, All Year",
+    b = holiday_hero("This holiday, give them", "A Clean Home, All Year",
               "A Hero Club plan is a full year of gutters, house washing and windows, scheduled for them. You pay once, and they never get a bill. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_ticks("Why It Makes a Great Gift",
@@ -1130,8 +1130,7 @@ def hero_club_gift_campaign_1():
 
 # Campaign 2, send about December 16.
 def hero_club_gift_campaign_2():
-    b = greeting()
-    b += holiday_hero("Most gifts are opened once", "This One Shows Up All Year",
+    b = holiday_hero("Most gifts are opened once", "This One Shows Up All Year",
               "A Hero Club plan comes back all year to clear the gutters, wash the house and clean the windows. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_ticks("Who It&rsquo;s Perfect For",
@@ -1155,8 +1154,7 @@ def hero_club_gift_campaign_2():
 
 # Campaign 3, send December 21.
 def hero_club_gift_campaign_3():
-    b = greeting()
-    b += holiday_hero("Still need a gift?", "This One Needs No Shipping",
+    b = holiday_hero("Still need a gift?", "This One Needs No Shipping",
               "Order a Hero Club plan today. Once your invoice is paid, we email you the gift certificate within one business day. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_ticks("Good to Know",
@@ -1174,8 +1172,7 @@ def hero_club_gift_campaign_3():
 
 # Campaign 4, send December 28: for the gift that was forgotten, or for someone they are seeing soon.
 def hero_club_gift_campaign_4():
-    b = greeting()
-    b += holiday_hero("Forgot someone?", "There&rsquo;s Still Time",
+    b = holiday_hero("Forgot someone?", "There&rsquo;s Still Time",
               "The holidays aren&rsquo;t over yet. If there&rsquo;s someone you missed, or someone you&rsquo;re seeing in the next few days, give them a Hero Club plan. Once your invoice is paid, we email you the gift certificate within one business day. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
     b += gift_ticks("Why It Works After the Holidays",
@@ -1196,8 +1193,7 @@ def hero_club_gift_campaign_4():
 
 # To the buyer, once the gift invoice is paid. Attach the certificate.
 def hero_club_gift_order_confirmed():
-    b = greeting()
-    b += holiday_hero("Thank you!", "Your Gift Is Ready to Give",
+    b = holiday_hero("Thank you!", "Your Gift Is Ready to Give",
               "Your Hero Club " + fillin("PLAN") + " plan for " + fillin("RECIPIENT NAME") +
               " is paid and confirmed. The gift certificate is attached to this email.")
     b += gift_ticks("What Happens Next",
