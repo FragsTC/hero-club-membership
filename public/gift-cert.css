@@ -40,28 +40,37 @@
 .gift-card.gc-holiday .gc-foot { padding-bottom: 20px; }
 
 @media print {
+  /* The card sizes everything from its own width (cqw), so it keeps its shape and fits one page
+     whatever margins, headers or paper direction the browser's print window uses. */
   @page { size: letter landscape; margin: 0.4in; }
   body.printing-card { background: #ffffff !important; }
   body.printing-card > *:not(.print-root), body.printing-card .no-print { display: none !important; }
   body.printing-card .print-root { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
   body.printing-card .print-root > *:not(.print-keep) { display: none !important; }
-  .gift-card { box-shadow: none; border: 1.5pt solid #003b64; max-width: none; height: 7.55in; display: flex; flex-direction: column; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .gift-card .gc-body { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 6px 64px 8px; }
+  .gift-card { container-type: inline-size; box-shadow: none; border: 1.5pt solid #003b64; box-sizing: border-box; width: min(100%, 9.2in); max-width: none; aspect-ratio: 1.45 / 1; margin: 0 auto;
+    display: flex; flex-direction: column; overflow: hidden; break-inside: avoid; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .gift-card .gc-top { padding: 2cqw 3cqw 1.6cqw; }
+  .gift-card.gc-holiday .gc-top { padding-top: 0; }
+  .gift-card.gc-holiday .gc-lights { width: calc(100% + 6cqw); margin: 0 -3cqw 0.2cqw; height: 5.6cqw; object-fit: cover; object-position: top; }
+  .gift-card .gc-brand { gap: 2cqw; }
+  .gift-card .gc-brand img { width: 20cqw; max-width: none; }
+  .gift-card .gc-kind { font-size: 2cqw; margin-top: 0.9cqw; }
+  .gift-card.gc-holiday .gc-sprig { width: 14cqw; max-width: none; margin-top: 0.5cqw; }
+  .gift-card .gc-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; padding: 0.5cqw 6.5cqw 0.6cqw; }
   .gift-card .gc-body > * { margin-top: 0 !important; }
-  .gift-card .gc-message { margin-inline: auto !important; }
-  .gift-card.gc-holiday .gc-lights { width: calc(100% + 56px); height: 62px; object-fit: cover; object-position: top; }
-  .gift-card .gc-who { gap: 10px 48px; }
-  .gift-card .gc-brand img { width: 220px; }
-  .gift-card .gc-kind { font-size: 1.35rem; margin-top: 10px; }
-  .gift-card .gc-lead { font-size: 1.45rem; }
-  .gift-card .gc-plan { font-size: 3.3rem; }
-  .gift-card .gc-who dt { font-size: 0.8rem; }
-  .gift-card .gc-who dd { font-size: 1.45rem; }
-  .gift-card .gc-message { font-size: 1.15rem; max-width: 62ch; }
-  .gift-card .gc-includes { font-size: 1.15rem; }
-  .gift-card .gc-items { padding: 8px 0; }
-  .gift-card .gc-items .gc-n { font-size: 2.5rem; }
-  .gift-card .gc-items .gc-l { font-size: 0.95rem; }
-  .gift-card.gc-holiday .gc-signoff { width: 290px; }
-  .gift-card .gc-foot { font-size: 0.95rem; }
+  .gift-card .gc-lead { font-size: 2.2cqw; }
+  .gift-card .gc-plan { font-size: 5cqw; }
+  .gift-card .gc-who { gap: 1cqw 5cqw; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gift-card .gc-who dt { font-size: 1.2cqw; }
+  .gift-card .gc-who dd { font-size: 2.2cqw; padding-bottom: 0.3cqw; }
+  .gift-card .gc-message { font-size: 1.7cqw; max-width: 62ch; margin-inline: auto !important; }
+  .gift-card .gc-includes { font-size: 1.7cqw; }
+  .gift-card .gc-items { padding: 0.8cqw 0; flex-wrap: nowrap; }
+  .gift-card .gc-items li { flex-basis: 0; padding: 0 0.6cqw; }
+  .gift-card .gc-items .gc-n { font-size: 3.8cqw; }
+  .gift-card .gc-items .gc-l { font-size: 1.35cqw; margin-top: 0.3cqw; }
+  .gift-card.gc-holiday .gc-signoff { width: 27cqw; max-width: none; }
+  .gift-card .gc-foot { font-size: 1.4cqw; padding: 1.1cqw 3cqw; }
+  .gift-card.gc-holiday .gc-foot { padding-bottom: 1.9cqw; }
+  .gift-card.gc-holiday::after { inset: 0.8cqw; }
 }
