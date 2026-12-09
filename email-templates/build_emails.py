@@ -891,13 +891,15 @@ GIFT_OFFER = "10% off when you order your gift by December 31"
 GIFT_IMG = "https://heroclub-membership.netlify.app/email/"
 
 
-def holiday_banner():
+def holiday_banner(link=None):
     """Full-width picture at the top of the email: lights, a greeting, and a present with the Window Hero logo on its tag."""
-    return ('<tr><td bgcolor="' + NAVY + '" style="background-color:' + NAVY + '; padding:0; font-size:0; line-height:0;">'
-            '<img src="' + GIFT_IMG + 'gift-holiday-banner.jpg" width="600" '
+    img = ('<img src="' + GIFT_IMG + 'gift-holiday-banner.jpg" width="600" '
             'alt="Window Hero. Happy Holidays from all of us at Window Hero RDU" '
             'style="display:block; width:100%; max-width:600px; height:auto; border:0; ' + FONT +
-            ' font-size:22px; line-height:1.4; color:#ffffff; text-align:center;"></td></tr>\n')
+            ' font-size:22px; line-height:1.4; color:#ffffff; text-align:center;">')
+    if link:
+        img = '<a href="' + link + '" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none;">' + img + '</a>'
+    return ('<tr><td bgcolor="' + NAVY + '" style="background-color:' + NAVY + '; padding:0; font-size:0; line-height:0;">' + img + '</td></tr>\n')
 
 
 def holiday_lights():
@@ -946,6 +948,10 @@ def gift_plans():
             ' font-size:13px; line-height:1.55; color:' + GREY + '; text-align:center;"><strong style="color:' + NAVY + ';">Includes:</strong> ' + included + '</td></tr>'
             '</table>')
     inner += callout("<strong>" + GIFT_OFFER + ".</strong> Home over 3,500 sq ft? Order the same way and we&rsquo;ll call you with a price. " + GIFT_TERMS, top=4)
+    inner += spacer_block(20) + gift_button("Choose a Plan and Order")
+    inner += spacer_block(12) + p('Or go to <a href="' + GIFT_URL + '" target="_blank" rel="noopener noreferrer" style="color:' + NAVY +
+               '; font-weight:bold; text-decoration:underline;">heroclub-membership.netlify.app/gift.html</a>',
+               mb=0, color=NAVY, size=14, align="center")
     head = (
         '<tr><td bgcolor="' + NAVY + '" align="center" style="background-color:' + NAVY + '; border-radius:5px 5px 0 0; padding:0 0 20px 0; ' + FONT + ' font-size:16px; line-height:1.6; text-align:center;">'
         '<img src="' + GIFT_IMG + 'gift-holiday-lights.png" width="534" alt="" style="display:block; width:100%; height:auto; border:0; border-radius:5px 5px 0 0;">' +
@@ -1028,7 +1034,7 @@ def hero_club_gift_campaign_1():
     b += closing("Thank you for being a {organization.name} customer. We&rsquo;d be glad to look after someone you care about. Happy holidays!")
     return page("Give them a clean home, all year: 10% off",
                 "Save 10% when you give a Hero Club plan: a year of home care, scheduled for them.",
-                b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(), head=False)
+                b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
 
 
 # Campaign 2, send about December 16.
@@ -1054,7 +1060,7 @@ def hero_club_gift_campaign_2():
     b += closing("We keep it a surprise until the date you pick. Happy holidays from all of us at {organization.name}.")
     return page("The gift that shows up all year",
                 "Save 10% on a year of home care from Window Hero. Order by December 22 for a certificate before Christmas.",
-                b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(), head=False)
+                b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
 
 
 # Campaign 3, send December 21.
@@ -1072,7 +1078,7 @@ def hero_club_gift_campaign_3():
     b += closing("Happy holidays from all of us at {organization.name}.")
     return page("A last-minute gift that needs no shipping",
                 "Save 10% on a year of home care. Order today and print a gift announcement straight away.",
-                b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(), head=False)
+                b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
 
 
 # Campaign 4, send December 28: for the gift that was forgotten, or for someone they are seeing soon.
@@ -1097,7 +1103,7 @@ def hero_club_gift_campaign_4():
     b += closing("Happy New Year from all of us at {organization.name}.")
     return page("Forgot someone? There&rsquo;s still time",
                 "Order a Hero Club plan today, print a gift announcement right away, and save 10% through December 31.",
-                b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(), head=False)
+                b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
 
 
 # To the buyer, once the gift invoice is paid. Attach the certificate.
