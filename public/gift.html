@@ -961,9 +961,18 @@ function celebrate() {
     sx.moveTo(0, -31); sx.lineTo(-8, -39); sx.moveTo(0, -31); sx.lineTo(8, -39);
     sx.stroke(); sx.rotate(Math.PI / 3);
   }
+  // Phones fire resize on every scroll as the toolbar slides away, and a
+  // canvas is wiped each time it is resized. So it is only rebuilt when the
+  // width changes or the window grows taller than it has been, and its
+  // pixel count is capped so a very tall window cannot overrun the canvas.
   function size() {
-    W = window.innerWidth; H = window.innerHeight; c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
-    var n = Math.round(Math.max(60, Math.min(150, W / 5.5)));
+    var w = window.innerWidth, h = window.innerHeight;
+    if (w === W && h <= H) return;
+    H = w === W ? Math.max(H, h) : h; W = w;
+    var k = Math.min(d, Math.sqrt(2400000 / (W * H)));
+    c.style.width = W + 'px'; c.style.height = H + 'px'; c.style.bottom = 'auto'; c.style.right = 'auto';
+    c.width = Math.round(W * k); c.height = Math.round(H * k); x.setTransform(c.width / W, 0, 0, c.height / H, 0, 0);
+    var n = Math.round(Math.max(60, Math.min(150, W / 5.5)) * Math.max(1, Math.min(3, H / 900)));
     while (flakes.length < n) flakes.push(make(true));
     flakes.length = n;
   }
@@ -980,9 +989,10 @@ function celebrate() {
         var R = f.r * 3.4; x.save(); x.translate(f.x, f.y); x.rotate(f.t); x.drawImage(stamp, -R, -R, R * 2, R * 2); x.restore();
       } else { x.beginPath(); x.arc(f.x, f.y, f.r, 0, 6.2832); x.fill(); }
     }
-    requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
   }
-  function run() { var now = !document.hidden; if (now && !on) { on = true; last = performance.now(); requestAnimationFrame(tick); } else if (!now) on = false; }
+  var raf = 0;
+  function run() { var now = !document.hidden; cancelAnimationFrame(raf); on = now; if (now) { last = performance.now(); raf = requestAnimationFrame(tick); } }
   size(); window.addEventListener('resize', size); document.addEventListener('visibilitychange', run); run();
 })();
 
