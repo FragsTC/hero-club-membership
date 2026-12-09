@@ -25,9 +25,8 @@ before that review; have it checked when the Hero Club agreement is.
 - **Holiday offer: plans ordered by December 31, 2026 are 10% off the
   regular price:** $733.50, $900, $1,116, $1,485, $1,917 or $2,610. A quoted
   home gets 10% off its quote. The offer applies to this plan year only.
-- Nothing is charged when the order is placed. Window Hero confirms it can
-  service the home, then emails the buyer an invoice within one business
-  day. The plan is confirmed when the invoice is paid. Nothing is owed
+- Window Hero confirms it can service the home, then emails the buyer an
+  invoice within one business day. The plan is confirmed when the invoice is paid. Nothing is owed
   until then, and an unpaid order can simply be dropped.
 - When the plan is a gift, the recipient is never billed for it.
 

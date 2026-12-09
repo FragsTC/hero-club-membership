@@ -79,7 +79,7 @@ async function fill(page, over = {}, stopAt = 6) {
     // The page says how it works up front and numbers each step of the form.
     const how = await page.locator('#how li').allInnerTexts();
     assert.strictEqual(how.length, 3);
-    assert.match(how[0], /nothing is charged today/i);
+    assert.match(how[0], /three minutes/i); assert.doesNotMatch(how[0], /charged/i);
     assert.match(how[1], /invoice/i); assert.match(how[1], /within one business day/i); assert.match(how[1], /certificate/i);
     assert.match(how[2], /have us email it to them on the date you choose/i);
     await page.click('#howNext');
@@ -100,7 +100,7 @@ async function fill(page, over = {}, stopAt = 6) {
     console.log('ok   prices follow the home size');
     await ctx.close();
 
-    // A complete order is posted with every field, and the buyer gets an announcement.
+    // A complete order is posted with every field. Nothing is offered to print: the certificate follows by email.
     ({ ctx, page, state } = await open(browser, server.origin));
     await fill(page);
     await page.click('#btnSend');
@@ -115,8 +115,8 @@ async function fill(page, over = {}, stopAt = 6) {
       'deliver-on': await page.inputValue('#deliverOn'), 'gift-message': 'Merry Christmas, Mom!', notes: 'Call me first' };
     for (const k of Object.keys(want)) assert.strictEqual(p.get(k), want[k], k);
     assert.strictEqual(await page.locator('#giftForm').isHidden(), true);
-    const card = await page.locator('#announcement').innerText();
-    for (const t of ['Sam Parent', 'Pat Buyer', 'Silver', 'Merry Christmas, Mom!']) assert.ok(card.toLowerCase().includes(t.toLowerCase()), 'announcement shows ' + t);
+    assert.strictEqual(await page.locator('#announcement, #btnPrint').count(), 0, 'no announcement to print');
+    assert.doesNotMatch(await page.locator('body').innerText(), /nothing is charged|print this announcement/i);
     assert.match(await page.locator('#done').innerText(), /invoice/i);
     assert.match(await page.locator('#done').innerText(), /Your part is done\. We will email your invoice within one business day/);
     assert.strictEqual(await page.locator('#how').isHidden(), true, 'the how-it-works list is replaced by the next steps');
@@ -220,7 +220,6 @@ async function fill(page, over = {}, stopAt = 6) {
     assert.strictEqual(state.posts[0].get('gift-message'), '');
     assert.match(state.posts[0].get('subject'), /their own home/);
     assert.match(await page.locator('#hDone').innerText(), /^Your order is in$/i);
-    assert.ok(!(await page.isVisible('#btnPrint')), 'no gift announcement to print');
     assert.deepStrictEqual(state.errors, []);
     console.log('ok   this one is for me');
     await ctx.close();
@@ -268,8 +267,7 @@ async function fill(page, over = {}, stopAt = 6) {
     await fill(page, { recName: '<img src=x onerror=alert(1)>', giftMessage: 'W'.repeat(300) });
     await page.click('#btnSend');
     await page.waitForSelector('#done:not([hidden])');
-    assert.strictEqual(await page.locator('#announcement img[src="x"]').count(), 0);
-    assert.ok((await page.locator('#announcement').innerText()).includes('<img src=x'));
+    assert.strictEqual(await page.locator('img[src="x"]').count(), 0);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scrolling');
     assert.deepStrictEqual(state.errors, []);
     console.log('ok   typed text is never treated as markup');
