@@ -1065,9 +1065,9 @@ def gift_ticks(title, items):
         '</td></tr></table></td></tr>' + spacer(24) + '</table>')
 
 
-def holiday_signoff():
+def holiday_signoff(img="gift-holiday-signoff.png", alt="from our family to yours, Happy Holidays!"):
     """The script sign-off picture: from our family to yours, Happy Holidays!"""
-    return ('<p style="margin:0 0 24px 0; text-align:center;"><img src="' + GIFT_IMG + 'gift-holiday-signoff.png" width="380" alt="from our family to yours, Happy Holidays!" '
+    return ('<p style="margin:0 0 24px 0; text-align:center;"><img src="' + GIFT_IMG + img + '" width="380" alt="' + alt + '" '
             'style="display:inline-block; width:380px; max-width:90%; height:auto; border:0; font-family:Georgia, serif; font-style:italic; font-size:24px; line-height:1.3; color:' + NAVY + ';"></p>')
 
 
@@ -1146,7 +1146,7 @@ def hero_club_gift_campaign_2():
                numbered=True,
                note="<strong style=\"color:" + NAVY + ";\">Order by Tuesday, December 22</strong> and pay your invoice by Wednesday, December 23, to have the certificate in hand before Christmas. " + GIFT_TERMS)
     b += gift_plans()
-    b += closing("We keep it a surprise until the date you pick. Thank you for trusting {organization.name} with your home.").replace("margin:0 0 24px 0;", "margin:0 0 8px 0;")
+    b += closing("We keep it a surprise until the date you pick.").replace("margin:0 0 24px 0;", "margin:0 0 8px 0;")
     b += holiday_signoff()
     return page("The gift that shows up all year",
                 "Save 10% on a year of home care from Window Hero. Order by December 22 for a certificate before Christmas.",
@@ -1165,7 +1165,7 @@ def hero_club_gift_campaign_3():
                 "We keep it a surprise until the date you choose.",
                 "It&rsquo;s a full year of gutters, house washing and windows, scheduled for them."])
     b += gift_plans()
-    b += closing("Thank you for trusting {organization.name} with your home. We&rsquo;d love to care for someone special to you, too.").replace("margin:0 0 24px 0;", "margin:0 0 8px 0;")
+    b += closing("We&rsquo;d love to care for someone special to you, too.").replace("margin:0 0 24px 0;", "margin:0 0 8px 0;")
     b += holiday_signoff()
     return page("A last-minute gift that needs no shipping",
                 "Save 10% on a year of home care. Order today and print a gift announcement straight away.",
@@ -1188,7 +1188,7 @@ def hero_club_gift_campaign_4():
                 "The official gift certificate follows by email once your invoice is paid.",
                 "Nothing under the tree for you? You can order a plan for your own home, too."])
     b += gift_plans()
-    b += closing("Happy New Year from all of us at {organization.name}.")
+    b += holiday_signoff("gift-holiday-newyear.png", "Happy New Year! from all of us at Window Hero")
     return page("Forgot someone? There&rsquo;s still time",
                 "Order a Hero Club plan today, print a gift announcement right away, and save 10% through December 31.",
                 b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
