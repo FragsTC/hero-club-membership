@@ -49,9 +49,11 @@
     if (plan) body.appendChild(el('p', 'gc-includes', 'Twelve months of home care from Window Hero: ' + plan.includes + ', all scheduled for you.'));
     card.appendChild(body);
 
+    // non-breaking hyphens, so the phone number never splits across two lines
+    var NB_PHONE = PHONE.replace(/-/g, '\u2011');
     card.appendChild(el('div', 'gc-foot', isCert
-      ? 'To set up your first visit, call or text Window Hero at ' + PHONE + '. There is no deadline to start.'
-      : 'Your official certificate follows by email. Questions? Call or text Window Hero at ' + PHONE + '.'));
+      ? 'To set up your first visit, call or text Window Hero at ' + NB_PHONE + '. There is no deadline to start.'
+      : 'Your official certificate follows by email. Questions? Call or text Window Hero at ' + NB_PHONE + '.'));
     target.appendChild(card);
   }
 
