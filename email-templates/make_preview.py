@@ -40,6 +40,12 @@ def main():
         with open(os.path.join(HERE, "preview-assets", name), "rb") as f:
             logos[IMG_HOST + name] = "data:" + mime + ";base64," + base64.b64encode(f.read()).decode()
 
+    # Holiday pictures for the gift emails are served by this site; pack them too
+    # so the preview shows them before they are published.
+    for name, mime in (("gift-holiday-banner.jpg", "image/jpeg"), ("gift-holiday-lights.png", "image/png")):
+        with open(os.path.join(HERE, "..", "public", "email", name), "rb") as f:
+            logos["https://heroclub-membership.netlify.app/email/" + name] = "data:" + mime + ";base64," + base64.b64encode(f.read()).decode()
+
     data = ("const EMAILS = " + json.dumps(emails).replace("</", "<\\/") + ";\n"
             "const LOGO_DATA = " + json.dumps(logos) + ";\n")
 
