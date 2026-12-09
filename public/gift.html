@@ -404,6 +404,20 @@
     .card { padding: 26px 26px 28px; } .plan-photo { height: 140px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+  /* Gold-frame pass on the form: the same language as the link preview picture.
+     A fine gold frame, foil for whatever is chosen, italic connecting words. */
+  .wiz { --foil: linear-gradient(100deg, #e39600 0%, #fcaf17 22%, #ffe08a 46%, #fcaf17 68%, #d98f00 100%); --lit: var(--foil); }
+  .wiz .card { position: relative; padding: 28px 24px 26px;
+    background: radial-gradient(64% 30% at 92% 3%, rgba(252,175,23,0.14), transparent 70%), radial-gradient(56% 26% at 4% 98%, rgba(0,155,216,0.16), transparent 70%),
+      radial-gradient(120% 70% at 50% 0%, rgba(0,155,216,0.10), transparent 60%), linear-gradient(180deg, #04294a 0%, var(--surface) 46%, #00142a 100%); }
+  .wiz .card::after { content: ''; position: absolute; inset: 7px; border-radius: 22px; border: 1px solid rgba(252,175,23,0.45); box-shadow: inset 0 0 0 4px rgba(0,0,0,0), inset 0 0 0 5px rgba(252,175,23,0.16); pointer-events: none; }
+  .wiz .card h2::after { content: ''; display: block; width: 56px; height: 2px; margin-top: 12px; border-radius: 1px; background: linear-gradient(90deg, var(--perfect-day-yellow), rgba(252,175,23,0.12)); }
+  .wiz .step { color: var(--text-2); }
+  .forwho input:checked + .who, .seg input:checked + .opt { box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 14px 28px -16px rgba(252,175,23,0.8); }
+  .seg em { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 0.9375rem; line-height: 1.1; letter-spacing: 0; text-transform: none; color: var(--text-2); }
+  .seg input:checked + .opt b { background: var(--foil); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .seg .wide small { white-space: nowrap; }
+  .wiz .btn:not(.second) { background: linear-gradient(180deg, rgba(255,255,255,0.38), rgba(255,255,255,0) 46%), linear-gradient(90deg, #f3a408 0%, #fcb62a 28%, #ffd873 50%, #fcb62a 72%, #f3a408 100%); }
 </style>
 </head>
 <body>
