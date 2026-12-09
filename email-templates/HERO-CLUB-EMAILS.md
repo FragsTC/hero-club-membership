@@ -103,6 +103,7 @@ gift campaign and the orders that follow. The gift page is
 | `hero-club-gift-campaign-1.html` | About December 11, to past customers | Email campaign | Give a year of a cared-for home, 10% off |
 | `hero-club-gift-campaign-2.html` | About December 16, to past customers | Email campaign | The gift that shows up all year (10% off through December 31) |
 | `hero-club-gift-campaign-3.html` | December 21, to past customers | Email campaign | Still need a gift? 10% off, and no shipping needed |
+| `hero-club-gift-campaign-4.html` | December 28, to past customers | Email campaign | Forgot someone? There's still time: 10% off through December 31 |
 | `hero-club-gift-order-confirmed.html` | To the buyer, when the gift invoice is paid. Attach the certificate | Ad hoc | Your Hero Club gift is ready to give |
 | `hero-club-gift-welcome-bronze.html`, `-silver.html`, `-gold.html` | To the recipient, on or after the delivery date | Ad hoc | You've been given a year of the Hero Club |
 
