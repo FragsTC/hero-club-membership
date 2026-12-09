@@ -1079,7 +1079,9 @@ def hero_club_gift_campaign_1():
                 "We schedule every visit for them, all year.",
                 "It arrives as a certificate you can print or email."])
     b += gift_plans()
-    b += closing("Thank you for trusting {organization.name} with your home. It would mean the world to us to care for the home of someone you love, too. From our family to yours, happy holidays!")
+    b += closing("Thank you for trusting {organization.name} with your home. It would mean the world to us to care for the home of someone you love, too. From our family to yours,").replace("margin:0 0 24px 0;", "margin:0 0 6px 0;")
+    b += ('<p style="margin:0 0 24px 0; text-align:center;"><img src="' + GIFT_IMG + 'gift-holiday-signoff.png" width="380" alt="Happy Holidays!" '
+          'style="display:inline-block; width:380px; max-width:90%; height:auto; border:0; font-family:Georgia, serif; font-style:italic; font-size:30px; line-height:1.3; color:' + NAVY + ';"></p>')
     return page("Give them a clean home, all year: 10% off",
                 "Save 10% when you give a Hero Club plan: a year of home care, scheduled for them.",
                 b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
