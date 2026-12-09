@@ -56,11 +56,6 @@
         <option value="silver" selected>Silver</option>
         <option value="gold">Gold</option>
       </select></label>
-    <label for="certStyle">Look
-      <select class="field" id="certStyle">
-        <option value="holiday" selected>Holiday</option>
-        <option value="">Everyday</option>
-      </select></label>
     <label for="certMessage">Message (optional)
       <textarea class="field" id="certMessage" maxlength="200"></textarea></label>
     <button type="button" class="btn" id="btnPrint">Print or save as PDF</button>
@@ -72,9 +67,9 @@
 <script>
 function $(id) { return document.getElementById(id); }
 function draw() {
-  HeroGift.render($('certificate'), { to: $('certTo').value, from: $('certFrom').value, plan: $('certPlan').value, message: $('certMessage').value, kind: 'certificate', theme: $('certStyle').value });
+  HeroGift.render($('certificate'), { to: $('certTo').value, from: $('certFrom').value, plan: $('certPlan').value, message: $('certMessage').value, kind: 'certificate', theme: 'holiday' });
 }
-['certTo', 'certFrom', 'certPlan', 'certStyle', 'certMessage'].forEach(function(id) { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+['certTo', 'certFrom', 'certPlan', 'certMessage'].forEach(function(id) { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
 $('btnPrint').addEventListener('click', function() { document.body.classList.add('printing-card'); window.print(); });
 window.addEventListener('afterprint', function() { document.body.classList.remove('printing-card'); });
 draw();
