@@ -925,8 +925,7 @@ def gift_plans():
                 '<strong style="font-size:22px; line-height:1.2;">' + money(gift) + '</strong><br>'
                 '<span style="font-size:13px;">You save ' + money(save) + '</span></td>')
 
-    inner = heading("Holiday Gift Offer: " + str(GIFT_OFF) + "% Off Every Plan", mb=6)
-    inner += p("One payment covers the whole year.", mb=16, align="center", color=NAVY)
+    inner = ""
     for k in ("bronze", "silver", "gold"):
         tier = t[k]
         included = " &middot; ".join(esc(x) for x in tier["services"])
@@ -941,7 +940,19 @@ def gift_plans():
             ' font-size:13px; line-height:1.55; color:' + GREY + '; text-align:left;"><strong style="color:' + NAVY + ';">Includes:</strong> ' + included + '</td></tr>'
             '</table>')
     inner += callout("<strong>" + GIFT_OFFER + ".</strong> Home over 3,500 sq ft? Order the same way and we&rsquo;ll call you with a price. " + GIFT_TERMS, top=4)
-    return card(inner, "#fff9e8", border="#f1d38a")
+    head = (
+        '<tr><td bgcolor="' + NAVY + '" align="center" style="background-color:' + NAVY + '; border-radius:5px 5px 0 0; padding:0 0 20px 0; ' + FONT + ' font-size:16px; line-height:1.6; text-align:center;">'
+        '<img src="' + GIFT_IMG + 'gift-holiday-lights.png" width="534" alt="" style="display:block; width:100%; height:auto; border:0; border-radius:5px 5px 0 0;">' +
+        p("Our holiday gift to you", mb=4, color=GOLD, size=18, lh=1.3).replace('<p style="', '<p style="font-style:italic; padding:0 16px; ') +
+        heading(str(GIFT_OFF) + "% Off Every Plan", size=28, color="#ffffff", mb=6).replace('<h2 style="', '<h2 style="padding:0 16px; ') +
+        p("One payment covers the whole year.", mb=0, color="#ffffff", size=16).replace('<p style="', '<p style="padding:0 16px; ') +
+        '</td></tr>')
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">'
+        '<tr><td bgcolor="#fff9e8" style="background-color:#fff9e8; border:3px solid ' + GOLD + '; border-radius:8px; padding:0;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + head +
+        '<tr><td class="card" style="padding:22px 22px 22px 22px; ' + FONT + ' font-size:16px; line-height:1.6; color:' + GREY + ';">' + inner + '</td></tr>'
+        '</table></td></tr>' + spacer(24) + '</table>')
 
 
 def money(n):
@@ -972,6 +983,23 @@ def gift_prices_card():
                         "Silver and Gold also include an annual reward: a $100 gift certificate to give to a friend or family member. " + GIFT_TERMS)
 
 
+def gift_ticks(title, items):
+    """A checklist wrapped like a present: a gold ribbon and bow across the top, little gifts as bullets."""
+    rows = ""
+    for item in items:
+        rows += ('<tr><td width="34" valign="top" style="padding:7px 0;"><img src="' + GIFT_IMG + 'gift-holiday-giftdot.png" width="22" height="22" alt="" '
+                 'style="display:block; width:22px; height:22px; border:0;"></td>'
+                 '<td valign="top" style="padding:7px 0; ' + FONT + ' font-size:16px; line-height:1.5; color:' + NAVY + '; text-align:left;">' + item + '</td></tr>')
+    return (
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;">'
+        '<tr><td bgcolor="#eef5fb" style="background-color:#eef5fb; border:2px solid ' + GOLD + '; border-radius:8px; padding:0;">'
+        '<img src="' + GIFT_IMG + 'gift-holiday-bow.png" width="536" alt="" style="display:block; width:100%; height:auto; border:0;">'
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="card" style="padding:6px 28px 22px 28px;">' +
+        heading(title, mb=12) +
+        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows + '</table>'
+        '</td></tr></table></td></tr>' + spacer(24) + '</table>')
+
+
 def gift_offer_banner():
     return card(
         heading("Save " + str(GIFT_OFF) + "% This Holiday", size=26, color=NAVY, mb=6) +
@@ -985,8 +1013,7 @@ def hero_club_gift_campaign_1():
     b += holiday_hero("This holiday, give them", "A Clean Home, All Year",
               "A Hero Club plan is a full year of gutters, house washing and windows, scheduled for them. You pay once, and they never get a bill. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
-    b += gift_offer_banner()
-    b += ticks("Why It Makes a Great Gift",
+    b += gift_ticks("Why It Makes a Great Gift",
                ["It suits the person who has everything, or who shouldn&rsquo;t be up a ladder.",
                 "You pay once. They never get a bill.",
                 "We schedule every visit for them, all year.",
@@ -1004,8 +1031,7 @@ def hero_club_gift_campaign_2():
     b += holiday_hero("Most gifts are opened once", "This One Shows Up All Year",
               "A Hero Club plan comes back all year to clear the gutters, wash the house and clean the windows. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
-    b += gift_offer_banner()
-    b += ticks("Who It&rsquo;s Perfect For",
+    b += gift_ticks("Who It&rsquo;s Perfect For",
                ["Parents and grandparents who shouldn&rsquo;t be climbing ladders.",
                 "New homeowners finding out how much there is to keep up with.",
                 "The person who says they don&rsquo;t need anything.",
@@ -1031,8 +1057,7 @@ def hero_club_gift_campaign_3():
     b += holiday_hero("Still need a gift?", "This One Needs No Shipping",
               "Order a Hero Club plan today and print a gift announcement the moment you order. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
-    b += gift_offer_banner()
-    b += ticks("Good to Know",
+    b += gift_ticks("Good to Know",
                ["Order by Tuesday, December 22 and pay your invoice by Wednesday, December 23, for the official certificate before Christmas.",
                 "Ordering later? Print the announcement right away. The certificate follows.",
                 "We keep it a surprise until the date you choose.",
@@ -1050,8 +1075,7 @@ def hero_club_gift_campaign_4():
     b += holiday_hero("Forgot someone?", "There&rsquo;s Still Time",
               "The holidays aren&rsquo;t over yet. If there&rsquo;s someone you missed, or someone you&rsquo;re seeing in the next few days, give them a Hero Club plan. Order today and print a gift announcement right away. Save 10% when you order by December 31.",
               gift_button("Give the Hero Club, 10% Off"))
-    b += gift_offer_banner()
-    b += ticks("Why It Works After the Holidays",
+    b += gift_ticks("Why It Works After the Holidays",
                ["No shipping and no wrapping. Print a gift announcement the moment you order.",
                 "Seeing them for New Year&rsquo;s? Pick the date, and we keep it a surprise until then.",
                 "It&rsquo;s a full year of gutters, house washing and windows, scheduled for them.",
@@ -1076,7 +1100,7 @@ def hero_club_gift_order_confirmed():
     b += holiday_hero("Thank you!", "Your Gift Is Ready to Give",
               "Your Hero Club " + fillin("PLAN") + " plan for " + fillin("RECIPIENT NAME") +
               " is paid and confirmed. The gift certificate is attached to this email.")
-    b += ticks("What Happens Next",
+    b += gift_ticks("What Happens Next",
                ["Print the certificate or forward it whenever you like.",
                 "We won&rsquo;t contact them before " + fillin("DELIVERY DATE") + ".",
                 "After that date, we welcome them and book their first visit.",
