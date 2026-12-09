@@ -540,13 +540,13 @@
         <span class="sum-who" id="sumWho"></span>
       </div>
       <div class="terms" id="terms">
-        <p class="gift-only"><strong>A gift is for the home in this order and cannot be moved to another home. Gifts are non-refundable and cannot be redeemed for cash.</strong></p>
+        <p class="gift-only"><strong>This plan is for the home in this order and cannot be moved to another home. It is non-refundable and cannot be redeemed for cash.</strong></p>
         <p class="self-only"><strong>This plan is prepaid for the year. It is for the home in this order and cannot be moved to another home. It is non-refundable and cannot be redeemed for cash.</strong></p>
         <p>We verify the home’s square footage before we send your invoice. Your invoice is for the plan at the verified size, so it can differ from the price shown here.</p>
-        <p data-self="Once started, your plan runs for 12 months, and visits not used in that time do not carry over.">There is no deadline to start a gift. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
-        <p><a href="gift-terms.html" target="_blank" rel="noopener" data-self="Read the full terms">Read the full gift terms</a></p>
+        <p data-self="Once started, your plan runs for 12 months, and visits not used in that time do not carry over.">There is no deadline to start the plan. Once started, it runs for 12 months, and visits not used in that time do not carry over.</p>
+        <p><a href="gift-terms.html" target="_blank" rel="noopener" data-self="Read the full terms">Read the full terms</a></p>
       </div>
-      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span data-self="I understand that this plan is prepaid, cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify my home’s square footage and invoice me for the plan at that size.">I understand that a gift cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify the home’s square footage and invoice me for the plan at that size.</span></label>
+      <label class="agree" for="agree"><input type="checkbox" id="agree" name="agreed-non-refundable" value="yes"><span data-self="I understand that this plan is prepaid, cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify my home’s square footage and invoice me for the plan at that size.">I understand that this plan cannot be moved to another home, is non-refundable and cannot be redeemed for cash, and that Window Hero will verify the home’s square footage and invoice me for the plan at that size.</span></label>
       <div class="after" id="afterSend">
         <strong>What happens when you send this</strong>
         <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><span>We email your invoice within one business day. Nothing is charged today.</span></p>
@@ -794,7 +794,7 @@ form.addEventListener('submit', function(e) {
   if (step < LAST) { nextStep(); return; }
   var p = problems();
   if (p.list.length) { goStep(p.step, true); showError('Please add ' + p.list.join(', ') + '.', p.first, p.card); return; }
-  if (!$('agree').checked) { showError('Please tick the box to confirm you understand ' + (isSelf() ? 'this plan' : 'a gift') + ' is non-refundable.', $('agree')); return; }
+  if (!$('agree').checked) { showError('Please tick the box to confirm you understand ' + 'this plan is non-refundable.', $('agree')); return; }
 
   var size = picked('size-choice'), plan = GIFT[picked('plan-choice')], full = plan[size], price = full ? giftPrice(full) : 0;
   $('recState').value = val('recState').toUpperCase();
