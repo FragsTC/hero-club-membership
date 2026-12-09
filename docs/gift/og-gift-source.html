@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Barlow'; src: url('../../public/fonts/barlow-latin-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; }
+@font-face { font-family: 'Barlow'; src: url('../../public/fonts/barlow-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Barlow'; src: url('../../public/fonts/barlow-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+* { margin: 0; box-sizing: border-box; }
+body { width: 1200px; height: 630px; overflow: hidden; font-family: 'Barlow', sans-serif; color: #fff;
+  background: radial-gradient(ellipse at 76% 58%, #0a5f9c 0%, #003b64 38%, #00263f 70%, #00111d 100%); position: relative; }
+.snow { position: absolute; inset: 0; }
+.txt { position: absolute; left: 72px; top: 178px; width: 720px; white-space: nowrap; }
+.logo { position: absolute; left: 72px; top: 54px; width: 210px; }
+.em { font-style: italic; font-weight: 500; font-size: 46px; line-height: 1.1; }
+.big { font-weight: 700; font-size: 88px; line-height: 1; text-transform: uppercase; letter-spacing: -1px; margin-top: 8px; }
+.big b { color: #fcaf17; display: block; }
+.pill { display: inline-flex; align-items: baseline; gap: 16px; margin-top: 36px; padding: 12px 30px 14px; border-radius: 999px; background: #fcaf17; color: #00263f; font-weight: 700; font-size: 38px; text-transform: uppercase; letter-spacing: 0.5px; }
+.pill span { font-weight: 600; font-size: 25px; letter-spacing: 0.8px; }
+.gift { position: absolute; right: 70px; top: 96px; width: 400px; filter: drop-shadow(0 26px 30px rgba(0,0,0,0.55)); }
+.glow { position: absolute; right: -40px; top: 0; width: 640px; height: 640px; background: radial-gradient(circle, rgba(252,175,23,0.42) 0%, rgba(252,175,23,0.12) 38%, rgba(252,175,23,0) 66%); }
+</style>
+<body>
+<svg class="snow" viewBox="0 0 1200 630"><g fill="#fff">
+<circle cx="60" cy="420" r="3" opacity=".5"/><circle cx="210" cy="560" r="4" opacity=".35"/><circle cx="420" cy="70" r="3" opacity=".45"/><circle cx="560" cy="590" r="3" opacity=".4"/><circle cx="700" cy="60" r="4" opacity=".4"/><circle cx="760" cy="330" r="2.5" opacity=".5"/><circle cx="1130" cy="70" r="4" opacity=".45"/><circle cx="1160" cy="420" r="3" opacity=".5"/><circle cx="820" cy="560" r="3" opacity=".4"/><circle cx="1010" cy="40" r="2.5" opacity=".5"/><circle cx="330" cy="610" r="2.5" opacity=".45"/><circle cx="640" cy="200" r="2" opacity=".4"/><circle cx="30" cy="250" r="2.5" opacity=".4"/><circle cx="930" cy="600" r="2.5" opacity=".45"/></g></svg>
+<div class="glow"></div>
+<img class="logo" src="../../public/icons/window-hero-logo-white.png" alt="">
+<div class="txt">
+  <div class="em">This holiday, give them</div>
+  <div class="big">A clean home,<b>all year</b></div>
+  <div class="pill">10% off <span>Hero Club plans through Dec 31</span></div>
+</div>
+<svg class="gift" viewBox="0 0 400 440">
+  <defs>
+    <linearGradient id="bx" x1="0" x2="1"><stop offset="0" stop-color="#003a66"/><stop offset=".5" stop-color="#0a6aa6"/><stop offset="1" stop-color="#003a66"/></linearGradient>
+    <linearGradient id="ld" x1="0" x2="1"><stop offset="0" stop-color="#00467a"/><stop offset=".5" stop-color="#1279ba"/><stop offset="1" stop-color="#00467a"/></linearGradient>
+    <linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#e59400"/><stop offset=".5" stop-color="#ffd15c"/><stop offset="1" stop-color="#e59400"/></linearGradient>
+  </defs>
+  <rect x="46" y="196" width="308" height="226" rx="18" fill="url(#bx)"/>
+  <rect x="46" y="196" width="308" height="22" fill="#00111d" opacity=".28"/>
+  <rect x="172" y="196" width="56" height="226" fill="url(#rb)"/>
+  <rect x="24" y="132" width="352" height="74" rx="14" fill="url(#ld)"/>
+  <rect x="172" y="132" width="56" height="74" fill="url(#rb)"/>
+  <path d="M200 132 C150 20 40 40 70 104 C90 144 160 138 200 132Z" fill="#fcaf17"/>
+  <path d="M200 132 C250 20 360 40 330 104 C310 144 240 138 200 132Z" fill="#fcaf17"/>
+  <path d="M200 132 C165 62 100 62 106 98 C112 126 168 130 200 132Z" fill="#c97f00"/>
+  <path d="M200 132 C235 62 300 62 294 98 C288 126 232 130 200 132Z" fill="#c97f00"/>
+  <rect x="176" y="104" width="48" height="40" rx="11" fill="#ffd15c"/>
+</svg>
+</body>
