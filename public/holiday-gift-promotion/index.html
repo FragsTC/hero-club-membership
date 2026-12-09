@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Holiday Gift Promotion</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,700;1,500&family=Noto+Sans:wght@400;700&display=swap">
+<style>
+html { color-scheme: light; } body { margin: 0; } img { max-width: 100%; }
+/* Layout: one reading column on a pale blue-gray ground, navy masthead, and a wider email viewer at the end. */
+:root {
+  --bg: #eef2f7; --surface: #ffffff; --ink: #003b64; --text: #33414f; --muted: #5b6875;
+  --line: #d3dce7; --accent: #fcaf17; --on-accent: #003b64; --link: #0075aa; --band: #003b64; --on-band: #ffffff; --tint: #e3ecf5;
+  --display: Barlow, Tahoma, Verdana, sans-serif; --body: 'Noto Sans', Tahoma, Verdana, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #00213a; --surface: #002e4e; --ink: #ffffff; --text: #dbe5ef; --muted: #a9b9c9;
+  --line: #1c4c70; --accent: #fcaf17; --on-accent: #003b64; --link: #6cc6f0; --band: #001a2e; --on-band: #ffffff; --tint: #063a60; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #00213a; --surface: #002e4e; --ink: #ffffff; --text: #dbe5ef; --muted: #a9b9c9;
+  --line: #1c4c70; --accent: #fcaf17; --on-accent: #003b64; --link: #6cc6f0; --band: #001a2e; --on-band: #ffffff; --tint: #063a60; color-scheme: dark }
+
+body { background: var(--bg); color: var(--text); font: 16px/1.6 var(--body); }
+.wrap { max-width: 800px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header.top { background: var(--band); color: var(--on-band); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 36px); padding-bottom: 34px; border-bottom: 4px solid var(--accent); }
+header.top p.kick { font: italic 500 1.15rem/1.3 var(--display); color: var(--accent); margin: 0 0 4px; }
+h1 { font: 700 clamp(1.9rem, 5.4vw, 2.7rem)/1.08 var(--display); text-transform: uppercase; margin: 0 0 12px; text-wrap: balance; }
+header.top p.sum { margin: 0; max-width: 60ch; font-size: 1.05rem; }
+main { padding-block: 28px 56px; display: flex; flex-direction: column; gap: 22px; }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 22px clamp(16px, 4vw, 28px) 24px; min-width: 0; }
+h2 { font: 700 1.45rem/1.2 var(--display); color: var(--ink); margin: 0 0 10px; text-wrap: balance; }
+h3 { font: 700 1.05rem/1.3 var(--display); color: var(--ink); margin: 18px 0 6px; }
+p { margin: 0 0 10px; max-width: 68ch; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0; padding-left: 1.25rem; max-width: 68ch; }
+li { margin: 0 0 6px; }
+strong { color: var(--ink); }
+a { color: var(--link); }
+.scroll { overflow-x: auto; margin-top: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 700 .8rem/1.3 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.num, th.num { text-align: right; padding-right: 0; padding-left: 12px; white-space: nowrap; }
+td:first-child strong { white-space: nowrap; }
+td .was { color: var(--muted); text-decoration: line-through; margin-right: 6px; }
+.dates { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 8px; }
+.dates div { background: var(--tint); border-radius: 8px; padding: 12px 14px; }
+.dates b { display: block; font: 700 1.2rem/1.2 var(--display); color: var(--ink); }
+.dates span { font-size: .92rem; }
+.fine { color: var(--muted); font-size: .9rem; }
+
+/* email viewer */
+.viewer { max-width: 800px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+.tabs button, .size button { font: 700 .95rem/1.2 var(--display); color: var(--ink); background: var(--tint); border: 2px solid transparent; border-radius: 8px; padding: 9px 14px; cursor: pointer; text-align: left; }
+.tabs button small { display: block; font: 400 .78rem/1.3 var(--body); color: var(--muted); }
+.tabs button[aria-selected="true"], .size button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.tabs button[aria-selected="true"] small { color: var(--on-accent); }
+.tabs button:focus-visible, .size button:focus-visible, a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 14px; font-size: .95rem; }
+.meta dt { font: 700 .8rem/1.9 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.meta dd { margin: 0; min-width: 0; }
+.size { display: flex; gap: 8px; align-items: center; margin: 0 0 12px; font-size: .9rem; color: var(--muted); }
+.size button { padding: 6px 12px; font-size: .85rem; }
+.stage { background: var(--tint); border-radius: 10px; padding: 14px 0; display: flex; justify-content: center; }
+.stage iframe { width: 640px; max-width: 100%; height: 900px; border: 0; background: #ffffff; border-radius: 4px; display: block; }
+.stage.phone iframe { width: 390px; }
+.copyrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0 10px; }
+.copy { font: 700 1rem/1.2 var(--display); color: var(--on-accent); background: var(--accent); border: 0; border-radius: 8px; padding: 11px 18px; cursor: pointer; }
+.copy:focus-visible, textarea:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+textarea { display: block; width: 100%; box-sizing: border-box; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; resize: vertical; white-space: pre; overflow: auto; }
+</style>
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <p class="kick">Window Hero RDU, December 2026</p>
+  <h1>Holiday Gift Promotion</h1>
+  <p class="sum">Four emails to our existing customers offering 10% off a Hero Club plan, as a gift or for their own home, when they order by December 31. Every email sends them to one page to order.</p>
+</div></header>
+
+<main class="wrap">
+
+<section>
+  <h2>The offer</h2>
+  <ul>
+    <li><strong>10% off any Hero Club plan</strong> (Bronze, Silver or Gold) when it is ordered by Thursday, December 31, 2026.</li>
+    <li><strong>One payment covers the whole year.</strong> The plan is prepaid and non-refundable, and there is no deadline to start it.</li>
+    <li><strong>For someone else or for themselves.</strong> The customer can give the plan as a gift or order it for their own home.</li>
+    <li><strong>Homes over 3,500 sq ft</strong> order the same way and we call them with a price.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Who gets it, and where it sends them</h2>
+  <p><strong>Audience:</strong> our existing Window Hero RDU customers.</p>
+  <p><strong>Channel:</strong> four emails sent as campaigns from ServiceMinder.</p>
+  <p><strong>Where they order:</strong> every email links to one page, <a href="https://heroclub-membership.netlify.app/gift.html">heroclub-membership.netlify.app/gift.html</a>. Each email links to it three times: the banner at the top, a yellow button in the opening box, and a red button under the prices. Ordering takes about three minutes.</p>
+  <p class="fine">Texting the same link shows a large holiday preview card with the offer, so it can also be shared by text.</p>
+</section>
+
+<section>
+  <h2>Email schedule</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Send</th><th>Subject line</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Fri, Dec 11</strong></td><td>Give them a clean home, all year: 10% off</td><td>Introduces the offer and why a plan makes a good gift.</td></tr>
+      <tr><td><strong>Wed, Dec 16</strong></td><td>The gift that shows up all year</td><td>Who it suits, how ordering works, and the deadline for a certificate before Christmas.</td></tr>
+      <tr><td><strong>Mon, Dec 21</strong></td><td>A last-minute gift that needs no shipping</td><td>For late shoppers: nothing to ship or wrap, with the Christmas deadline one day away.</td></tr>
+      <tr><td><strong>Mon, Dec 28</strong></td><td>Forgot someone? There’s still time</td><td>After the holidays: for someone they missed, someone they are seeing soon, or their own home. Three days left on the offer.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Key dates</h3>
+  <div class="dates">
+    <div><b>Tue, Dec 22</b><span>Last day to order for a certificate in hand before Christmas.</span></div>
+    <div><b>Wed, Dec 23</b><span>That invoice has to be paid by this day.</span></div>
+    <div><b>Thu, Dec 31</b><span>The 10% offer ends.</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Prices</h2>
+  <p>The regular price for a year is crossed out, followed by the holiday price.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Plan</th><th>Visits a year</th><th class="num">Home up to 2,500 sq ft</th><th class="num">Home 2,501 to 3,500 sq ft</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Bronze</strong></td><td>2</td><td class="num"><span class="was">$815</span><strong>$733.50</strong></td><td class="num"><span class="was">$1,000</span><strong>$900</strong></td></tr>
+      <tr><td><strong>Silver</strong></td><td>3</td><td class="num"><span class="was">$1,240</span><strong>$1,116</strong></td><td class="num"><span class="was">$1,650</span><strong>$1,485</strong></td></tr>
+      <tr><td><strong>Gold</strong></td><td>4</td><td class="num"><span class="was">$2,130</span><strong>$1,917</strong></td><td class="num"><span class="was">$2,900</span><strong>$2,610</strong></td></tr>
+    </tbody>
+  </table></div>
+  <h3>What each plan includes</h3>
+  <ul>
+    <li><strong>Bronze:</strong> 2 gutter cleanings, 1 exterior window cleaning, 1 house washing, first-in-line scheduling, 5% off add-ons.</li>
+    <li><strong>Silver:</strong> 3 gutter cleanings, 2 exterior and 1 interior window cleaning, 1 house washing, free gutter inspection, free screen detailing, a $100 gift certificate to give a friend or family member, first-in-line scheduling, 10% off add-ons.</li>
+    <li><strong>Gold:</strong> 4 gutter cleanings, 4 exterior and 2 interior window cleanings, 2 house washings, free gutter inspection, free screen detailing, a $100 gift certificate to give a friend or family member, first-in-line scheduling, 15% off add-ons.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What happens after they click</h2>
+  <ol>
+    <li><strong>They order on the page.</strong> They pick a plan, say whose home it is for, and choose the day the gift should be delivered.</li>
+    <li><strong>We email an invoice</strong> within one business day, at the price for the home’s verified square footage.</li>
+    <li><strong>They pay, and we email the gift certificate</strong> within one business day of payment.</li>
+    <li><strong>The gift is given.</strong> They hand over the certificate themselves, or we email it to the recipient on the day they chose.</li>
+    <li><strong>We welcome the recipient</strong> and book their first visit.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>For your review</h2>
+  <ul>
+    <li><strong>Brand check.</strong> The emails use the brand colors and the Barlow and Noto Sans typefaces from the Window Hero Brand Manual, with Tahoma as the backup.</li>
+    <li><strong>No sales target yet.</strong> We have not set a goal for plans sold, and results will be counted from orders received.</li>
+    <li><strong>Email only.</strong> No social posts, texts or mailers are planned alongside the emails.</li>
+  </ul>
+</section>
+
+<section class="viewer">
+  <h2>The four emails</h2>
+  <p>Pick an email to see it as the customer will, then copy its HTML to paste into ServiceMinder. The codes in curly brackets, such as {contact.first_name}, are filled in by ServiceMinder when it sends.</p>
+  <div class="tabs" role="tablist" aria-label="Campaign emails">
+    <button type="button" role="tab" id="tab-1" data-n="1" aria-selected="true">Email 1<small>Fri, Dec 11</small></button>
+    <button type="button" role="tab" id="tab-2" data-n="2" aria-selected="false">Email 2<small>Wed, Dec 16</small></button>
+    <button type="button" role="tab" id="tab-3" data-n="3" aria-selected="false">Email 3<small>Mon, Dec 21</small></button>
+    <button type="button" role="tab" id="tab-4" data-n="4" aria-selected="false">Email 4<small>Mon, Dec 28</small></button>
+  </div>
+  <dl class="meta">
+    <dt>Subject</dt><dd id="m-subject"></dd>
+    <dt>Preview line</dt><dd id="m-pre"></dd>
+  </dl>
+  <div class="size">Show at
+    <button type="button" id="size-desktop" aria-pressed="true">Computer width</button>
+    <button type="button" id="size-phone" aria-pressed="false">Phone width</button>
+  </div>
+  <div class="stage" id="stage"><iframe id="frame" title="Email 1 preview" src="emails/campaign-1.html"></iframe></div>
+
+  <h3 id="code-h">HTML for ServiceMinder</h3>
+  <p>This is the full HTML for the email selected above. Copy all of it and paste it into the ServiceMinder template.</p>
+  <div class="copyrow"><button type="button" id="copy" class="copy">Copy HTML</button><span id="copied" role="status" class="fine"></span></div>
+  <textarea id="code" readonly spellcheck="false" aria-labelledby="code-h" rows="12"></textarea>
+</section>
+
+</main>
+
+<script>
+(function () {
+  var INFO = {
+    1: ["Give them a clean home, all year: 10% off", "Save 10% when you give a Hero Club plan: a year of home care, scheduled for them."],
+    2: ["The gift that shows up all year", "Save 10% on a year of home care from Window Hero. Order by December 22 for a certificate before Christmas."],
+    3: ["A last-minute gift that needs no shipping", "Save 10% on a year of home care. No shipping and no wrapping."],
+    4: ["Forgot someone? There’s still time", "Order a Hero Club plan today and save 10% through December 31. No shipping and no wrapping."]
+  };
+  var frame = document.getElementById('frame'), stage = document.getElementById('stage');
+  var tabs = [].slice.call(document.querySelectorAll('.tabs button'));
+  function fit() {
+    try { var d = frame.contentDocument; if (d && d.body) frame.style.height = Math.max(600, d.documentElement.scrollHeight) + 'px'; } catch (e) {}
+  }
+  frame.addEventListener('load', function () { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); });
+  var code = document.getElementById('code'), copied = document.getElementById('copied'), cache = {}, current = 1;
+  function loadCode(n) {
+    current = n; copied.textContent = '';
+    if (cache[n]) { code.value = cache[n]; return; }
+    code.value = 'Loading the HTML for email ' + n + '\u2026';
+    fetch('html/campaign-' + n + '.txt').then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { cache[n] = t; if (current === n) code.value = t; })
+      .catch(function () { if (current === n) code.value = 'The HTML for email ' + n + ' could not be loaded. Reload the page to try again.'; });
+  }
+  document.getElementById('copy').addEventListener('click', function () {
+    if (!cache[current]) { copied.textContent = 'Still loading. Try again in a moment.'; return; }
+    function fallback() { code.focus(); code.select(); copied.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.'; }
+    try {
+      navigator.clipboard.writeText(cache[current]).then(function () { copied.textContent = 'Copied the HTML for email ' + current + '.'; }, fallback);
+    } catch (e) { fallback(); }
+  });
+  function show(n) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.n === String(n))); });
+    document.getElementById('m-subject').textContent = INFO[n][0];
+    document.getElementById('m-pre').textContent = INFO[n][1];
+    frame.title = 'Email ' + n + ' preview';
+    if (frame.getAttribute('src') !== 'emails/campaign-' + n + '.html') frame.setAttribute('src', 'emails/campaign-' + n + '.html');
+    loadCode(n);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(Number(t.dataset.n)); }); });
+  function size(phone) {
+    stage.classList.toggle('phone', phone);
+    document.getElementById('size-phone').setAttribute('aria-pressed', String(phone));
+    document.getElementById('size-desktop').setAttribute('aria-pressed', String(!phone));
+    setTimeout(fit, 60);
+  }
+  document.getElementById('size-phone').addEventListener('click', function () { size(true); });
+  document.getElementById('size-desktop').addEventListener('click', function () { size(false); });
+  show(1);
+  if (frame.contentDocument && frame.contentDocument.readyState === 'complete') fit();
+})();
+</script>
+</body>
+</html>
