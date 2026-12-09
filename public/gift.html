@@ -48,8 +48,8 @@
   .lights.pine.strand { margin: 0 -18px -40px; }
   .lights.wreath { inset: 0; height: auto; }
   .merry.wreathed { position: relative; display: grid; place-items: center; width: min(100%, 330px); aspect-ratio: 1; margin: 0 auto; padding: 0; }
-  .merry.wreathed p { position: relative; z-index: 2; max-width: 176px; font-size: 1.5rem; color: #fff3da; text-shadow: 0 1px 0 #3b200b, 0 2px 5px rgba(40,20,6,0.75); }
-  .merry.wreathed p span { color: #ffeccb; font-weight: 600; margin-top: 6px; font-size: 0.875rem; line-height: 1.35; text-wrap: balance; }
+  .merry.wreathed p { position: relative; z-index: 2; max-width: 176px; font-size: 1.5rem; color: #fff; text-shadow: 0 4px 5px rgba(0,10,20,0.55), 0 0 14px rgba(190,225,255,0.35); }
+  .merry.wreathed p span { color: #eaf4ff; font-weight: 600; margin-top: 6px; font-size: 0.875rem; line-height: 1.35; text-wrap: balance; }
   .lights i::before { content: ''; position: absolute; left: -3px; top: var(--y); width: 6px; height: 5px; border-radius: 1.5px; background: #0c3b26; }
   .lights i::after { content: ''; position: absolute; left: -6px; top: calc(var(--y) + 4px); width: 12px; height: 16px; border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%; background: radial-gradient(circle at 38% 30%, #fff 0, var(--c) 42%); box-shadow: 0 0 12px 3px var(--c), 0 0 26px 8px color-mix(in srgb, var(--c) 45%, transparent); }
   .holiday .hero-in { padding-top: 32px; } .holiday .logo { margin-left: -9px; }
@@ -884,18 +884,26 @@ function celebrate() {
       } else {
         var len = wreath ? 6.2832 * RW : (W - PAD * 2) * (1 + 2.2 * (S / W) * (S / W)), rs = wreath ? 0.85 : 1;
         if (wreath) {
-          // a round slice of wood fills the ring, its edge tucked under the greenery, so the sign-off is part of the wreath
-          var wr = RW - 2, wg = x.createRadialGradient(W / 2 - wr * 0.25, W / 2 - wr * 0.3, wr * 0.05, W / 2, W / 2, wr);
-          wg.addColorStop(0, '#c08a52'); wg.addColorStop(0.55, '#a06c3a'); wg.addColorStop(0.86, '#7d4f27'); wg.addColorStop(1, '#4a2c14');
-          x.fillStyle = wg; x.beginPath(); x.arc(W / 2, W / 2, wr, 0, 6.2832); x.fill();
-          x.save(); x.beginPath(); x.arc(W / 2, W / 2, wr, 0, 6.2832); x.clip(); x.lineWidth = 1;
-          for (var g = 5; g < wr; g += 4.5 + (g % 3)) {
-            x.strokeStyle = 'rgba(62,34,12,' + (0.16 + (g % 4) * 0.05) + ')'; x.beginPath();
-            for (var ga = 0; ga <= 64; ga++) { var th = ga / 64 * 6.2832, gr = g * (1 + 0.035 * Math.sin(th * 3 + g * 0.4) + 0.02 * Math.sin(th * 7 + g)), gx = W / 2 - 5 + gr * 1.04 * Math.cos(th), gy = W / 2 + 3 + gr * 0.96 * Math.sin(th); if (ga) x.lineTo(gx, gy); else x.moveTo(gx, gy); }
-            x.stroke();
-          }
-          x.strokeStyle = 'rgba(40,20,6,0.5)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(W / 2 - 5, W / 2 + 3); x.lineTo(W / 2 + wr * 0.55, W / 2 - wr * 0.75); x.stroke();
+          // a round clear acrylic sign fills the ring, its edge tucked under the greenery and held by four standoffs
+          var wr = RW - 2, cx = W / 2, cy = W / 2, wg = x.createLinearGradient(cx - wr, cy - wr, cx + wr, cy + wr);
+          wg.addColorStop(0, 'rgba(214,236,255,0.26)'); wg.addColorStop(0.45, 'rgba(140,190,230,0.09)'); wg.addColorStop(1, 'rgba(200,228,255,0.18)');
+          x.fillStyle = wg; x.beginPath(); x.arc(cx, cy, wr, 0, 6.2832); x.fill();
+          x.save(); x.beginPath(); x.arc(cx, cy, wr, 0, 6.2832); x.clip();
+          // gloss: two soft diagonal bands of reflected light
+          x.translate(cx, cy); x.rotate(-0.62);
+          x.fillStyle = 'rgba(255,255,255,0.10)'; x.fillRect(-wr * 1.2, -wr * 0.62, wr * 2.4, wr * 0.3);
+          x.fillStyle = 'rgba(255,255,255,0.06)'; x.fillRect(-wr * 1.2, -wr * 0.22, wr * 2.4, wr * 0.09);
           x.restore();
+          // the polished edge catches the light, brightest at the top left
+          x.lineWidth = 1.5; x.strokeStyle = 'rgba(210,235,255,0.28)'; x.beginPath(); x.arc(cx, cy, wr - 23, 0, 6.2832); x.stroke();
+          x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,0.75)'; x.beginPath(); x.arc(cx, cy, wr - 23, 3.5, 4.5); x.stroke();
+          x.strokeStyle = 'rgba(255,255,255,0.4)'; x.beginPath(); x.arc(cx, cy, wr - 23, 0.5, 1.1); x.stroke();
+          [0.785, 2.356, 3.927, 5.498].forEach(function(an) {
+            var sx = cx + Math.cos(an) * (wr - 36), sy = cy + Math.sin(an) * (wr - 36), sg = x.createRadialGradient(sx - 1.4, sy - 1.6, 0.4, sx, sy, 5);
+            x.fillStyle = 'rgba(0,10,20,0.45)'; x.beginPath(); x.arc(sx + 0.8, sy + 1.8, 5, 0, 6.2832); x.fill();
+            sg.addColorStop(0, '#ffffff'); sg.addColorStop(0.45, '#c9d3dc'); sg.addColorStop(1, '#6f7c88');
+            x.fillStyle = sg; x.beginPath(); x.arc(sx, sy, 4.6, 0, 6.2832); x.fill();
+          });
         }
         curve(18, '#041a0f'); curve(9, '#2b2114');
         // sprigs: a twig leaving the rope, with needles raked forward along both sides of it
