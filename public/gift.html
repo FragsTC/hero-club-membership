@@ -104,7 +104,9 @@
   .offer .big { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 1.2rem; line-height: 1.2; color: var(--white); }
   .offer-pct { font-family: var(--font-display); font-weight: 700; font-size: 3.6rem; line-height: 0.95; letter-spacing: -1px; text-transform: uppercase; color: var(--perfect-day-yellow); text-shadow: 0 2px 14px rgba(0,17,29,0.5); }
   .offer-what { margin-top: 4px; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.05; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); }
-  .offer-card p:last-child { margin-top: 8px; max-width: 26em; font-size: 0.9375rem; line-height: 1.4; color: var(--white); }
+  .offer-ends { margin-top: 8px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(252,175,23,0.7); font-family: var(--font-display); font-weight: 600; font-size: 0.8125rem; line-height: 1.2; letter-spacing: 1.2px; text-transform: uppercase; color: var(--perfect-day-yellow); }
+  .offer-card .offer-go { width: auto; min-height: 50px; margin-top: 14px; padding: 10px 30px; font-size: 1.0625rem; text-decoration: none; }
+  .offer-card p { margin-top: 8px; max-width: 26em; font-size: 0.9375rem; line-height: 1.4; color: var(--white); }
   @media (min-width: 560px) { .offer-pct { font-size: 4.2rem; } }
 
   /* ── HOLIDAY: snow over the photo, things arriving as you scroll. All of it is off under reduced motion. ── */
@@ -426,7 +428,9 @@
       <span class="big">Let us make the holidays easier</span>
       <span class="offer-pct">10% off</span>
       <span class="offer-what">Hero Club plans</span>
+      <span class="offer-ends">Through December 31</span>
       <p>As a Window Hero customer, you have exclusive access to our Hero Club plans at a discounted rate! Buy one for a family member or friend, or buy one for yourself. After all, you can’t forget about yourself during the holidays, either!</p>
+      <a class="btn offer-go" href="#giftForm" id="offerGo">Choose a plan</a>
     </div></div>
   </div>
   <section class="how reveal" id="how" aria-labelledby="hHow" aria-roledescription="carousel">
@@ -801,6 +805,11 @@ function send() {
 
 function setSending(on) { sending = on; $('btnSend').disabled = on; $('btnSend').textContent = on ? 'Sending…' : (isSelf() ? 'Send my order' : 'Send my gift order'); }
 
+$('offerGo').addEventListener('click', function(e) {
+  e.preventDefault();
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  form.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+});
 // Enter in a field moves to the next field; on the last one it goes on to the next step.
 form.addEventListener('keydown', function(e) {
   var t = e.target;
