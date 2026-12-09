@@ -1079,7 +1079,7 @@ def hero_club_gift_campaign_1():
                 "We schedule every visit for them, all year.",
                 "It arrives as a certificate you can print or email."])
     b += gift_plans()
-    b += closing("Thank you for being a {organization.name} customer. We&rsquo;d be glad to look after someone you care about. Happy holidays!")
+    b += closing("Thank you for trusting {organization.name} with your home. It would mean the world to us to care for the home of someone you love, too. From our family to yours, happy holidays!")
     return page("Give them a clean home, all year: 10% off",
                 "Save 10% when you give a Hero Club plan: a year of home care, scheduled for them.",
                 b, holiday_lights() + footer("Questions about giving a Hero Club plan? We&rsquo;re here to help."), top=holiday_banner(GIFT_URL), head=False)
