@@ -4,3 +4,16 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Personal quote pages: /q/<code> is the signup page, which loads that quote
+# from the Hero Hub. Kept out of search engines.
+[[redirects]]
+  from = "/q/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/q/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"

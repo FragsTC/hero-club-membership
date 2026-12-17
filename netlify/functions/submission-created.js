@@ -58,8 +58,14 @@ function buildLeadItem(d, now) {
   ];
   const notes = String(d.notes == null ? '' : d.notes).trim().slice(0, 600);
   if (notes) lines.push('Customer notes: ' + notes.replace(/\s*\n\s*/g, ' / '));
+  // Sent from a personal quote page (/q/<code>) that Tim made in Hero HQ.
+  const quote = /^[A-Z0-9]{10}$/i.test(clean(d.quote)) ? clean(d.quote).toUpperCase() : '';
+  if (quote) {
+    lines[0] = 'HERO CLUB SIGNUP FROM A PERSONAL QUOTE PAGE. Call to confirm the plan, then send the membership proposal at the quoted price.';
+    lines.push('Personal quote: ' + quote + ' (Hero HQ > Hero Club > Sent Pages)');
+  }
   return {
-    title: (plan || name ? 'Hero Club: ' + joined([plan, name || 'name not given'], ', ') : 'Hero Club request').slice(0, MAX_TITLE),
+    title: ((plan || name ? 'Hero Club: ' + joined([plan, name || 'name not given'], ', ') : 'Hero Club request') + (quote ? ' (personal quote)' : '')).slice(0, MAX_TITLE),
     contact: joined([name, cut(d.phone, 30), cut(d.email, 120)], ', ').slice(0, MAX_CONTACT),
     details: lines.join('\n').slice(0, MAX_DETAILS),
     due: nextBusinessDay(now),

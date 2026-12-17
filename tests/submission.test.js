@@ -135,3 +135,12 @@ test('without the key the handler does nothing and says so', () => withEnv(null,
   assert.deepStrictEqual(await fn.handler(event('hero-club-lead', SIGNUP)), { statusCode: 200, body: 'no key' });
   assert.strictEqual(called, 0);
 }));
+
+test('a signup from a personal quote page says so', () => {
+  const it = fn.buildLeadItem({ ...SIGNUP, tier: 'Gold (4 visits/year)', quote: 'k7x2q9mnpr' }, TUESDAY);
+  assert.strictEqual(it.title, 'Hero Club: Gold, Pat Example (personal quote)');
+  const lines = it.details.split('\n');
+  assert.match(lines[0], /^HERO CLUB SIGNUP FROM A PERSONAL QUOTE PAGE\./);
+  assert.ok(lines.includes('Personal quote: K7X2Q9MNPR (Hero HQ > Hero Club > Sent Pages)'));
+  assert.strictEqual(fn.buildLeadItem({ ...SIGNUP, quote: 'bad code!' }, TUESDAY).title, 'Hero Club: Silver, Pat Example');
+});
