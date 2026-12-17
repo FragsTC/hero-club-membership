@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Hero Club</title>
 <meta name="description" content="A spotless home, without lifting a finger. One membership: we handle the scheduling, the work and the reminders.">
@@ -135,6 +136,9 @@
   .steps { grid-column: 3; justify-self: end; display: flex; gap: 5px; list-style: none; }
   .steps li { width: 14px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.22); transition: background-color 0.3s, width 0.3s var(--ease-out); }
   .steps li.on { background: var(--white); width: 22px; box-shadow: 0 0 10px rgba(255,255,255,0.6); }
+  /* personal quote pages: no home size step, so no size chip and three steps */
+  .quote-mode .size-chip, .quote-mode .steps li:first-child, .quote-mode .landing-hook { display: none; }
+  .quote-note { margin: 14px auto 4px; max-width: 34em; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,0.08); color: var(--white); font-style: italic; }
 
   /* ── SCREENS ── */
   .screen { padding-top: 18px; outline: none; }
@@ -793,6 +797,7 @@
       <img class="landing-logo" id="landingLogo" alt="Hero Club">
       <h1 class="screen-title" id="t-landing" tabindex="-1"><em>It's time to be the</em> Hero of your home</h1>
       <p class="landing-hook">A spotless home. Without lifting a finger.</p>
+      <p class="quote-note" id="quoteNote" hidden></p>
       <p class="screen-sub">One membership. We handle the scheduling, the work and the reminders.</p>
     </section>
 
@@ -867,6 +872,7 @@
         <input type="hidden" name="home-size" id="fieldHomeSize">
         <input type="hidden" name="price" id="fieldPrice">
         <input type="hidden" name="addons" id="fieldAddons">
+        <input type="hidden" name="quote" id="fieldQuote">
         <p class="visually-hidden"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
         <p class="form-note">All fields are required unless marked optional.</p>
@@ -1137,6 +1143,21 @@ var LAST = SCREENS.length - 1;
 
 // Homes over 3,500 sq ft have no published price: they get a custom plan.
 function isCustom() { return state.size === 'l'; }
+
+/* ── personal quote pages (/q/<code>) ──
+   Tim makes a quote in Hero HQ; it is saved in the Hero Hub with a random code
+   and this same page loads it, shows that customer's own prices and skips the
+   home size step. Nothing about the customer is stored in this repository.
+   QUOTE is null on the normal signup page. */
+var QUOTE_CODE = (window.location.pathname.match(/^\/q\/([A-Za-z0-9]{10})\/?$/) || [])[1] || null;
+var QUOTE = null, QUOTE_STATE = QUOTE_CODE ? 'loading' : 'none';
+var HUB = 'https://nppnaqupnfxxfbnihcoy.supabase.co/rest/v1/rpc/';
+var HUB_KEY = 'sb_publishable_peAHpAh9Hcb-6A6jwkc9zQ_tgk7gVAL';
+function hubCall(fn, args) {
+  return fetch(HUB + fn, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: HUB_KEY }, body: JSON.stringify(args) })
+    .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+}
+function money(n) { return '$' + Number(n).toLocaleString('en-US'); }
 function price() { return TIERS[state.tier].price[state.size] || null; }
 function priceText() { var p = price(); return p ? '$' + p[0] + '/month after $' + p[1] + ' down payment' : 'Custom plan, to be quoted'; }
 
@@ -1256,7 +1277,8 @@ function renderPlan(direction) {
     if (p) {
       roll(c, p[0]);
       c.deposit.textContent = 'after $' + p[1] + ' down payment';
-      c.terms.textContent = 'Prices for homes ' + HOME_SIZES[state.size] + '. 12-month agreement.';
+      c.terms.textContent = QUOTE ? money(QUOTE.plans[id].annual) + ' for the year. Priced for your home. 12-month agreement.'
+                                  : 'Prices for homes ' + HOME_SIZES[state.size] + '. 12-month agreement.';
     } else if (isCustom()) {
       c.shown = null;
       c.amount.textContent = 'Custom plan';
@@ -1733,6 +1755,12 @@ function renderSummary() {
   $('fieldHomeSize').value = HOME_SIZES[state.size];
   $('fieldPrice').value = priceText();
   $('fieldAddons').value = state.addons.join(', ');
+  $('fieldQuote').value = QUOTE ? QUOTE.code : '';
+  if (QUOTE) {
+    $('sumLine').textContent = t.visits + ' visits per year · after $' + p[1] + ' down payment · ' + money(QUOTE.plans[state.tier].annual) + ' for the year';
+    $('fieldHomeSize').value = 'Personal quote (' + QUOTE.size + ' home)';
+    $('fieldPrice').value = priceText() + ' (' + money(QUOTE.plans[state.tier].annual) + '/year)';
+  }
 }
 
 /* ── navigation ── */
@@ -1741,7 +1769,9 @@ function updateDock() {
   $('btnNextArrow').style.display = (state.step === LAST || state.sent) ? 'none' : '';
   $('btnNext').disabled = state.sending;
   if (state.sent) { label.textContent = 'Done'; return; }
-  if (state.step === 0) label.textContent = 'See the plans';
+  if (state.step === 0 && QUOTE_STATE === 'loading') label.textContent = 'Loading your plans…';
+  else if (state.step === 0 && QUOTE_STATE === 'gone') label.textContent = 'See our standard plans';
+  else if (state.step === 0) label.textContent = QUOTE ? 'See my plans' : 'See the plans';
   else if (state.step === 1) label.textContent = state.size ? 'See my prices' : 'Choose your home size';
   else if (state.step === 2) label.textContent = 'Continue with ' + TIERS[state.tier].name;
   else if (state.step === 3) label.textContent = n === 0 ? 'Continue without add-ons' : 'Continue with ' + n + (n === 1 ? ' add-on' : ' add-ons');
@@ -1766,7 +1796,7 @@ function show(step, direction) {
   $('btnBack').hidden = step === 0;
   each($('steps').children, function(li, n) { li.classList.toggle('on', n === step - 1); });
   $('steps').style.visibility = step === 0 ? 'hidden' : '';
-  $('stepText').textContent = step === 0 ? '' : 'Step ' + step + ' of 4';
+  $('stepText').textContent = step === 0 ? '' : QUOTE ? 'Step ' + (step - 1) + ' of 3' : 'Step ' + step + ' of 4';
   updateDock();
   wakeHouse();
   window.scrollTo(0, 0);
@@ -1792,6 +1822,9 @@ $('btnEditTier').addEventListener('click', function() { history.go(-2); });
 $('btnEditAddons').addEventListener('click', function() { history.back(); });
 $('btnNext').addEventListener('click', function() {
   if (state.sent) { startOver(); return; }
+  if (state.step === 0 && QUOTE_STATE === 'loading') return;
+  if (state.step === 0 && QUOTE_STATE === 'gone') { window.location.href = '/'; return; }
+  if (state.step === 0 && QUOTE) { go(2); return; }
   if (state.step === 1) {
     if (!state.size) {
       $('sizeError').hidden = false;
@@ -1869,7 +1902,7 @@ function postLead() {
   var data = new URLSearchParams(new FormData(form)).toString();
   var ctrl = ('AbortController' in window) ? new AbortController() : null;
   var timer = setTimeout(function() { if (ctrl) ctrl.abort(); }, SEND_TIMEOUT_MS);
-  return fetch(window.location.pathname, {
+  return fetch(QUOTE ? '/' : window.location.pathname, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: data,
@@ -1898,6 +1931,7 @@ function submitLead() {
   setSending(true);
   postLead().then(function() {
     setSending(false);
+    if (QUOTE) hubCall('hero_club_quote_mark_submitted', { p_code: QUOTE.code, p_plan: TIERS[state.tier].name }).catch(function() {});
     showSent();
   }, function() {
     setSending(false);
@@ -1972,8 +2006,9 @@ function showSent() {
 function startOver() {
   form.reset();
   FIELDS.forEach(function(f) { clearError(f.id); });
-  state = { step: 0, tier: 'silver', size: null, addons: [], sent: false, sending: false };
+  state = { step: 0, tier: 'silver', size: QUOTE ? 'q' : null, addons: [], sent: false, sending: false };
   lastMessage = null;
+  if (QUOTE) fillQuoteForm();
   document.querySelector('input[name="tier-choice"][value="silver"]').checked = true;
   $('segSize').classList.remove('attention'); $('sizeError').hidden = true;
   markSize(false);
@@ -1995,6 +2030,43 @@ buildCards();
 markSize(false);
 renderPlan(0);
 show(0, 0);
+
+function fillQuoteForm() {
+  var q = QUOTE, map = { custName: q.name, custPhone: q.phone, custEmail: q.email, custAddress: q.address, custCity: q.city, custState: q.state, custZip: q.zip };
+  Object.keys(map).forEach(function(id) { if (map[id]) $(id).value = map[id]; });
+}
+function startQuote() {
+  if (!QUOTE_CODE) return;
+  document.body.classList.add('quote-mode');
+  var head = document.createElement('meta'); head.name = 'robots'; head.content = 'noindex, nofollow'; document.head.appendChild(head);
+  $('t-landing').innerHTML = '<em>Loading your</em> Hero Club options';
+  document.querySelector('#screen-landing .screen-sub').textContent = 'One moment.';
+  updateDock();
+  hubCall('hero_club_quote_get', { p_code: QUOTE_CODE }).then(function(q) {
+    if (!q || !q.plans) throw new Error('gone');
+    QUOTE = q; QUOTE_STATE = 'ready';
+    var first = String(q.name || '').trim().split(/\s+/)[0];
+    ORDER.forEach(function(id) { TIERS[id].price.q = [q.plans[id].monthly, q.plans[id].down]; });
+    HOME_SIZES.q = 'Personal quote';
+    state.size = 'q';
+    document.title = (first ? first + "'s " : 'Your ') + 'Hero Club options | Window Hero';
+    var em = document.createElement('em'); em.textContent = (first ? first + ', here are your' : 'Here are your');
+    $('t-landing').textContent = ''; $('t-landing').appendChild(em); $('t-landing').appendChild(document.createTextNode(' Hero Club options'));
+    document.querySelector('#screen-landing .screen-sub').textContent = "Three plans, priced for your home. Pick one and we'll confirm and get you on the schedule.";
+    if (q.note) { $('quoteNote').textContent = q.note; $('quoteNote').hidden = false; }
+    $('t-tier').innerHTML = '<em>Your plans,</em> priced for your home';
+    fillQuoteForm();
+    renderPlan(0); updateDock();
+  }).catch(function(err) {
+    QUOTE_STATE = 'gone';
+    $('t-landing').innerHTML = err && err.message === 'gone' ? '<em>This link is</em> no longer active' : "<em>We couldn't load</em> your plans";
+    document.querySelector('#screen-landing .screen-sub').innerHTML = err && err.message === 'gone'
+      ? 'Personal links stop working after a while. Call or text us at <a href="tel:+19197464485">919-746-4485</a> and we will send a new one.'
+      : 'Check your signal and reload the page, or call or text us at <a href="tel:+19197464485">919-746-4485</a>.';
+    updateDock();
+  });
+}
+startQuote();
 </script>
 
 <script>

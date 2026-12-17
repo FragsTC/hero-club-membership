@@ -50,6 +50,20 @@ Requests used to go to a monday.com board. That step was removed on
 describe tracking columns on that board (Signed on, Renewal date, Referred
 by); those need a home in the Hero Hub.
 
+## Personal quote pages
+
+`/q/<code>` is the signup page showing one customer's own prices. Tim makes
+the quote in Hero HQ (Hero Club page, "Send as a Personal Page" under the
+plan calculator); it is saved in the Hero Hub database (`hub_hc_quotes`) with
+a random 10-character code, and `index.html` loads it with the public RPC
+`hero_club_quote_get`. The home size step is skipped, anything Tim filled in
+is prefilled, and the request goes to `hero-club-lead` with a `quote` field,
+so the board item reads "Hero Club: Silver, Name (personal quote)".
+`netlify.toml` serves `/q/*` from `index.html` and keeps it out of search.
+**Never put customer details in this repository**: it is public. Links stop
+working after 30 days or when turned off in Hero HQ. The database side is in
+FragsTC/Hero-HubV2, `docs/migrations/20261217190000_hero_club_quotes.sql`.
+
 ## Gift memberships
 
 `public/gift.html` takes an order for a prepaid Hero Club year given as a
