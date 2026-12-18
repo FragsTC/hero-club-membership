@@ -1,0 +1,252 @@
+// The gift reveal: an addressed envelope lands, and on a tap it flips over, the wax seal
+// breaks, the flap lifts and the certificate slides out and is presented. Once presented,
+// the certificate tilts toward the pointer.
+(function () {
+  function $(id) { return document.getElementById(id); }
+
+  // Demo gift. The live page will load this from the gift's own link.
+  var q = new URLSearchParams(location.search);
+  var gift = {
+    to: q.get('to') || 'Jamie Carter',
+    from: q.get('from') || 'Alex Carter',
+    plan: q.get('plan') || 'silver',
+    message: q.get('msg') || 'Merry Christmas!'
+  };
+
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var K = reduced ? 0.001 : 1; // every duration is multiplied by this
+  var SPRING = (window.CSS && CSS.supports && CSS.supports('animation-timing-function', 'linear(0, 1)'))
+    ? 'linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1)'
+    : 'cubic-bezier(.34, 1.56, .64, 1)';
+  var SOFT = 'cubic-bezier(.2, .8, .2, 1)';
+
+  var scene = $('scene'), rig = $('rig'), floaty = $('floaty'), hov = $('hov'), env = $('env'), ground = $('ground');
+  var cert = $('cert'), tilt = $('tilt'), flap = $('flap'), flapShade = $('flapShade'), pocket = $('pocket'), seal = $('seal');
+  var liner = env.querySelector('.liner'), front = env.querySelector('.front'), back = env.querySelector('.back'), hint = $('hint'), after = $('after');
+  var G = {}; // sizes, set by layout()
+  var state = 'idle'; // idle -> ready -> opening -> shown
+
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms * K); }); }
+  function play(el, frames, opts) {
+    opts.duration = Math.max(1, opts.duration * K); opts.delay = (opts.delay || 0) * K; opts.fill = 'forwards';
+    return el.animate(frames, opts).finished.catch(function () {});
+  }
+  function clear(el) { el.getAnimations().forEach(function (a) { a.cancel(); }); }
+
+  // ---------- content ----------
+  $('envTo').textContent = gift.to;
+  $('envFrom').textContent = gift.from;
+  $('giver').textContent = 'With love from ' + gift.from;
+  document.title = 'A gift for ' + gift.to;
+  function draw(target) {
+    HeroGift.render(target, { to: gift.to, from: gift.from, plan: gift.plan, message: gift.message, kind: 'certificate', theme: 'holiday', size: 'wide' });
+  }
+  draw($('certificate'));
+  // Swap the lights picture for the drawing itself, so each bulb can be switched on and twinkle.
+  fetch('email/gift-holiday-lights.svg').then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (text) {
+    var svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement, img = tilt.querySelector('img.gc-lights');
+    if (!img || svg.nodeName !== 'svg') return;
+    svg.setAttribute('class', 'gc-lights'); svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('aria-hidden', 'true');
+    img.replaceWith(document.importNode(svg, true));
+  }).catch(function () { tilt.classList.add('lit'); });
+
+  // ---------- sizes ----------
+  function layout() {
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var cw = Math.max(280, Math.min(vw * 0.94, 980, (vh - 250) * 8.5 / 3.5)), ch = cw * 3.5 / 8.5;
+    var ew = Math.min(vw * 0.86, 700, cw / 0.94), eh = ew / 2.3;
+    var yc = Math.max(ch / 2 + 28, vh * 0.4);
+    var s0 = ew * 0.94 / cw, y0 = eh * 0.05, y1 = -(eh * 0.5 + ch * s0 * 0.5 + 14), g = -y1 * 0.5;
+    G = { cw: cw, ch: ch, ew: ew, eh: eh, yc: yc, s0: s0, y0: y0, y1: y1, g: g };
+    var st = document.documentElement.style;
+    st.setProperty('--cw', cw + 'px'); st.setProperty('--ch', ch + 'px'); st.setProperty('--ew', ew + 'px'); st.setProperty('--eh', eh + 'px'); st.setProperty('--yc', yc + 'px');
+    scene.style.minHeight = Math.max(vh, yc + ch / 2 + 250) + 'px';
+    $('turn').hidden = !(vw < 560 && vh > vw);
+    if (state === 'shown') { clear(cert); cert.style.transform = 'none'; clear(rig); rig.style.transform = 'none'; }
+    else if (state !== 'opening') cert.style.transform = tucked();
+    sizeCanvas(snow); sizeCanvas(sparks);
+  }
+  function tucked() { return 'translateY(' + G.y0 + 'px) scale(' + G.s0 + ')'; }
+
+  // ---------- snow and sparkles ----------
+  var snow = $('snow'), sparks = $('sparks'), flakes = [], bits = [], dpr = Math.min(2, window.devicePixelRatio || 1);
+  function sizeCanvas(c) { var r = scene.getBoundingClientRect(); c.width = r.width * dpr; c.height = r.height * dpr; c.w = r.width; c.h = r.height; }
+  function seedSnow() {
+    flakes = [];
+    var n = Math.round(Math.min(140, snow.w * snow.h / 9000));
+    for (var i = 0; i < n; i++) { var d = Math.random(); flakes.push({ x: Math.random() * snow.w, y: Math.random() * snow.h, r: 0.6 + d * 2.2, v: 10 + d * 34, a: 0.18 + d * 0.55, p: Math.random() * 6.3, s: 6 + Math.random() * 16 }); }
+  }
+  function burst(x, y, n, power, up) {
+    var colors = ['#fcaf17', '#ffd97a', '#fff3c4', '#ffffff', '#f3cf7a'];
+    for (var i = 0; i < n; i++) {
+      var ang = -Math.PI / 2 + (Math.random() - 0.5) * (up ? 1.9 : 6.3), sp = power * (0.35 + Math.random());
+      bits.push({ x: x + (Math.random() - 0.5) * 30, y: y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, g: 520, life: 0, max: 0.9 + Math.random() * 1.1,
+        size: 2 + Math.random() * 5.5, rot: Math.random() * 6.3, vr: (Math.random() - 0.5) * 9, c: colors[i % colors.length], star: Math.random() < 0.55 });
+    }
+  }
+  function star(ctx, r) { ctx.beginPath(); for (var i = 0; i < 8; i++) { var rr = i % 2 ? r * 0.36 : r, a = i * Math.PI / 4; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var c = snow.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, snow.w, snow.h); c.fillStyle = '#fff';
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      if (!reduced) { f.y += f.v * dt; f.p += dt; f.x += Math.sin(f.p) * f.s * dt; }
+      if (f.y > snow.h + 4) { f.y = -4; f.x = Math.random() * snow.w; }
+      c.globalAlpha = f.a; c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.3); c.fill();
+    }
+    var s = sparks.getContext('2d'); s.setTransform(dpr, 0, 0, dpr, 0, 0); s.clearRect(0, 0, sparks.w, sparks.h);
+    for (var j = bits.length - 1; j >= 0; j--) {
+      var b = bits[j]; b.life += dt;
+      if (b.life > b.max) { bits.splice(j, 1); continue; }
+      b.vy += b.g * dt; b.vx *= 0.985; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vr * dt;
+      var k = b.life / b.max; s.globalAlpha = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85; s.fillStyle = b.c;
+      s.save(); s.translate(b.x, b.y); s.rotate(b.rot);
+      if (b.star) star(s, b.size); else { s.beginPath(); s.arc(0, 0, b.size * 0.4, 0, 6.3); s.fill(); }
+      s.restore();
+    }
+    tiltStep(now);
+    requestAnimationFrame(frame);
+  }
+
+  // ---------- pointer: the envelope leans before it is opened, the certificate tilts after ----------
+  var want = { rx: 0, ry: 0, gx: 50, gy: 50, go: 0 }, have = { rx: 0, ry: 0, gx: 50, gy: 50, go: 0 }, lastMove = 0;
+  function onMove(e) {
+    if (state === 'ready') {
+      var r = env.getBoundingClientRect(), nx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2), ny = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+      hov.style.setProperty('--hy', (Math.max(-1, Math.min(1, nx)) * 9).toFixed(2) + 'deg'); hov.style.setProperty('--hx', (Math.max(-1, Math.min(1, ny)) * -7).toFixed(2) + 'deg');
+    } else if (state === 'shown') {
+      var c = tilt.getBoundingClientRect(), x = (e.clientX - c.left) / c.width, y = (e.clientY - c.top) / c.height;
+      var cx = Math.max(-0.25, Math.min(1.25, x)), cy = Math.max(-0.4, Math.min(1.4, y));
+      want.ry = (cx - 0.5) * 16; want.rx = (cy - 0.5) * -12; want.gx = cx * 100; want.gy = cy * 100; want.go = 1; lastMove = performance.now();
+    }
+  }
+  function tiltStep(now) {
+    if (state !== 'shown') return;
+    if (reduced) return;
+    if (now - lastMove > 2200) { // nobody is steering: a slow, small sway so it never looks frozen
+      var t = now / 1000; want.ry = Math.sin(t * 0.7) * 3.2; want.rx = Math.cos(t * 0.5) * 1.6; want.gx = 50 + Math.sin(t * 0.7) * 34; want.gy = 40; want.go = 0.55;
+    }
+    for (var k in want) have[k] += (want[k] - have[k]) * 0.09;
+    var st = tilt.style;
+    st.setProperty('--rx', have.rx.toFixed(3) + 'deg'); st.setProperty('--ry', have.ry.toFixed(3) + 'deg');
+    st.setProperty('--gx', have.gx.toFixed(2) + '%'); st.setProperty('--gy', have.gy.toFixed(2) + '%'); st.setProperty('--go', have.go.toFixed(3));
+  }
+  window.addEventListener('pointermove', onMove, { passive: true });
+  window.addEventListener('pointerdown', onMove, { passive: true });
+
+  // ---------- the sequence ----------
+  function reset() {
+    [rig, env, cert, flap, flapShade, pocket, liner, seal.children[0], seal.children[1], seal].forEach(clear);
+    state = 'idle'; bits.length = 0;
+    env.classList.remove('open'); env.style.opacity = ''; flap.style.zIndex = ''; cert.style.zIndex = ''; front.style.visibility = ''; back.style.visibility = ''; cert.style.transform = tucked(); rig.style.transform = '';
+    tilt.classList.remove('lit', 'twinkle'); ['--rx', '--ry', '--go'].forEach(function (p) { tilt.style.removeProperty(p); });
+    have = { rx: 0, ry: 0, gx: 50, gy: 50, go: 0 }; want = { rx: 0, ry: 0, gx: 50, gy: 50, go: 0 };
+    after.classList.remove('on'); hint.classList.remove('on'); ground.classList.remove('on'); floaty.classList.remove('on');
+    hov.style.removeProperty('--hx'); hov.style.removeProperty('--hy');
+    $('saveNote').hidden = true;
+  }
+
+  function arrive() {
+    reset();
+    return sleep(350).then(function () {
+      ground.classList.add('on');
+      return play(env, [
+        { transform: 'translateY(-70vh) translateZ(260px) rotateZ(-16deg) rotateX(42deg) rotateY(-24deg)', opacity: 0 },
+        { opacity: 1, offset: 0.18 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 1500, easing: SPRING });
+    }).then(function () {
+      if (state !== 'idle') return;
+      state = 'ready'; floaty.classList.add('on'); hint.classList.add('on');
+    });
+  }
+
+  function open() {
+    if (state !== 'ready') return;
+    state = 'opening'; env.classList.add('open'); hint.classList.remove('on'); floaty.classList.remove('on');
+    hov.style.setProperty('--hx', '0deg'); hov.style.setProperty('--hy', '0deg');
+    // Only one side of the envelope is ever drawn: they swap as it passes edge-on.
+    setTimeout(function () { front.style.visibility = 'hidden'; back.style.visibility = 'visible'; }, 1150 * 0.46 * K);
+    var g = G.g, eh = G.eh;
+
+    // 1. Lift, turn over, and settle a little lower to leave room above for the certificate.
+    play(rig, [{ transform: 'none' }, { transform: 'translateY(' + g + 'px)' }], { duration: 1150, easing: 'cubic-bezier(.6, 0, .2, 1)' });
+    ground.classList.remove('on');
+    play(env, [
+      { transform: 'none', easing: 'cubic-bezier(.5, 0, .7, .4)' },
+      { transform: 'translateZ(190px) rotateY(88deg) rotateX(9deg) rotateZ(-3deg)', offset: 0.46, easing: 'cubic-bezier(.2, .6, .3, 1)' },
+      { transform: 'translateZ(0) rotateY(180deg)' }
+    ], { duration: 1150 })
+    // 2. The seal is pressed, cracks, and its halves fall away.
+    .then(function () { return sleep(260); })
+    .then(function () {
+      play(seal, [{ transform: 'none' }, { transform: 'scale(.9)', offset: 0.35 }, { transform: 'scale(1.04)' }], { duration: 320, easing: 'ease-out' });
+      return sleep(260);
+    })
+    .then(function () {
+      var r = seal.getBoundingClientRect(), s = scene.getBoundingClientRect();
+      burst(r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top, 22, 260, false);
+      play(seal.children[0], [{ transform: 'none', opacity: 1 }, { transform: 'translate(-34px, ' + eh * 0.9 + 'px) rotate(-46deg)', opacity: 0 }], { duration: 780, easing: 'cubic-bezier(.4, 0, .9, .5)' });
+      play(seal.children[1], [{ transform: 'none', opacity: 1 }, { transform: 'translate(40px, ' + eh * 0.95 + 'px) rotate(58deg)', opacity: 0 }], { duration: 860, easing: 'cubic-bezier(.4, 0, .9, .5)' });
+      return sleep(240);
+    })
+    // 3. The flap swings up and over. Past upright it is behind the certificate.
+    .then(function () {
+      play(flapShade, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
+      setTimeout(function () { flap.style.zIndex = 1; }, 430 * K);
+      return play(flap, [{ transform: 'perspective(1100px) rotateX(0deg)' }, { transform: 'perspective(1100px) rotateX(180deg)' }], { duration: 900, easing: 'cubic-bezier(.45, 0, .15, 1)' });
+    })
+    .then(function () { return sleep(140); })
+    // 4. The certificate slides up and out, with a burst of gold from the mouth of the envelope.
+    .then(function () {
+      var r = pocket.getBoundingClientRect(), s = scene.getBoundingClientRect();
+      burst(r.left + r.width / 2 - s.left, r.top + r.height * 0.2 - s.top, 70, 620, true);
+      return play(cert, [{ transform: tucked() }, { transform: 'translateY(' + G.y1 + 'px) scale(' + G.s0 + ') rotate(-1.5deg)' }], { duration: 950, easing: 'cubic-bezier(.3, 1.25, .5, 1)' });
+    })
+    // 5. The envelope falls away and the certificate grows into place.
+    .then(function () {
+      cert.style.zIndex = 10;
+      var fall = { duration: 800, easing: 'cubic-bezier(.5, 0, .9, .4)' };
+      [liner, pocket].forEach(function (el) { play(el, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + eh * 2.2 + 'px) rotate(7deg)', opacity: 0 }], fall); });
+      play(flap, [{ transform: 'perspective(1100px) rotateX(180deg)', opacity: 1 }, { transform: 'translateY(' + eh * 2.2 + 'px) rotate(7deg) perspective(1100px) rotateX(180deg)', opacity: 0 }], fall);
+      return play(cert, [{ transform: 'translateY(' + G.y1 + 'px) scale(' + G.s0 + ') rotate(-1.5deg)' }, { transform: 'translateY(' + -g + 'px) scale(1)' }], { duration: 1300, easing: SPRING, delay: 120 });
+    })
+    // 6. Lights on, a last sparkle, and it is theirs to look at.
+    .then(function () {
+      tilt.classList.add('lit');
+      var r = tilt.getBoundingClientRect(), s = scene.getBoundingClientRect();
+      burst(r.left + r.width * 0.2 - s.left, r.top - s.top + 10, 16, 300, true); burst(r.left + r.width * 0.8 - s.left, r.top - s.top + 10, 16, 300, true);
+      state = 'shown'; lastMove = 0; after.classList.add('on');
+      return sleep(1500);
+    })
+    .then(function () { if (state === 'shown' && !reduced) tilt.classList.add('twinkle'); });
+  }
+
+  env.addEventListener('click', open);
+  env.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  $('btnAgain').addEventListener('click', function () { window.scrollTo(0, 0); arrive(); });
+  if (window.matchMedia && matchMedia('(hover: hover)').matches) hint.textContent = 'Click to open';
+
+  // ---------- save as a picture (the same 2550 x 1050 picture the office maker makes) ----------
+  $('btnSave').addEventListener('click', function () {
+    var btn = $('btnSave'), note = $('saveNote'), stage = $('pngStage');
+    draw(stage);
+    var card = stage.querySelector('.gift-card'), name = 'hero-club-gift-certificate.png';
+    var opts = { pixelRatio: 3, width: 850, height: 350, backgroundColor: '#fffdf8', style: { margin: '0', boxShadow: 'none', borderRadius: '0' } };
+    btn.disabled = true; note.hidden = true;
+    Promise.resolve(document.fonts && document.fonts.ready)
+      .then(function () { return Promise.all(Array.prototype.map.call(card.querySelectorAll('img'), function (i) { return i.complete ? null : new Promise(function (d) { i.addEventListener('load', d); i.addEventListener('error', d); }); })); })
+      .then(function () { return htmlToImage.toPng(card, opts); })
+      .then(function () { return htmlToImage.toPng(card, opts); })
+      .then(function (url) { var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); note.textContent = 'Saved to your downloads.'; note.hidden = false; })
+      .catch(function () { note.textContent = 'The picture could not be saved in this browser. A screenshot works too.'; note.hidden = false; })
+      .then(function () { stage.textContent = ''; btn.disabled = false; });
+  });
+
+  // ---------- go ----------
+  layout(); seedSnow();
+  window.addEventListener('resize', function () { layout(); seedSnow(); });
+  requestAnimationFrame(frame);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(arrive);
+})();
