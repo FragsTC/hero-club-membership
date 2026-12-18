@@ -137,7 +137,7 @@
 
   // ---------- the sequence ----------
   function reset() {
-    [rig, env, cert, flap, flapShade, pocket, liner, seal.children[0], seal.children[1], seal].forEach(clear);
+    [rig, env, cert, flap, flapShade, pocket, liner, seal].forEach(clear);
     state = 'idle'; bits.length = 0;
     env.classList.remove('open'); env.style.opacity = ''; flap.style.zIndex = ''; cert.style.zIndex = ''; front.style.visibility = ''; back.style.visibility = ''; cert.style.transform = tucked(); rig.style.transform = '';
     tilt.classList.remove('lit', 'twinkle'); ['--rx', '--ry', '--go'].forEach(function (p) { tilt.style.removeProperty(p); });
@@ -178,18 +178,20 @@
       { transform: 'translateZ(190px) rotateY(88deg) rotateX(9deg) rotateZ(-3deg)', offset: 0.46, easing: 'cubic-bezier(.2, .6, .3, 1)' },
       { transform: 'translateZ(0) rotateY(180deg)' }
     ], { duration: 1150 })
-    // 2. The seal is pressed, cracks, and its halves fall away.
+    // 2. The wax seal is one piece: it is pressed, peels up off the paper from one edge, and drops away whole.
     .then(function () { return sleep(260); })
     .then(function () {
-      play(seal, [{ transform: 'none' }, { transform: 'scale(.9)', offset: 0.35 }, { transform: 'scale(1.04)' }], { duration: 320, easing: 'ease-out' });
-      return sleep(260);
+      play(seal, [{ transform: 'translateZ(0) scale(1)' }, { transform: 'translateZ(0) scale(.93)', offset: 0.45 }, { transform: 'translateZ(0) scale(1)' }], { duration: 360, easing: 'ease-out' });
+      return sleep(380);
     })
     .then(function () {
-      var r = seal.getBoundingClientRect(), s = scene.getBoundingClientRect();
-      burst(r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top, 22, 260, false);
-      play(seal.children[0], [{ transform: 'none', opacity: 1 }, { transform: 'translate(-34px, ' + eh * 0.9 + 'px) rotate(-46deg)', opacity: 0 }], { duration: 780, easing: 'cubic-bezier(.4, 0, .9, .5)' });
-      play(seal.children[1], [{ transform: 'none', opacity: 1 }, { transform: 'translate(40px, ' + eh * 0.95 + 'px) rotate(58deg)', opacity: 0 }], { duration: 860, easing: 'cubic-bezier(.4, 0, .9, .5)' });
-      return sleep(240);
+      play(seal, [
+        { transform: 'translateZ(0) perspective(600px) rotateX(0deg) scale(1)', opacity: 1, easing: 'cubic-bezier(.3, 0, .3, 1)' },
+        { transform: 'translateZ(0) perspective(600px) translateY(' + -eh * 0.05 + 'px) rotateX(38deg) scale(1.1)', opacity: 1, offset: 0.34, easing: 'cubic-bezier(.5, 0, .9, .5)' },
+        { transform: 'translateZ(0) perspective(600px) translate(' + eh * 0.16 + 'px, ' + eh * 1.25 + 'px) rotateX(64deg) rotate(38deg) scale(.96)', opacity: 1, offset: 0.9 },
+        { transform: 'translateZ(0) perspective(600px) translate(' + eh * 0.18 + 'px, ' + eh * 1.45 + 'px) rotateX(64deg) rotate(44deg) scale(.96)', opacity: 0 }
+      ], { duration: 1050 });
+      return sleep(430);
     })
     // 3. The flap swings up and over. Past upright it is behind the certificate.
     .then(function () {

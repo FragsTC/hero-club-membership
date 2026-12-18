@@ -73,14 +73,12 @@
   .flap > div { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); }
   .flap .out { box-shadow: inset 0 0 0 1px rgba(120,95,50,0.15); }
   .flap .out::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(120,90,40,0.16)); }
-  .flap .in { transform: rotateX(180deg);
-    background: radial-gradient(circle at 50% 50%, rgba(252,175,23,0.9) 0 1.1px, transparent 1.6px) 0 0 / calc(var(--ew) * 0.035) calc(var(--ew) * 0.035), linear-gradient(0deg, #002c4c, #004775); }
+  .flap .in { transform: rotateX(180deg); -webkit-clip-path: polygon(0 100%, 100% 100%, 50% 0); clip-path: polygon(0 100%, 100% 100%, 50% 0);
+    background: radial-gradient(circle at 50% 50%, rgba(252,175,23,0.9) 0 1.1px, transparent 1.6px) 0 0 / calc(var(--ew) * 0.035) calc(var(--ew) * 0.035), linear-gradient(180deg, #002c4c, #004775); }
   .flap-shade { left: 0; top: 0; width: 100%; height: 66%; z-index: 3; transform: translateZ(0); pointer-events: none; -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); background: rgba(60,40,10,0.28); filter: blur(5px); }
-  .seal { left: 50%; top: 60%; z-index: 5; transform: translateZ(0); width: calc(var(--ew) * 0.15); height: calc(var(--ew) * 0.15); margin: calc(var(--ew) * -0.075) 0 0 calc(var(--ew) * -0.075); filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4)); }
+  .seal { left: 50%; top: 60%; z-index: 5; transform: translateZ(0); transform-origin: 50% 12%; width: calc(var(--ew) * 0.15); height: calc(var(--ew) * 0.15); margin: calc(var(--ew) * -0.075) 0 0 calc(var(--ew) * -0.075); filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4)); }
   .seal > div { position: absolute; inset: 0; }
   .seal svg { display: block; width: 100%; height: 100%; }
-  .seal .l { -webkit-clip-path: polygon(0 0, 54% 0, 46% 34%, 56% 62%, 47% 100%, 0 100%); clip-path: polygon(0 0, 54% 0, 46% 34%, 56% 62%, 47% 100%, 0 100%); }
-  .seal .r { -webkit-clip-path: polygon(54% 0, 100% 0, 100% 100%, 47% 100%, 56% 62%, 46% 34%); clip-path: polygon(54% 0, 100% 0, 100% 100%, 47% 100%, 56% 62%, 46% 34%); }
 
   /* The certificate. Laid out at its final size and scaled down inside the envelope, so it is sharp at the end. */
   .cert { left: 50%; top: 50%; z-index: 2; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); }
@@ -138,8 +136,7 @@
             <div class="flap-shade" id="flapShade"></div>
             <div class="flap" id="flap"><div class="out paper"></div><div class="in"></div></div>
             <div class="seal" id="seal">
-              <div class="l"><svg viewBox="0 0 100 100"><use href="#wax"/></svg></div>
-              <div class="r"><svg viewBox="0 0 100 100"><use href="#wax"/></svg></div>
+              <div><svg viewBox="0 0 100 100"><use href="#wax"/></svg></div>
             </div>
           </div>
         </div>
