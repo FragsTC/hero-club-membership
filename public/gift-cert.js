@@ -39,6 +39,7 @@
     top.appendChild(brand);
     top.appendChild(el('p', 'gc-kind', isCert ? 'Gift Certificate' : 'A gift is on its way'));
     if (holiday) top.appendChild(pic('email/gift-holiday-sprig.png', 'gc-sprig', 180, 39));
+    if (holiday && d.size === 'wide') top.appendChild(pic('email/gift-holiday-bow.png', 'gc-bow', 540, 85));
     card.appendChild(top);
 
     var body = el('div', 'gc-body');
