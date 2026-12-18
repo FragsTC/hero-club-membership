@@ -79,3 +79,61 @@
   .gift-card.gc-holiday .gc-foot { padding-bottom: 1.9cqw; }
   .gift-card.gc-holiday::after { inset: 0.8cqw; }
 }
+
+/* Wide: a standard 8.5 x 3.5 inch landscape gift certificate (fits a business envelope). One piece
+   from top to bottom: a navy header with the lights strung across the whole width, a gold ribbon
+   tied in a bow where the header meets the cream body, and a navy footer. Every size comes from
+   the card's own width (cqw), so the preview, the PNG and the printed page are the same picture
+   at different scales. Kept last in this file so it wins over the phone and print rules above. */
+.gift-card.gc-wide { --gc-night: #003b64; container-type: inline-size; position: relative; max-width: 850px; aspect-ratio: 8.5 / 3.5; display: flex; flex-direction: column; border-radius: 0.5cqw; background: #fffdf8; }
+.gift-card.gc-wide.gc-holiday::after { content: none; }
+/* Header: logo, title, greeting, with snow falling under the lights. */
+.gift-card.gc-wide .gc-top { flex: none; position: relative; height: 13cqw; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; padding: 5.3cqw 4.6cqw 1.1cqw; border: 0; box-shadow: none;
+  background:
+    radial-gradient(circle at 4% 62%, rgba(255,255,255,0.70) 0 0.13cqw, transparent 0.16cqw),
+    radial-gradient(circle at 9% 80%, rgba(255,255,255,0.50) 0 0.10cqw, transparent 0.13cqw),
+    radial-gradient(circle at 17% 55%, rgba(255,255,255,0.40) 0 0.16cqw, transparent 0.19cqw),
+    radial-gradient(circle at 24% 90%, rgba(255,255,255,0.35) 0 0.09cqw, transparent 0.12cqw),
+    radial-gradient(circle at 31% 60%, rgba(255,255,255,0.55) 0 0.11cqw, transparent 0.14cqw),
+    radial-gradient(circle at 38% 84%, rgba(255,255,255,0.70) 0 0.14cqw, transparent 0.17cqw),
+    radial-gradient(circle at 62% 86%, rgba(255,255,255,0.35) 0 0.10cqw, transparent 0.13cqw),
+    radial-gradient(circle at 69% 58%, rgba(255,255,255,0.50) 0 0.15cqw, transparent 0.18cqw),
+    radial-gradient(circle at 76% 90%, rgba(255,255,255,0.60) 0 0.10cqw, transparent 0.13cqw),
+    radial-gradient(circle at 83% 62%, rgba(255,255,255,0.45) 0 0.13cqw, transparent 0.16cqw),
+    radial-gradient(circle at 90% 82%, rgba(255,255,255,0.70) 0 0.11cqw, transparent 0.14cqw),
+    radial-gradient(circle at 96% 56%, rgba(255,255,255,0.40) 0 0.09cqw, transparent 0.12cqw),
+    var(--gc-night); }
+.gift-card.gc-wide .gc-lights { position: absolute; top: 0; left: 0; width: 100%; max-width: none; height: auto; margin: 0; }
+.gift-card.gc-wide .gc-brand { display: block; justify-self: start; position: relative; }
+.gift-card.gc-wide .gc-brand::before, .gift-card.gc-wide .gc-brand::after { content: none; }
+.gift-card.gc-wide .gc-brand img { width: 14.5cqw; max-width: none; }
+.gift-card.gc-wide .gc-kind { position: relative; align-self: start; margin: 0.9cqw 0 0; font-size: 2.05cqw; letter-spacing: 0.36em; text-indent: 0.36em; white-space: nowrap; }
+.gift-card.gc-wide .gc-greet { position: relative; justify-self: end; display: block; width: 19cqw; max-width: none; height: auto; }
+/* The ribbon: its middle line sits exactly on the edge between header and body. */
+.gift-card.gc-wide .gc-ribbon { position: absolute; left: 0; right: 0; top: 8.36cqw; height: 7.2cqw; pointer-events: none;
+  background: url(email/gift-holiday-bow.png) center / auto 100% no-repeat, url(email/gift-holiday-ribbon.png) left top / auto 100% repeat-x; }
+.gift-card.gc-wide .gc-body { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: 0 5.6cqw; padding: 2.4cqw 4.6cqw 0.9cqw; position: relative; }
+/* A fine gold line drops from the bow between the two halves. */
+.gift-card.gc-wide .gc-body::before { content: ""; position: absolute; top: 3.4cqw; bottom: 1.6cqw; left: calc(4.6cqw + (100% - 9.2cqw - 5.6cqw) * 0.4505 + 2.8cqw); width: 1px; background: linear-gradient(180deg, transparent, var(--gc-gold) 18%, var(--gc-gold) 82%, transparent); }
+.gift-card.gc-wide .gc-col { min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.25cqw; }
+.gift-card.gc-wide .gc-col > * { margin-top: 0; margin-bottom: 0; }
+.gift-card.gc-wide .gc-lead { font-size: 1.65cqw; line-height: 1.2; margin-bottom: -1cqw; }
+.gift-card.gc-wide .gc-plan { font-size: 3.6cqw; white-space: nowrap; }
+.gift-card.gc-wide .gc-who > div { display: flex; flex-direction: column; }
+.gift-card.gc-wide .gc-who { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.4cqw; }
+.gift-card.gc-wide .gc-who dt { font-size: 1.05cqw; }
+.gift-card.gc-wide .gc-who dd { font-size: 1.7cqw; line-height: 1.25; padding: 0 0 0.3cqw; height: 100%; }
+.gift-card.gc-wide .gc-message { font-size: 1.25cqw; line-height: 1.3; max-width: none; margin-inline: auto; }
+.gift-card.gc-wide .gc-includes { font-size: 1.45cqw; line-height: 1.2; }
+.gift-card.gc-wide .gc-items { padding: 0.8cqw 0; flex-wrap: nowrap; row-gap: 0; }
+.gift-card.gc-wide .gc-items li { flex: 1 1 0; padding: 0 0.5cqw; border-left: 1px solid #e6d3a6; }
+.gift-card.gc-wide .gc-items li:first-child { border-left: 0; }
+.gift-card.gc-wide .gc-items .gc-n { font-size: 3cqw; }
+.gift-card.gc-wide .gc-items .gc-l { font-size: 1.15cqw; margin-top: 0.3cqw; }
+.gift-card.gc-wide .gc-perks { font-size: 1.15cqw; line-height: 1.5; gap: 0.1cqw 0; }
+.gift-card.gc-wide .gc-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; background: var(--gc-night); font-size: 1.25cqw; line-height: 1.4; padding: 0.55cqw 3cqw; }
+.gift-card.gc-wide .gc-foot .gc-sprig { display: block; flex: none; width: 11cqw; max-width: none; height: auto; margin: 0; }
+@media print {
+  /* Printed at its real size, so it can be cut out along the edge. */
+  .gift-card.gc-wide { display: flex; width: 8.5in; max-width: 100%; aspect-ratio: 8.5 / 3.5; border: 0.5pt solid #9db3c7; border-radius: 0; }
+}
