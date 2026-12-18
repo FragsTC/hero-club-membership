@@ -1,11 +1,12 @@
 // Draws the Hero Club gift card into an element.
 //
-//   HeroGift.render(el, { to, from, plan, message, kind, theme })
+//   HeroGift.render(el, { to, from, plan, message, kind, theme, size })
 //
 // kind is 'announcement' (shown to the buyer the moment they order) or
 // 'certificate' (made by the office once the gift is paid for). Everything
 // typed by a person is set as text, never as markup. theme 'holiday' adds
-// the string of lights, pine sprig, gold frame and script sign-off.
+// the string of lights, pine sprig, gold frame and script sign-off. size
+// 'wide' lays it out as a standard 8.5 x 3.5 inch landscape certificate.
 (function (root) {
   var PLANS = {
     bronze: { name: 'Bronze', perks: ['First-in-line scheduling', '5% off add-ons'], items: [[2, 'Gutter cleanings'], [1, 'Exterior window cleaning'], [1, 'House washing']], includes: '2 gutter cleanings, an exterior window cleaning and a house washing' },
@@ -28,7 +29,7 @@
   function render(target, data) {
     var d = data || {}, plan = PLANS[d.plan] || null, isCert = d.kind === 'certificate', holiday = d.theme === 'holiday';
     target.textContent = '';
-    var card = el('div', holiday ? 'gift-card gc-holiday' : 'gift-card');
+    var card = el('div', 'gift-card' + (holiday ? ' gc-holiday' : '') + (d.size === 'wide' ? ' gc-wide' : ''));
 
     var top = el('div', 'gc-top');
     if (holiday) top.appendChild(pic('email/gift-holiday-lights.png', 'gc-lights', 600, 52));

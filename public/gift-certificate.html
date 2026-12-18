@@ -19,7 +19,7 @@
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
   body { margin: 0; background: var(--ink); color: #fff; font: 16px/1.5 var(--font-body); }
-  main { max-width: 1040px; margin: 0 auto; padding: 28px max(18px, env(safe-area-inset-right)) 64px max(18px, env(safe-area-inset-left)); display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
+  main { max-width: 1290px; margin: 0 auto; padding: 28px max(18px, env(safe-area-inset-right)) 64px max(18px, env(safe-area-inset-left)); display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 28px; align-items: start; }
   @media (max-width: 820px) { main { grid-template-columns: minmax(0, 1fr); } }
   h1 { font-family: var(--font-display); font-size: 2rem; font-weight: 700; text-transform: uppercase; line-height: 1.08; margin: 0 0 6px; }
   h1 em { display: block; font-weight: 500; font-style: italic; text-transform: none; font-size: 1.3rem; color: var(--perfect-day-yellow); }
@@ -38,6 +38,8 @@
   .btn { border-radius: 8px; }
   .btn-2 { background: transparent; color: #fff; border: 1.5px solid var(--line); }
   .btn[disabled] { opacity: 0.6; cursor: progress; }
+  /* Off-screen copy of the certificate at 850 px wide; the PNG is taken from it at three times that, 2550 x 1050 (8.5 x 3.5 inches at 300 dpi). */
+  #pngStage { position: fixed; left: -10000px; top: 0; width: 850px; }
 </style>
 </head>
 <body>
@@ -63,21 +65,23 @@
     <button type="button" class="btn" id="btnPng">Save as PNG</button>
     <button type="button" class="btn btn-2" id="btnPrint">Print or save as PDF</button>
     <p class="hint" id="pngNote" role="status" hidden></p>
-    <p class="hint">"Save as PNG" downloads the certificate as a picture you can attach to an email or text. For a PDF, choose "Save as PDF" as the printer in the print window; it fills one landscape page. Copy the names and message from the order in the Hero Hub.</p>
+    <p class="hint">The certificate is 8.5 x 3.5 inches, the size that fits a business envelope. "Save as PNG" downloads it as a picture you can attach to an email or text. For a PDF, choose "Save as PDF" as the printer in the print window; it prints at its real size on a landscape page. Copy the names and message from the order in the Hero Hub.</p>
   </div>
   <div class="print-keep" id="certificate"></div>
 </main>
+<div id="pngStage" class="no-print" aria-hidden="true"></div>
 <script src="vendor/html-to-image.js"></script>
 <script src="gift-cert.js"></script>
 <script>
 function $(id) { return document.getElementById(id); }
-function draw() {
-  HeroGift.render($('certificate'), { to: $('certTo').value, from: $('certFrom').value, plan: $('certPlan').value, message: $('certMessage').value, kind: 'certificate', theme: 'holiday' });
+function drawInto(target) {
+  HeroGift.render(target, { to: $('certTo').value, from: $('certFrom').value, plan: $('certPlan').value, message: $('certMessage').value, kind: 'certificate', theme: 'holiday', size: 'wide' });
 }
+function draw() { drawInto($('certificate')); }
 ['certTo', 'certFrom', 'certPlan', 'certMessage'].forEach(function(id) { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
 $('btnPrint').addEventListener('click', function() { document.body.classList.add('printing-card'); window.print(); });
 
-// Save as PNG: a picture of the certificate as shown, three times screen size so it stays sharp.
+// Save as PNG: a 2550 x 1050 picture, which is 8.5 x 3.5 inches at print quality.
 function pngName() {
   var who = $('certTo').value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
   return 'hero-club-gift-certificate' + (who ? '-' + who : '') + '.png';
@@ -88,8 +92,10 @@ function waitForPictures(node) {
   }));
 }
 $('btnPng').addEventListener('click', function() {
-  var btn = $('btnPng'), note = $('pngNote'), card = document.querySelector('#certificate .gift-card');
-  var opts = { pixelRatio: 3, backgroundColor: '#fffdf8', style: { margin: '0', boxShadow: 'none', borderRadius: '0' } };
+  var btn = $('btnPng'), note = $('pngNote'), stage = $('pngStage');
+  drawInto(stage);
+  var card = stage.querySelector('.gift-card');
+  var opts = { pixelRatio: 3, width: 850, height: 350, backgroundColor: '#fffdf8', style: { margin: '0', boxShadow: 'none', borderRadius: '0' } };
   btn.disabled = true; btn.textContent = 'Making the picture';
   note.hidden = true;
   Promise.resolve(document.fonts && document.fonts.ready)
@@ -103,7 +109,7 @@ $('btnPng').addEventListener('click', function() {
       note.textContent = 'Saved ' + pngName() + ' to your downloads.'; note.hidden = false;
     })
     .catch(function() { note.textContent = 'The picture could not be made in this browser. Use "Print or save as PDF" instead.'; note.hidden = false; })
-    .then(function() { btn.disabled = false; btn.textContent = 'Save as PNG'; });
+    .then(function() { stage.textContent = ''; btn.disabled = false; btn.textContent = 'Save as PNG'; });
 });
 window.addEventListener('afterprint', function() { document.body.classList.remove('printing-card'); });
 draw();

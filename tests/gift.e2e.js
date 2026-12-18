@@ -284,13 +284,16 @@ async function fill(page, over = {}, stopAt = 6) {
     const text = await cert.locator('#certificate').innerText();
     for (const t of ['Sam Parent', 'Pat <b>Buyer</b>', 'Gold', 'Enjoy a year of a cared-for home.', 'Gift Certificate']) assert.ok(text.toLowerCase().includes(t.toLowerCase()), 'certificate shows ' + t);
     assert.strictEqual(await cert.locator('#certificate b').count(), 0, 'typed markup stays text');
-    // Save as PNG downloads a picture named for the recipient, three times the size of the card on screen.
+    // The certificate is a standard 8.5 x 3.5 inch landscape shape, and nothing spills out of it.
     const box = await cert.locator('#certificate .gift-card').boundingBox();
+    assert.ok(Math.abs(box.width / box.height - 8.5 / 3.5) < 0.02, 'certificate is 8.5 x 3.5');
+    assert.ok(await cert.evaluate(() => { const c = document.querySelector('#certificate .gift-card'), b = c.querySelector('.gc-body'); return b.scrollHeight <= b.clientHeight + 1 && c.scrollHeight <= c.clientHeight + 1; }), 'certificate text fits');
+    // Save as PNG downloads a 2550 x 1050 picture named for the recipient.
     const [dl] = await Promise.all([cert.waitForEvent('download'), cert.click('#btnPng')]);
     assert.strictEqual(dl.suggestedFilename(), 'hero-club-gift-certificate-sam-parent.png');
     const png = require('node:fs').readFileSync(await dl.path());
     assert.strictEqual(png.subarray(1, 4).toString(), 'PNG');
-    assert.ok(Math.abs(png.readUInt32BE(16) - Math.round(box.width) * 3) <= 3, 'picture is three times the card width');
+    assert.deepStrictEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [2550, 1050], 'picture is 8.5 x 3.5 inches at 300 dpi');
     assert.ok(png.length > 100000, 'picture has the artwork in it');
     await cert.waitForSelector('#pngNote:not([hidden])');
     assert.ok(await cert.locator('#btnPng').isEnabled());
