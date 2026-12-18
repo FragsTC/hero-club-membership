@@ -199,11 +199,11 @@
     // 3. The flap swings up and over. Past upright it is behind the certificate.
     .then(function () {
       play(flapShade, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
-      // The turn is sampled from a real hinge: height follows cos(angle), and the flap swells a touch as its tip comes toward you.
+      // The turn is sampled from a real hinge: height follows cos(angle).
       var D = 1150, N = 24, kf = [], sh = [], i, t, e, th;
       for (i = 0; i <= N; i++) {
         t = i / N; e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; th = e * Math.PI;
-        kf.push({ transform: 'scaleX(' + (1 + 0.07 * Math.sin(th)).toFixed(4) + ') scaleY(' + Math.cos(th).toFixed(4) + ')', offset: t });
+        kf.push({ transform: 'scaleY(' + Math.cos(th).toFixed(4) + ')', offset: t }); // the hinge never changes width, so the flap stays on the envelope's corners
         sh.push({ opacity: (0.34 * Math.sin(th)).toFixed(3), offset: t });
       }
       var fo = flap.querySelector('.out'), fi = flap.querySelector('.in'), fs = flap.querySelector('.shade');
