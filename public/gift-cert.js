@@ -32,7 +32,8 @@
     var card = el('div', 'gift-card' + (holiday ? ' gc-holiday' : '') + (wide ? ' gc-wide' : ''));
 
     var top = el('div', 'gc-top');
-    if (holiday) top.appendChild(pic('email/gift-holiday-lights.png', 'gc-lights', 600, 52));
+    // Wide uses the vector lights, so they stay sharp at print size.
+    if (holiday) top.appendChild(pic(wide ? 'email/gift-holiday-lights.svg' : 'email/gift-holiday-lights.png', 'gc-lights', 600, 52));
     var brand = el('div', 'gc-brand');
     var logo = el('img'); logo.src = 'icons/window-hero-logo-white.png'; logo.alt = 'Window Hero'; logo.width = 190;
     brand.appendChild(logo);
