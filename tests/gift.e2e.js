@@ -300,6 +300,81 @@ async function fill(page, over = {}, stopAt = 6) {
     assert.deepStrictEqual(errs, []);
     console.log('ok   certificate maker');
     await ctx2.close();
+
+    // A gift link, /g/<code>: the envelope page asks Hero HQ for that gift and opens it.
+    const openGift = async (url, reply) => {
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const page = await ctx.newPage();
+      const st = { calls: [], errs: [], reply };
+      page.on('pageerror', (e) => st.errs.push(e.message));
+      await page.route('**/rest/v1/rpc/**', (route) => {
+        st.calls.push([new URL(route.request().url()).pathname, route.request().postData()]);
+        return st.reply === 'offline' ? route.abort() : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(st.reply) });
+      });
+      await page.goto(server.origin + url);
+      return { ctx, page, st };
+    };
+    {
+      const { ctx, page, st } = await openGift('/g/8t3ptmz2gx', { to: 'Robin <i>Sample</i>', from: 'Casey Sample', plan: 'bronze', message: 'Enjoy!' });
+      await page.waitForSelector('#hint.on');
+      assert.deepStrictEqual(st.calls, [['/rest/v1/rpc/hero_club_gift_get', '{"p_code":"8T3PTMZ2GX"}']], 'asks once, with the code in capitals');
+      assert.strictEqual(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, nofollow');
+      assert.strictEqual(await page.locator('#envTo').innerText(), 'Robin <i>Sample</i>', 'the envelope is addressed to the recipient, as text');
+      assert.strictEqual(await page.locator('#envFrom').innerText(), 'Casey Sample');
+      assert.strictEqual(await page.locator('#envelope i').count(), 0, 'typed markup stays text');
+      const cert = (await page.locator('#certificate').innerText()).toLowerCase();
+      for (const t of ['robin <i>sample</i>', 'casey sample', 'bronze', 'enjoy!']) assert.ok(cert.includes(t), 'the certificate shows ' + t);
+      assert.deepStrictEqual(await page.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src)), [], 'every picture loads from a /g/ address');
+      await page.mouse.click(195, 338);
+      await page.waitForSelector('#after.on', { timeout: 20000 });
+      assert.strictEqual(await page.locator('#giver').innerText(), 'With love from Casey Sample');
+      const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#btnSave')]);
+      assert.strictEqual(dl.suggestedFilename(), 'hero-club-gift-certificate-robin-i-sample-i.png');
+      assert.deepStrictEqual(st.errs, []);
+      await ctx.close();
+    }
+    {
+      // No giver's name: no From on the envelope or the certificate.
+      const { ctx, page, st } = await openGift('/g/8T3PTMZ2GX', { to: 'Robin Sample', from: null, plan: 'gold', message: null });
+      await page.waitForSelector('#hint.on');
+      assert.ok(!(await page.locator('#envFrom').isVisible()), 'no From on the envelope');
+      assert.ok(!(await page.locator('#certificate').innerText()).toLowerCase().includes('from'), 'no From on the certificate');
+      assert.deepStrictEqual(st.errs, []);
+      await ctx.close();
+    }
+    for (const [url, reply, asked] of [['/g/ZZZZZZZZZZ', null, 1], ['/g/ZZZZZZZZZZ', { to: '', plan: 'silver' }, 1], ['/g/short', null, 0], ['/g/', null, 0]]) {
+      const { ctx, page, st } = await openGift(url, reply);
+      await page.waitForSelector('#gone', { state: 'visible' });
+      assert.strictEqual(await page.locator('#goneTitle').innerText(), 'This gift link is not available', url);
+      assert.strictEqual(st.calls.length, asked, url + ' asks Hero HQ ' + asked + ' time(s)');
+      assert.ok(!(await page.locator('#envelope').isVisible()) && !(await page.locator('#btnRetry').isVisible()), 'no envelope and nothing to retry');
+      assert.ok((await page.locator('#gone a').getAttribute('href')).startsWith('tel:'), 'a way to reach the office');
+      assert.deepStrictEqual(st.errs, []);
+      await ctx.close();
+    }
+    {
+      // Hero HQ cannot be reached: say so, and Try again opens the gift once it can.
+      const { ctx, page, st } = await openGift('/g/8T3PTMZ2GX', 'offline');
+      await page.waitForSelector('#btnRetry', { state: 'visible' });
+      assert.strictEqual(await page.locator('#goneTitle').innerText(), 'We could not open your gift just now');
+      st.reply = { to: 'Robin Sample', from: 'Casey Sample', plan: 'silver', message: '' };
+      await page.click('#btnRetry');
+      await page.waitForSelector('#hint.on');
+      assert.ok(!(await page.locator('#gone').isVisible()));
+      assert.strictEqual(await page.locator('#envTo').innerText(), 'Robin Sample');
+      assert.deepStrictEqual(st.errs, []);
+      await ctx.close();
+    }
+    {
+      // The page on its own address is the sample, and asks Hero HQ nothing.
+      const { ctx, page, st } = await openGift('/gift-open.html', null);
+      await page.waitForSelector('#hint.on');
+      assert.strictEqual(await page.locator('#envTo').innerText(), 'Jamie Carter');
+      assert.strictEqual(st.calls.length, 0);
+      assert.deepStrictEqual(st.errs, []);
+      await ctx.close();
+    }
+    console.log('ok   gift link opens the envelope');
   } finally {
     await browser.close();
     server.close();

@@ -4,14 +4,25 @@
 (function () {
   function $(id) { return document.getElementById(id); }
 
-  // Demo gift. The live page will load this from the gift's own link.
-  var q = new URLSearchParams(location.search);
-  var gift = {
-    to: q.get('to') || 'Jamie Carter',
-    from: q.get('from') || 'Alex Carter',
-    plan: q.get('plan') || 'silver',
-    message: q.get('msg') || 'Merry Christmas!'
-  };
+  // The gift comes from its own link, /g/<code>, looked up in Hero HQ. Nothing about a customer is in this
+  // repository. Opened without a code (/gift-open.html), the page plays with made-up names as a demo.
+  var IN_LINK = /^\/g(\/|$)/.test(location.pathname);
+  var CODE = (location.pathname.match(/^\/g\/([A-Za-z0-9]{10})\/?$/) || [])[1] || null;
+  if (CODE) CODE = CODE.toUpperCase();
+  var HUB = 'https://nppnaqupnfxxfbnihcoy.supabase.co/rest/v1/rpc/';
+  var HUB_KEY = 'sb_publishable_peAHpAh9Hcb-6A6jwkc9zQ_tgk7gVAL';
+  var PLANS = { bronze: 1, silver: 1, gold: 1 };
+  var gift = { to: 'Jamie Carter', from: 'Alex Carter', plan: 'silver', message: 'Merry Christmas!' };
+  function loadGift() {
+    if (!IN_LINK) return Promise.resolve(gift);
+    if (!CODE) return Promise.reject(new Error('gone'));
+    return fetch(HUB + 'hero_club_gift_get', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: HUB_KEY }, body: JSON.stringify({ p_code: CODE }) })
+      .then(function (r) { if (!r.ok) throw new Error('offline'); return r.json(); }, function () { throw new Error('offline'); })
+      .then(function (g) {
+        if (!g || !g.to || !PLANS[g.plan]) throw new Error('gone');
+        return { to: String(g.to), from: g.from ? String(g.from) : '', plan: g.plan, message: g.message ? String(g.message) : '' };
+      });
+  }
 
   var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var K = reduced ? 0.001 : 1; // every duration is multiplied by this
@@ -34,21 +45,29 @@
   function clear(el) { el.getAnimations().forEach(function (a) { a.cancel(); }); }
 
   // ---------- content ----------
-  $('envTo').textContent = gift.to;
-  $('envFrom').textContent = gift.from;
-  $('giver').textContent = 'With love from ' + gift.from;
-  document.title = 'A gift for ' + gift.to;
+  function fill() {
+    $('envTo').textContent = gift.to;
+    $('envFrom').textContent = gift.from;
+    $('envFrom').parentNode.hidden = !gift.from;
+    $('giver').textContent = gift.from ? 'With love from ' + gift.from : '';
+    document.title = 'A gift for ' + gift.to;
+    draw($('certificate'));
+    lights();
+  }
   function draw(target) {
     HeroGift.render(target, { to: gift.to, from: gift.from, plan: gift.plan, message: gift.message, kind: 'certificate', theme: 'holiday', size: 'wide' });
+    // A gift with no giver's name leaves the From line off, where the office's maker leaves it blank to write in.
+    if (!gift.from) Array.prototype.forEach.call(target.querySelectorAll('dt'), function (dt) { if (dt.textContent === 'From') dt.parentNode.remove(); });
   }
-  draw($('certificate'));
   // Swap the lights picture for the drawing itself, so each bulb can be switched on and twinkle.
-  fetch('email/gift-holiday-lights.svg').then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (text) {
+  function lights() {
+  fetch('/email/gift-holiday-lights.svg').then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (text) {
     var svg = new DOMParser().parseFromString(text, 'image/svg+xml').documentElement, img = tilt.querySelector('img.gc-lights');
     if (!img || svg.nodeName !== 'svg') return;
     svg.setAttribute('class', 'gc-lights'); svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('aria-hidden', 'true');
     img.replaceWith(document.importNode(svg, true));
   }).catch(function () { tilt.classList.add('lit'); });
+  }
 
   // ---------- sizes ----------
   function layout() {
@@ -248,7 +267,8 @@
   $('btnSave').addEventListener('click', function () {
     var btn = $('btnSave'), note = $('saveNote'), stage = $('pngStage');
     draw(stage);
-    var card = stage.querySelector('.gift-card'), name = 'hero-club-gift-certificate.png';
+    var card = stage.querySelector('.gift-card'), slug = gift.to.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    var name = 'hero-club-gift-certificate' + (slug ? '-' + slug : '') + '.png';
     var opts = { pixelRatio: 3, width: 850, height: 350, backgroundColor: '#fffdf8', style: { margin: '0', boxShadow: 'none', borderRadius: '0' } };
     btn.disabled = true; note.hidden = true;
     Promise.resolve(document.fonts && document.fonts.ready)
@@ -256,13 +276,28 @@
       .then(function () { return htmlToImage.toPng(card, opts); })
       .then(function () { return htmlToImage.toPng(card, opts); })
       .then(function (url) { var a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); note.textContent = 'Saved to your downloads.'; note.hidden = false; })
-      .catch(function () { note.textContent = 'The picture could not be saved in this browser. A screenshot works too.'; note.hidden = false; })
+      .catch(function (e) { console.warn('save failed', e && (e.message || e.type || e)); note.textContent = 'The picture could not be saved in this browser. A screenshot works too.'; note.hidden = false; })
       .then(function () { stage.textContent = ''; btn.disabled = false; });
   });
 
   // ---------- go ----------
+  function fail(err) {
+    var offline = err && err.message === 'offline';
+    $('wait').hidden = true; scene.classList.add('is-gone'); $('gone').hidden = false;
+    $('goneTitle').textContent = offline ? 'We could not open your gift just now' : 'This gift link is not available';
+    $('goneText').textContent = offline ? 'Check your connection and try again.' : 'It may have been turned off or the link may be incomplete. We can sort it out quickly.';
+    $('btnRetry').hidden = !offline;
+  }
+  function begin() {
+    $('gone').hidden = true; scene.classList.remove('is-gone'); $('wait').hidden = !IN_LINK;
+    loadGift().then(function (g) {
+      gift = g; $('wait').hidden = true; fill(); layout();
+      return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(arrive);
+    }).catch(function (e) { if (e && e.message !== "gone" && e.message !== "offline") console.error(e); fail(e); });
+  }
+  $('btnRetry').addEventListener('click', begin);
   layout(); seedSnow();
   window.addEventListener('resize', function () { layout(); seedSnow(); });
   requestAnimationFrame(frame);
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(arrive);
+  begin();
 })();

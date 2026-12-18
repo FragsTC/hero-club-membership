@@ -76,6 +76,25 @@ customers see, `public/gift-terms.html`, is made from the document with
 on the page must be each plan's year total; `scripts/check-agreement.js`
 checks them.
 
+### Gift links
+
+`/g/<code>` is the gift as the recipient opens it: an envelope addressed to
+them, which turns over, opens and presents the certificate (`gift-open.html`,
+`gift-open.js`). The gift is saved in the Hero Hub database (`hub_hc_gifts`)
+with a random 10-character code and holds only the recipient's name, the
+giver's name, the plan and the message. The page loads it with the public RPC
+`hero_club_gift_get`, which also records the first time it was opened. A code
+that is wrong, turned off or past its date shows "This gift link is not
+available" with the office number. Links work as soon as they are made and for
+one year after the give date. `netlify.toml` serves `/g/*` from
+`gift-open.html` and keeps it out of search. `gift-open.html` on its own
+address is a sample with made-up names. The envelope and flap turn in 2D on
+purpose: iPhone Safari drops 3D layers mid-turn. **No customer names in this
+repository**; gifts are made in the database (`hero_club_gift_create`). The
+database side is in FragsTC/Hero-HubV2,
+`docs/migrations/20261218190000_hero_club_gifts.sql`. The design is in
+`docs/superpowers/specs/2026-12-18-gift-envelope-links-design.md`.
+
 ## Membership agreement
 
 Signing and billing happen in ServiceMinder, not on this page. The documents

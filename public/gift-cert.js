@@ -21,8 +21,10 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  // Pages that are not served from the site root (the gift link, /g/<code>) set HERO_GIFT_ROOT = '/'.
+  function base() { return window.HERO_GIFT_ROOT || ''; }
   function pic(src, cls, w, h) {
-    var i = el('img', cls); i.src = src; i.alt = ''; i.width = w; i.height = h; return i;
+    var i = el('img', cls); i.src = base() + src; i.alt = ''; i.width = w; i.height = h; return i;
   }
   function tidy(v, max) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
 
@@ -35,7 +37,7 @@
     // Wide uses the vector lights, so they stay sharp at print size.
     if (holiday) top.appendChild(pic(wide ? 'email/gift-holiday-lights.svg' : 'email/gift-holiday-lights.png', 'gc-lights', 600, 52));
     var brand = el('div', 'gc-brand');
-    var logo = el('img'); logo.src = 'icons/window-hero-logo-white.png'; logo.alt = 'Window Hero'; logo.width = 190;
+    var logo = el('img'); logo.src = base() + 'icons/window-hero-logo-white.png'; logo.alt = 'Window Hero'; logo.width = 190;
     brand.appendChild(logo);
     top.appendChild(brand);
     top.appendChild(el('p', 'gc-kind', isCert ? 'Gift Certificate' : 'A gift is on its way'));

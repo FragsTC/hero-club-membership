@@ -7,14 +7,14 @@
 <title>A gift for you</title>
 <meta name="claude:search" content="An animated gift envelope. The viewer clicks an addressed cream envelope on a snowy navy background; it flips over, a gold wax seal breaks, the flap lifts and a Hero Club holiday gift certificate slides out and is presented. The certificate tilts toward the pointer. A demo of a digital gift reveal, like an e-card or animated invitation.">
 <meta name="theme-color" content="#00111d">
-<link rel="stylesheet" href="gift-cert.css">
+<link rel="stylesheet" href="/gift-cert.css">
 <style>
-  @font-face { font-family: 'Barlow'; src: url('fonts/barlow-latin-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
-  @font-face { font-family: 'Barlow'; src: url('fonts/barlow-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
-  @font-face { font-family: 'Barlow'; src: url('fonts/barlow-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
-  @font-face { font-family: 'Noto Sans'; src: url('fonts/noto-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-  @font-face { font-family: 'Noto Sans'; src: url('fonts/noto-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
-  @font-face { font-family: 'Great Vibes'; src: url('fonts/great-vibes-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: 'Barlow'; src: url('/fonts/barlow-latin-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+  @font-face { font-family: 'Barlow'; src: url('/fonts/barlow-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Barlow'; src: url('/fonts/barlow-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Noto Sans'; src: url('/fonts/noto-sans-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Noto Sans'; src: url('/fonts/noto-sans-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+  @font-face { font-family: 'Great Vibes'; src: url('/fonts/great-vibes-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: block; }
 
   :root { --yellow: #fcaf17; --gold: #d9a441; --navy: #003b64; --ink: #00111d; --paper: #f6eedf; --paper-2: #eadfc9; --paper-edge: #d8c9ac;
     --ew: 640px; --eh: 278px; --cw: 900px; --ch: 371px; --yc: 42vh; color-scheme: dark; }
@@ -107,6 +107,12 @@
   .tilt.twinkle svg.gc-lights .gl { animation: twinkle 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.83s); }
   @keyframes twinkle { 0%, 100% { opacity: 1; } 45% { opacity: 0.45; } 60% { opacity: 1; } }
 
+  .scene.is-gone .stage, .scene.is-gone .hint, .scene.is-gone .after { display: none; }
+  .wait { position: absolute; left: 0; right: 0; top: 38vh; margin: 0; text-align: center; font-family: 'Barlow', sans-serif; font-weight: 600; letter-spacing: 0.3em; text-indent: 0.3em; text-transform: uppercase; font-size: 0.9rem; color: #9db3c7; }
+  .gone { position: absolute; left: 0; right: 0; top: 26vh; padding: 0 24px; text-align: center; }
+  .gone h1 { margin: 0; font-family: 'Barlow', sans-serif; font-weight: 700; font-size: clamp(1.4rem, 4vw, 2rem); color: #fff; }
+  .gone p { margin: 12px auto 0; max-width: 30em; color: #c4d3e0; line-height: 1.5; }
+  .gone .row { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
   .hint { position: absolute; left: 0; right: 0; top: calc(var(--yc) + var(--eh) / 2 + 44px); text-align: center; font-family: 'Barlow', sans-serif; font-weight: 600; font-size: 0.95rem; letter-spacing: 0.34em; text-indent: 0.34em; text-transform: uppercase; color: #f3cf7a; opacity: 0; transition: opacity 0.6s; pointer-events: none; }
   .hint.on { opacity: 1; animation: breathe 2.4s ease-in-out infinite; }
   @keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
@@ -154,6 +160,15 @@
     </div>
   </div>
   <canvas class="fx" id="sparks"></canvas>
+  <p class="wait" id="wait" role="status" hidden>One moment.</p>
+  <div class="gone" id="gone" hidden>
+    <h1 id="goneTitle">This gift link is not available</h1>
+    <p id="goneText">It may have been turned off or the link may be incomplete. We can sort it out quickly.</p>
+    <div class="row">
+      <button type="button" class="btn" id="btnRetry" hidden>Try again</button>
+      <a class="btn line" href="tel:+19197464485">Call or text 919-746-4485</a>
+    </div>
+  </div>
   <p class="hint" id="hint">Tap to open</p>
   <div class="after" id="after">
     <p class="giver" id="giver"></p>
@@ -178,8 +193,9 @@
   </g>
 </defs></svg>
 <div id="pngStage" aria-hidden="true"></div>
-<script src="vendor/html-to-image.js"></script>
-<script src="gift-cert.js"></script>
-<script src="gift-open.js"></script>
+<script src="/vendor/html-to-image.js"></script>
+<script>window.HERO_GIFT_ROOT = '/';</script>
+<script src="/gift-cert.js"></script>
+<script src="/gift-open.js"></script>
 </body>
 </html>
