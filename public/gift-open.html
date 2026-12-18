@@ -64,10 +64,10 @@
   /* Back: liner, the certificate, the pocket in front of it, the flap and the seal. */
   .back { opacity: 0; }
   .back > * { position: absolute; }
-  .liner { inset: 0; z-index: 0; border-radius: calc(var(--ew) * 0.012);
+  .liner { inset: 0; z-index: 0; border-radius: 0 0 calc(var(--ew) * 0.012) calc(var(--ew) * 0.012);
     background: radial-gradient(circle at 50% 50%, rgba(252,175,23,0.9) 0 1.1px, transparent 1.6px) 0 0 / calc(var(--ew) * 0.035) calc(var(--ew) * 0.035), linear-gradient(180deg, #002c4c, #003b64);
     box-shadow: 0 calc(var(--eh) * 0.12) calc(var(--eh) * 0.3) rgba(0,0,0,0.45); }
-  .pocket { inset: 0; z-index: 3; border-radius: calc(var(--ew) * 0.012); -webkit-clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); }
+  .pocket { inset: 0; z-index: 3; border-radius: 0 0 calc(var(--ew) * 0.012) calc(var(--ew) * 0.012); -webkit-clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%); }
   .pocket svg { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* The flap is turned with a 2D squash (see gift-open.js), so it draws the same in every browser. */
   .flap { left: 0; top: 0; width: 100%; height: 60%; z-index: 4; transform-origin: 50% 0; will-change: transform; }
@@ -76,10 +76,12 @@
   .flap .out::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(120,90,40,0.16)); }
   /* Inside of the flap: a cream paper edge around the navy lining, so the open flap reads as part of the envelope. */
   .flap .in { opacity: 0; background: linear-gradient(180deg, #e9dcc3, #f6eedd); }
-  .flap .in::after { content: ""; position: absolute; inset: 0; -webkit-clip-path: polygon(4.5% 5%, 95.5% 5%, 50% 93%); clip-path: polygon(4.5% 5%, 95.5% 5%, 50% 93%);
-    background: radial-gradient(circle at 50% 50%, rgba(252,175,23,0.9) 0 1.1px, transparent 1.6px) 0 0 / calc(var(--ew) * 0.035) calc(var(--ew) * 0.035), linear-gradient(180deg, #003b64, #0a5486); }
+  .flap .in::after { content: ""; position: absolute; inset: 0; -webkit-clip-path: polygon(3.6% 0, 96.4% 0, 50% 93.5%); clip-path: polygon(3.6% 0, 96.4% 0, 50% 93.5%);
+    background: radial-gradient(circle at 50% 50%, rgba(252,175,23,0.9) 0 1.1px, transparent 1.6px) 0 0 / calc(var(--ew) * 0.035) calc(var(--ew) * 0.035), linear-gradient(180deg, #002c4c, #0a5486); }
   .flap .shade { background: #000; opacity: 0; }
-  .flap-shade { left: 0; top: 0; width: 100%; height: 66%; z-index: 3; pointer-events: none; -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); background: rgba(60,40,10,0.28); filter: blur(5px); }
+  .flap-shade { left: 0; top: 0; width: 100%; height: 60%; z-index: 3; pointer-events: none; transform: translateY(calc(var(--eh) * 0.014)); filter: blur(calc(var(--eh) * 0.011)); }
+  /* The blur is on the wrapper and the triangle on the child, so the soft shadow follows the flap's edge all the way into both corners. */
+  .flap-shade::before { content: ""; position: absolute; inset: 0; -webkit-clip-path: polygon(0 0, 100% 0, 50% 100%); clip-path: polygon(0 0, 100% 0, 50% 100%); background: rgba(70,48,12,0.5); }
   .seal { left: 50%; top: 60%; z-index: 5; transform-origin: 50% 12%; width: calc(var(--ew) * 0.15); height: calc(var(--ew) * 0.15); margin: calc(var(--ew) * -0.075) 0 0 calc(var(--ew) * -0.075); filter: drop-shadow(0 3px 5px rgba(0,0,0,0.4)); }
   .seal > div { position: absolute; inset: 0; }
   .seal svg { display: block; width: 100%; height: 100%; }
@@ -136,7 +138,7 @@
           <div class="face back">
             <div class="liner"></div>
             <div class="cert" id="cert"><div class="tilt" id="tilt"><div id="certificate"></div><div class="sheen"></div><div class="sheen b"></div></div></div>
-            <div class="pocket paper" id="pocket"><svg viewBox="0 0 230 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#8a6a30" stop-opacity=".14"/></linearGradient></defs><path d="M0 0L115 54L230 0V100H0z" fill="url(#pk)"/><path d="M0 100L98 46M230 100L132 46" stroke="#7a5d28" stroke-opacity=".28" stroke-width=".5" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 100L98 46L115 54L132 46L230 100z" fill="#fff" fill-opacity=".22"/><path d="M0 0L115 54L230 0" stroke="#7a5d28" stroke-opacity=".3" stroke-width=".8" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
+            <div class="pocket paper" id="pocket"><svg viewBox="0 0 230 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="1" stop-color="#8a6a30" stop-opacity=".14"/></linearGradient></defs><path d="M0 0L115 54L230 0V100H0z" fill="url(#pk)"/><path d="M0 100L98 46M230 100L132 46" stroke="#7a5d28" stroke-opacity=".28" stroke-width=".5" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 100L98 46L115 54L132 46L230 100z" fill="#fff" fill-opacity=".22"/><path d="M0 0L115 54L230 0" stroke="#fffaf0" stroke-opacity=".9" stroke-width="2.2" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 0L115 54L230 0" stroke="#7a5d28" stroke-opacity=".35" stroke-width=".8" fill="none" vector-effect="non-scaling-stroke"/></svg></div>
             <div class="flap-shade" id="flapShade"></div>
             <div class="flap" id="flap"><div class="out paper"></div><div class="in"></div><div class="shade"></div></div>
             <div class="seal" id="seal">
