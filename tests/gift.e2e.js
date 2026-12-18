@@ -287,7 +287,7 @@ async function fill(page, over = {}, stopAt = 6) {
     // The certificate is a standard 8.5 x 3.5 inch landscape shape, and nothing spills out of it.
     const box = await cert.locator('#certificate .gift-card').boundingBox();
     assert.ok(Math.abs(box.width / box.height - 8.5 / 3.5) < 0.02, 'certificate is 8.5 x 3.5');
-    assert.ok(await cert.evaluate(() => { const c = document.querySelector('#certificate .gift-card'), b = c.querySelector('.gc-body'); return b.scrollHeight <= b.clientHeight + 1 && c.scrollHeight <= c.clientHeight + 1; }), 'certificate text fits');
+    assert.ok(await cert.evaluate(() => { const c = document.querySelector('#certificate .gift-card'); return [c, ...c.querySelectorAll('.gc-body, .gc-col')].every((n) => n.scrollHeight <= n.clientHeight + 1 && n.scrollWidth <= n.clientWidth + 1); }), 'certificate text fits');
     // Save as PNG downloads a 2550 x 1050 picture named for the recipient.
     const [dl] = await Promise.all([cert.waitForEvent('download'), cert.click('#btnPng')]);
     assert.strictEqual(dl.suggestedFilename(), 'hero-club-gift-certificate-sam-parent.png');

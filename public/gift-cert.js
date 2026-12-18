@@ -27,9 +27,9 @@
   function tidy(v, max) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
 
   function render(target, data) {
-    var d = data || {}, plan = PLANS[d.plan] || null, isCert = d.kind === 'certificate', holiday = d.theme === 'holiday';
+    var d = data || {}, plan = PLANS[d.plan] || null, isCert = d.kind === 'certificate', holiday = d.theme === 'holiday', wide = d.size === 'wide';
     target.textContent = '';
-    var card = el('div', 'gift-card' + (holiday ? ' gc-holiday' : '') + (d.size === 'wide' ? ' gc-wide' : ''));
+    var card = el('div', 'gift-card' + (holiday ? ' gc-holiday' : '') + (wide ? ' gc-wide' : ''));
 
     var top = el('div', 'gc-top');
     if (holiday) top.appendChild(pic('email/gift-holiday-lights.png', 'gc-lights', 600, 52));
@@ -38,42 +38,52 @@
     brand.appendChild(logo);
     top.appendChild(brand);
     top.appendChild(el('p', 'gc-kind', isCert ? 'Gift Certificate' : 'A gift is on its way'));
-    if (holiday) top.appendChild(pic('email/gift-holiday-sprig.png', 'gc-sprig', 180, 39));
-    if (holiday && d.size === 'wide') top.appendChild(pic('email/gift-holiday-bow.png', 'gc-bow', 540, 85));
+    if (holiday && !wide) top.appendChild(pic('email/gift-holiday-sprig.png', 'gc-sprig', 180, 39));
+    // Wide: the greeting sits in the header, and a ribbon tied in a bow runs across the whole card.
+    if (holiday && wide) { var hi = pic('email/gift-holiday-happy-white.png', 'gc-greet', 380, 75); hi.alt = 'Happy Holidays!'; top.appendChild(hi); }
     card.appendChild(top);
+    if (holiday && wide) card.appendChild(el('div', 'gc-ribbon'));
 
-    var body = el('div', 'gc-body');
-    body.appendChild(el('p', 'gc-lead', 'A year of the'));
+    // Wide splits the body in two: who it is for on the left, what is in it on the right.
+    var body = el('div', 'gc-body'), colA = body, colB = body;
+    if (wide) { colA = el('div', 'gc-col gc-col-a'); colB = el('div', 'gc-col gc-col-b'); body.appendChild(colA); body.appendChild(colB); }
+    colA.appendChild(el('p', 'gc-lead', 'A year of the'));
     var title = el('p', 'gc-plan');
     title.appendChild(document.createTextNode('Hero Club'));
     if (plan) { title.appendChild(document.createTextNode(' ')); title.appendChild(el('span', null, plan.name)); }
-    body.appendChild(title);
+    colA.appendChild(title);
 
     var who = el('dl', 'gc-who');
     var a = el('div'); a.appendChild(el('dt', null, 'For')); a.appendChild(el('dd', null, tidy(d.to, 80) || '\u00a0')); who.appendChild(a);
     var f = el('div'); f.appendChild(el('dt', null, 'From')); f.appendChild(el('dd', null, tidy(d.from, 80) || '\u00a0')); who.appendChild(f);
-    body.appendChild(who);
+    colA.appendChild(who);
 
     var message = tidy(d.message, 300);
-    if (message) body.appendChild(el('p', 'gc-message', '\u201c' + message + '\u201d'));
+    if (message) colA.appendChild(el('p', 'gc-message', '\u201c' + message + '\u201d'));
     if (plan) {
-      body.appendChild(el('p', 'gc-includes', 'Twelve months of home care, all scheduled for you'));
+      colB.appendChild(el('p', 'gc-includes', 'Twelve months of home care, all scheduled for you'));
       var list = el('ul', 'gc-items');
       plan.items.forEach(function (it) { var li = el('li'); li.appendChild(el('span', 'gc-n', String(it[0]))); li.appendChild(el('span', 'gc-l', it[1])); list.appendChild(li); });
-      body.appendChild(list);
+      colB.appendChild(list);
       var perks = el('ul', 'gc-perks');
       perks.appendChild(el('li', 'gc-plus', 'Plus'));
       plan.perks.forEach(function (t) { perks.appendChild(el('li', null, t)); });
-      body.appendChild(perks);
+      colB.appendChild(perks);
     }
-    if (holiday) { var so = pic('email/gift-holiday-happy.png', 'gc-signoff', 380, 75); so.alt = 'Happy Holidays!'; body.appendChild(so); }
+    if (holiday && !wide) { var so = pic('email/gift-holiday-happy.png', 'gc-signoff', 380, 75); so.alt = 'Happy Holidays!'; body.appendChild(so); }
     card.appendChild(body);
 
     // non-breaking hyphens, so the phone number never splits across two lines
     var NB_PHONE = PHONE.replace(/-/g, '\u2011');
-    card.appendChild(el('div', 'gc-foot', isCert
+    var foot = el('div', 'gc-foot'), footText = isCert
       ? 'To set up your first visit, call or text Window Hero at ' + NB_PHONE + '. There is no deadline to start.'
-      : 'Your official certificate follows by email. Questions? Call or text Window Hero at ' + NB_PHONE + '.'));
+      : 'Your official certificate follows by email. Questions? Call or text Window Hero at ' + NB_PHONE + '.';
+    if (holiday && wide) {
+      foot.appendChild(pic('email/gift-holiday-sprig.png', 'gc-sprig', 180, 39));
+      foot.appendChild(el('span', null, footText));
+      foot.appendChild(pic('email/gift-holiday-sprig.png', 'gc-sprig', 180, 39));
+    } else foot.textContent = footText;
+    card.appendChild(foot);
     target.appendChild(card);
   }
 
