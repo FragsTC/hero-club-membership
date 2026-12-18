@@ -68,7 +68,8 @@ FragsTC/Hero-HubV2, `docs/migrations/20261217190000_hero_club_quotes.sql`.
 
 `public/gift.html` takes an order for a prepaid Hero Club year given as a
 gift. `public/gift-certificate.html` is the office's certificate maker (not
-linked from anywhere). Both draw the card with `gift-cert.js` and
+linked from anywhere); it saves the certificate as a PNG (with
+`public/vendor/html-to-image.js`, MIT) or prints it to PDF. Both draw the card with `gift-cert.js` and
 `gift-cert.css`. The terms and office steps are in `docs/gift/`; the terms page
 customers see, `public/gift-terms.html`, is made from the document with
 `python3 scripts/make-gift-terms.py`, so run that after changing the terms. Gift prices

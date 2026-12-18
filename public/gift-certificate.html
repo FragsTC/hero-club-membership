@@ -36,6 +36,8 @@
   .panel-lights { display: block; width: calc(100% + 36px); max-width: none; margin: 0 -18px; height: auto; }
   .field { border-radius: 8px; }
   .btn { border-radius: 8px; }
+  .btn-2 { background: transparent; color: #fff; border: 1.5px solid var(--line); }
+  .btn[disabled] { opacity: 0.6; cursor: progress; }
 </style>
 </head>
 <body>
@@ -58,11 +60,14 @@
       </select></label>
     <label for="certMessage">Message (optional)
       <textarea class="field" id="certMessage" maxlength="200"></textarea></label>
-    <button type="button" class="btn" id="btnPrint">Print or save as PDF</button>
-    <p class="hint">In the print window, choose "Save as PDF" as the printer to make a file you can attach to an email. The certificate fills one landscape page. Copy the names and message from the order in the Hero Hub.</p>
+    <button type="button" class="btn" id="btnPng">Save as PNG</button>
+    <button type="button" class="btn btn-2" id="btnPrint">Print or save as PDF</button>
+    <p class="hint" id="pngNote" role="status" hidden></p>
+    <p class="hint">"Save as PNG" downloads the certificate as a picture you can attach to an email or text. For a PDF, choose "Save as PDF" as the printer in the print window; it fills one landscape page. Copy the names and message from the order in the Hero Hub.</p>
   </div>
   <div class="print-keep" id="certificate"></div>
 </main>
+<script src="vendor/html-to-image.js"></script>
 <script src="gift-cert.js"></script>
 <script>
 function $(id) { return document.getElementById(id); }
@@ -71,6 +76,35 @@ function draw() {
 }
 ['certTo', 'certFrom', 'certPlan', 'certMessage'].forEach(function(id) { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
 $('btnPrint').addEventListener('click', function() { document.body.classList.add('printing-card'); window.print(); });
+
+// Save as PNG: a picture of the certificate as shown, three times screen size so it stays sharp.
+function pngName() {
+  var who = $('certTo').value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  return 'hero-club-gift-certificate' + (who ? '-' + who : '') + '.png';
+}
+function waitForPictures(node) {
+  return Promise.all(Array.prototype.map.call(node.querySelectorAll('img'), function(i) {
+    return i.complete ? null : new Promise(function(done) { i.addEventListener('load', done); i.addEventListener('error', done); });
+  }));
+}
+$('btnPng').addEventListener('click', function() {
+  var btn = $('btnPng'), note = $('pngNote'), card = document.querySelector('#certificate .gift-card');
+  var opts = { pixelRatio: 3, backgroundColor: '#fffdf8', style: { margin: '0', boxShadow: 'none', borderRadius: '0' } };
+  btn.disabled = true; btn.textContent = 'Making the picture';
+  note.hidden = true;
+  Promise.resolve(document.fonts && document.fonts.ready)
+    .then(function() { return waitForPictures(card); })
+    // Safari leaves pictures and fonts out of the first pass, so the first result is thrown away.
+    .then(function() { return htmlToImage.toPng(card, opts); })
+    .then(function() { return htmlToImage.toPng(card, opts); })
+    .then(function(url) {
+      var a = document.createElement('a'); a.href = url; a.download = pngName();
+      document.body.appendChild(a); a.click(); a.remove();
+      note.textContent = 'Saved ' + pngName() + ' to your downloads.'; note.hidden = false;
+    })
+    .catch(function() { note.textContent = 'The picture could not be made in this browser. Use "Print or save as PDF" instead.'; note.hidden = false; })
+    .then(function() { btn.disabled = false; btn.textContent = 'Save as PNG'; });
+});
 window.addEventListener('afterprint', function() { document.body.classList.remove('printing-card'); });
 draw();
 </script>
