@@ -137,7 +137,7 @@
 
   // ---------- the sequence ----------
   function reset() {
-    [rig, env, cert, flap, flapShade, pocket, liner, seal].forEach(clear);
+    [rig, env, cert, flap, flapShade, pocket, liner, seal].concat([].slice.call(flap.children)).forEach(clear);
     state = 'idle'; bits.length = 0;
     env.classList.remove('open'); env.style.opacity = ''; flap.style.zIndex = ''; cert.style.zIndex = ''; front.style.visibility = ''; back.style.visibility = ''; cert.style.transform = tucked(); rig.style.transform = '';
     tilt.classList.remove('lit', 'twinkle'); ['--rx', '--ry', '--go'].forEach(function (p) { tilt.style.removeProperty(p); });
@@ -196,8 +196,19 @@
     // 3. The flap swings up and over. Past upright it is behind the certificate.
     .then(function () {
       play(flapShade, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, easing: 'ease-out' });
-      setTimeout(function () { flap.style.zIndex = 1; }, 430 * K);
-      return play(flap, [{ transform: 'perspective(1100px) rotateX(0deg)' }, { transform: 'perspective(1100px) rotateX(180deg)' }], { duration: 900, easing: 'cubic-bezier(.45, 0, .15, 1)' });
+      // The turn is sampled from a real hinge: height follows cos(angle), and the flap swells a touch as its tip comes toward you.
+      var D = 1150, N = 24, kf = [], sh = [], i, t, e, th;
+      for (i = 0; i <= N; i++) {
+        t = i / N; e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; th = e * Math.PI;
+        kf.push({ transform: 'scaleX(' + (1 + 0.07 * Math.sin(th)).toFixed(4) + ') scaleY(' + Math.cos(th).toFixed(4) + ')', offset: t });
+        sh.push({ opacity: (0.34 * Math.sin(th)).toFixed(3), offset: t });
+      }
+      var fo = flap.querySelector('.out'), fi = flap.querySelector('.in'), fs = flap.querySelector('.shade');
+      play(fo, [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], { duration: D });
+      play(fi, [{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], { duration: D });
+      play(fs, sh, { duration: D });
+      setTimeout(function () { flap.style.zIndex = 1; }, D * 0.5 * K);
+      return play(flap, kf, { duration: D });
     })
     .then(function () { return sleep(140); })
     // 4. The certificate slides up and out, with a burst of gold from the mouth of the envelope.
@@ -211,7 +222,7 @@
       cert.style.zIndex = 10;
       var fall = { duration: 800, easing: 'cubic-bezier(.5, 0, .9, .4)' };
       [liner, pocket].forEach(function (el) { play(el, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + eh * 2.2 + 'px) rotate(7deg)', opacity: 0 }], fall); });
-      play(flap, [{ transform: 'perspective(1100px) rotateX(180deg)', opacity: 1 }, { transform: 'translateY(' + eh * 2.2 + 'px) rotate(7deg) perspective(1100px) rotateX(180deg)', opacity: 0 }], fall);
+      play(flap, [{ transform: 'scaleY(-1)', opacity: 1 }, { transform: 'translateY(' + eh * 2.2 + 'px) rotate(7deg) scaleY(-1)', opacity: 0 }], fall);
       return play(cert, [{ transform: 'translateY(' + G.y1 + 'px) scale(' + G.s0 + ') rotate(-1.5deg)' }, { transform: 'translateY(' + -g + 'px) scale(1)' }], { duration: 1300, easing: SPRING, delay: 120 });
     })
     // 6. Lights on, a last sparkle, and it is theirs to look at.
