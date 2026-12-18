@@ -137,9 +137,9 @@
 
   // ---------- the sequence ----------
   function reset() {
-    [rig, env, cert, flap, flapShade, pocket, liner, seal].concat([].slice.call(flap.children)).forEach(clear);
+    [rig, env, front, back, cert, flap, flapShade, pocket, liner, seal].concat([].slice.call(flap.children)).forEach(clear);
     state = 'idle'; bits.length = 0;
-    env.classList.remove('open'); env.style.opacity = ''; flap.style.zIndex = ''; cert.style.zIndex = ''; front.style.visibility = ''; back.style.visibility = ''; cert.style.transform = tucked(); rig.style.transform = '';
+    env.classList.remove('open'); env.style.opacity = ''; flap.style.zIndex = ''; cert.style.zIndex = ''; cert.style.transform = tucked(); rig.style.transform = '';
     tilt.classList.remove('lit', 'twinkle'); ['--rx', '--ry', '--go'].forEach(function (p) { tilt.style.removeProperty(p); });
     have = { rx: 0, ry: 0, gx: 50, gy: 50, go: 0 }; want = { rx: 0, ry: 0, gx: 50, gy: 50, go: 0 };
     after.classList.remove('on'); hint.classList.remove('on'); ground.classList.remove('on'); floaty.classList.remove('on');
@@ -152,9 +152,9 @@
     return sleep(350).then(function () {
       ground.classList.add('on');
       return play(env, [
-        { transform: 'translateY(-70vh) translateZ(260px) rotateZ(-16deg) rotateX(42deg) rotateY(-24deg)', opacity: 0 },
+        { transform: 'perspective(1500px) translateY(-70vh) translateZ(260px) rotateZ(-16deg) rotateX(42deg) rotateY(-24deg)', opacity: 0 },
         { opacity: 1, offset: 0.18 },
-        { transform: 'none', opacity: 1 }
+        { transform: 'perspective(1500px) translateY(0vh) translateZ(0px) rotateZ(0deg) rotateX(0deg) rotateY(0deg)', opacity: 1 }
       ], { duration: 1500, easing: SPRING });
     }).then(function () {
       if (state !== 'idle') return;
@@ -166,30 +166,33 @@
     if (state !== 'ready') return;
     state = 'opening'; env.classList.add('open'); hint.classList.remove('on'); floaty.classList.remove('on');
     hov.style.setProperty('--hx', '0deg'); hov.style.setProperty('--hy', '0deg');
-    // Only one side of the envelope is ever drawn: they swap as it passes edge-on.
-    setTimeout(function () { front.style.visibility = 'hidden'; back.style.visibility = 'visible'; }, 1150 * 0.46 * K);
     var g = G.g, eh = G.eh;
 
     // 1. Lift, turn over, and settle a little lower to leave room above for the certificate.
     play(rig, [{ transform: 'none' }, { transform: 'translateY(' + g + 'px)' }], { duration: 1150, easing: 'cubic-bezier(.6, 0, .2, 1)' });
     ground.classList.remove('on');
-    play(env, [
-      { transform: 'none', easing: 'cubic-bezier(.5, 0, .7, .4)' },
-      { transform: 'translateZ(190px) rotateY(88deg) rotateX(9deg) rotateZ(-3deg)', offset: 0.46, easing: 'cubic-bezier(.2, .6, .3, 1)' },
-      { transform: 'translateZ(0) rotateY(180deg)' }
-    ], { duration: 1150 })
+    // The turn is drawn in 2D, sampled from a real spin: width follows cos(angle), it lifts and swells toward you at the
+    // halfway point, and the two sides swap while it is edge-on. Nothing here depends on 3D layers.
+    var TD = 1250, TN = 30, tk = [], ti, tt, te, tth, sn;
+    for (ti = 0; ti <= TN; ti++) {
+      tt = ti / TN; te = tt < 0.5 ? 4 * tt * tt * tt : 1 - Math.pow(-2 * tt + 2, 3) / 2; tth = te * Math.PI; sn = Math.sin(tth);
+      tk.push({ offset: tt, transform: 'translateY(' + (-eh * 0.12 * sn).toFixed(2) + 'px) rotate(' + (-3 * sn).toFixed(2) + 'deg) scale(' + (1 + 0.13 * sn).toFixed(4) + ') skewY(' + (5 * Math.sin(2 * tth)).toFixed(2) + 'deg) scaleX(' + Math.max(0.004, Math.abs(Math.cos(tth))).toFixed(4) + ')' });
+    }
+    play(front, [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], { duration: TD });
+    play(back, [{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.5 }, { opacity: 1 }], { duration: TD });
+    play(env, tk, { duration: TD })
     // 2. The wax seal is one piece: it is pressed, peels up off the paper from one edge, and drops away whole.
     .then(function () { return sleep(260); })
     .then(function () {
-      play(seal, [{ transform: 'translateZ(0) scale(1)' }, { transform: 'translateZ(0) scale(.93)', offset: 0.45 }, { transform: 'translateZ(0) scale(1)' }], { duration: 360, easing: 'ease-out' });
+      play(seal, [{ transform: 'scale(1)' }, { transform: 'scale(.93)', offset: 0.45 }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' });
       return sleep(380);
     })
     .then(function () {
       play(seal, [
-        { transform: 'translateZ(0) perspective(600px) rotateX(0deg) scale(1)', opacity: 1, easing: 'cubic-bezier(.3, 0, .3, 1)' },
-        { transform: 'translateZ(0) perspective(600px) translateY(' + -eh * 0.05 + 'px) rotateX(38deg) scale(1.1)', opacity: 1, offset: 0.34, easing: 'cubic-bezier(.5, 0, .9, .5)' },
-        { transform: 'translateZ(0) perspective(600px) translate(' + eh * 0.16 + 'px, ' + eh * 1.25 + 'px) rotateX(64deg) rotate(38deg) scale(.96)', opacity: 1, offset: 0.9 },
-        { transform: 'translateZ(0) perspective(600px) translate(' + eh * 0.18 + 'px, ' + eh * 1.45 + 'px) rotateX(64deg) rotate(44deg) scale(.96)', opacity: 0 }
+        { transform: 'perspective(600px) rotateX(0deg) scale(1)', opacity: 1, easing: 'cubic-bezier(.3, 0, .3, 1)' },
+        { transform: 'perspective(600px) translateY(' + -eh * 0.05 + 'px) rotateX(38deg) scale(1.1)', opacity: 1, offset: 0.34, easing: 'cubic-bezier(.5, 0, .9, .5)' },
+        { transform: 'perspective(600px) translate(' + eh * 0.16 + 'px, ' + eh * 1.25 + 'px) rotateX(64deg) rotate(38deg) scale(.96)', opacity: 1, offset: 0.9 },
+        { transform: 'perspective(600px) translate(' + eh * 0.18 + 'px, ' + eh * 1.45 + 'px) rotateX(64deg) rotate(44deg) scale(.96)', opacity: 0 }
       ], { duration: 1050 });
       return sleep(430);
     })
