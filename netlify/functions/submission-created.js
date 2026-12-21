@@ -1,5 +1,7 @@
 // Runs each time Netlify accepts a form submission and adds it to the Hero
-// Hub: one item in the "New leads" section of Tim's board.
+// Hub: one item in the "New leads" section of Tim's board, and one request on
+// the Hero Club member list (Hero HQ > Sales > Members), where a manager
+// confirms it once the customer has signed and paid.
 //
 // Two forms are handled:
 //   hero-club-lead   a membership request from the signup page (index.html)
@@ -8,14 +10,19 @@
 // Needs one environment variable on the Netlify project:
 //   HERO_HUB_INTAKE_KEY   the secret the Hero Hub checks before it adds an item
 //
-// The Hub side is the database function public.hero_club_intake; see
-// docs/hero-hub/ in this repository. The address and publishable key below
+// The Hub side is two database functions, public.hero_club_intake (the board)
+// and public.hero_club_member_request (the member list); see docs/hero-hub/ in
+// this repository for the first and docs/migrations/ in the Hero Hub repository
+// for the second. They take the same key. The two calls are independent: if
+// the member list call fails, the board item is still there. The address and publishable key below
 // are public values, the same ones the Hero Hub app itself ships with.
 //
 // If the key is missing or the Hub rejects the item, the request is still
 // safe: it stays in Netlify Forms and the email notification still goes out.
 
-const HUB_URL = 'https://nppnaqupnfxxfbnihcoy.supabase.co/rest/v1/rpc/hero_club_intake';
+const HUB_RPC = 'https://nppnaqupnfxxfbnihcoy.supabase.co/rest/v1/rpc/';
+const HUB_URL = HUB_RPC + 'hero_club_intake';
+const MEMBER_URL = HUB_RPC + 'hero_club_member_request';
 const HUB_PUBLISHABLE_KEY = 'sb_publishable_peAHpAh9Hcb-6A6jwkc9zQ_tgk7gVAL';
 const LEAD_FORM = 'hero-club-lead';
 const GIFT_FORM = 'hero-club-gift';
@@ -128,7 +135,69 @@ function buildGiftItem(d, now) {
   };
 }
 
+// The same submission as a request for the member list. The Hub function
+// reads: form, plan, name, phone, email, address, city, state, zip, size
+// (s, m or l), price, own_home, gift_from, gift_contact, hold_until, quote, note.
+// For a gift the member is the recipient and the buyer is kept beside them;
+// hold_until is the day the gift is given, so nobody calls them before it.
+function sizeLetter(d) {
+  const c = clean(d['size-choice']).toLowerCase();
+  if (c === 's' || c === 'm' || c === 'l') return c;
+  const t = clean(d['home-size']).toLowerCase();
+  if (/over/.test(t)) return 'l';
+  if (/2,?501/.test(t)) return 'm';
+  if (/up to/.test(t)) return 's';
+  return '';
+}
+function buildMemberRequest(form, d) {
+  const base = { address: cut(d.address, 150), city: cut(d.city, 80), state: cut(d.state, 2).toUpperCase(), zip: cut(d.zip, 10), size: sizeLetter(d), price: cut(d.price, 80) };
+  if (form !== GIFT_FORM) {
+    const addons = cut(d.addons, 300);
+    return Object.assign(base, {
+      form: 'lead', plan: clean(d.tier).split(' (')[0].slice(0, 40), name: cut(d.name, 80), phone: cut(d.phone, 30), email: cut(d.email, 120),
+      quote: /^[A-Z0-9]{10}$/i.test(clean(d.quote)) ? clean(d.quote).toUpperCase() : '',
+      note: joined([addons && addons !== 'None' ? 'Add-ons: ' + addons : '', cut(d.notes, 500)], ' / '),
+    });
+  }
+  const own = clean(d['order-for']) === 'For me';
+  const buyer = cut(d['buyer-name'], 70), date = clean(d['deliver-on']);
+  const contact = cut(d['recipient-contact'], 120), isEmail = contact.indexOf('@') > 0;
+  const message = cut(d['gift-message'], 300);
+  return Object.assign(base, {
+    form: 'gift', own_home: own, plan: cut(d.plan, 40),
+    name: own ? (buyer || cut(d['recipient-name'], 70)) : cut(d['recipient-name'], 70),
+    phone: own ? cut(d['buyer-phone'], 30) : (isEmail ? '' : contact.slice(0, 30)),
+    email: own ? cut(d['buyer-email'], 120) : (isEmail ? contact : ''),
+    gift_from: own ? '' : buyer,
+    gift_contact: own ? '' : joined([cut(d['buyer-phone'], 30), cut(d['buyer-email'], 120)], ', '),
+    hold_until: !own && /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : '',
+    note: joined([!own && message ? 'Card message: ' + message : '', cut(d.notes, 500)], ' / '),
+  });
+}
+
+// One call to a Hub function. Never throws: a problem is logged and returned.
+async function callHub(url, body, what) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: HUB_PUBLISHABLE_KEY }, body: JSON.stringify(body), signal: ctrl.signal });
+    const out = await res.json().catch(() => null);
+    if (!res.ok) {
+      console.error('The Hero Hub did not accept the ' + what + ':', res.status, JSON.stringify(out && (out.message || out)));
+      return 'hub error';
+    }
+    console.log('Added to the Hero Hub (' + what + '):', out);
+    return 'ok';
+  } catch (err) {
+    console.error('Could not reach the Hero Hub for the ' + what + ':', err.message);
+    return 'hub unreachable';
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 exports.buildLeadItem = buildLeadItem;
+exports.buildMemberRequest = buildMemberRequest;
 exports.buildGiftItem = buildGiftItem;
 exports.nextBusinessDay = nextBusinessDay;
 
@@ -151,26 +220,9 @@ exports.handler = async (event) => {
 
   const d = payload.data || {};
   const item = form === GIFT_FORM ? buildGiftItem(d) : buildLeadItem(d);
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
-  try {
-    const res = await fetch(HUB_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: HUB_PUBLISHABLE_KEY },
-      body: JSON.stringify({ p_key: key, p_title: item.title, p_contact: item.contact, p_details: item.details, p_due: item.due }),
-      signal: ctrl.signal,
-    });
-    const out = await res.json().catch(() => null);
-    if (!res.ok) {
-      console.error('The Hero Hub did not accept the ' + form + ' submission:', res.status, JSON.stringify(out && (out.message || out)));
-      return { statusCode: 200, body: 'hub error' };
-    }
-    console.log('Added to the Hero Hub as item', out);
-    return { statusCode: 200, body: 'ok' };
-  } catch (err) {
-    console.error('Could not reach the Hero Hub:', err.message);
-    return { statusCode: 200, body: 'hub unreachable' };
-  } finally {
-    clearTimeout(timer);
-  }
+  const [board] = await Promise.all([
+    callHub(HUB_URL, { p_key: key, p_title: item.title, p_contact: item.contact, p_details: item.details, p_due: item.due }, form + ' board item'),
+    callHub(MEMBER_URL, { p_key: key, p: buildMemberRequest(form, d) }, form + ' member request'),
+  ]);
+  return { statusCode: 200, body: board };
 };

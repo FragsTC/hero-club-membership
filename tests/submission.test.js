@@ -98,11 +98,14 @@ function withEnv(key, run) {
 const event = (form, data) => ({ body: JSON.stringify({ payload: { form_name: form, data } }) });
 
 test('the handler posts a signup to the Hero Hub', () => withEnv('k'.repeat(40), async () => {
-  let call = null;
-  global.fetch = async (url, opts) => { call = { url, opts }; return { ok: true, status: 200, json: async () => 'abc-123' }; };
+  const calls = [];
+  global.fetch = async (url, opts) => { calls.push({ url, opts }); return { ok: true, status: 200, json: async () => 'abc-123' }; };
   const res = await fn.handler(event('hero-club-lead', SIGNUP));
   assert.deepStrictEqual(res, { statusCode: 200, body: 'ok' });
+  assert.strictEqual(calls.length, 2);
+  const call = calls.find((c) => c.url.endsWith('/hero_club_intake')), member = calls.find((c) => c.url.endsWith('/hero_club_member_request'));
   assert.strictEqual(call.url, 'https://nppnaqupnfxxfbnihcoy.supabase.co/rest/v1/rpc/hero_club_intake');
+  assert.deepStrictEqual(JSON.parse(member.opts.body), { p_key: 'k'.repeat(40), p: fn.buildMemberRequest('hero-club-lead', SIGNUP) });
   assert.strictEqual(call.opts.method, 'POST');
   assert.ok(call.opts.headers.apikey.startsWith('sb_publishable_'));
   const body = JSON.parse(call.opts.body);
@@ -114,7 +117,7 @@ test('the handler posts a signup to the Hero Hub', () => withEnv('k'.repeat(40),
 
 test('the handler posts a gift order to the Hero Hub', () => withEnv('k'.repeat(40), async () => {
   let body = null;
-  global.fetch = async (url, opts) => { body = JSON.parse(opts.body); return { ok: true, status: 200, json: async () => 'abc-123' }; };
+  global.fetch = async (url, opts) => { if (url.endsWith('/hero_club_intake')) body = JSON.parse(opts.body); return { ok: true, status: 200, json: async () => 'abc-123' }; };
   assert.strictEqual((await fn.handler(event('hero-club-gift', GIFT))).body, 'ok');
   assert.strictEqual(body.p_title, 'Gift: Silver for Sam Parent (from Pat Buyer)');
 }));
@@ -127,7 +130,10 @@ test('the handler never fails the form, whatever goes wrong', () => withEnv('k'.
   assert.deepStrictEqual(await fn.handler(event('hero-club-gift', GIFT)), { statusCode: 200, body: 'hub error' });
   assert.deepStrictEqual(await fn.handler(event('some-other-form', {})), { statusCode: 200, body: 'ignored' });
   assert.deepStrictEqual(await fn.handler({ body: 'not json' }), { statusCode: 200, body: 'ignored' });
-  assert.strictEqual(called, 2);
+  assert.strictEqual(called, 4);   // two submissions, two calls each
+  // The member list being down does not change the answer: the board item is what counts.
+  global.fetch = async (url) => { if (url.endsWith('/hero_club_member_request')) throw new Error('down'); return { ok: true, status: 200, json: async () => 'abc-123' }; };
+  assert.deepStrictEqual(await fn.handler(event('hero-club-lead', SIGNUP)), { statusCode: 200, body: 'ok' });
 }));
 
 test('without the key the handler does nothing and says so', () => withEnv(null, async () => {
@@ -143,4 +149,34 @@ test('a signup from a personal quote page says so', () => {
   assert.match(lines[0], /^HERO CLUB SIGNUP FROM A PERSONAL QUOTE PAGE\./);
   assert.ok(lines.includes('Personal quote: K7X2Q9MNPR (Hero HQ > Hero Club > Sent Pages)'));
   assert.strictEqual(fn.buildLeadItem({ ...SIGNUP, quote: 'bad code!' }, TUESDAY).title, 'Hero Club: Silver, Pat Example');
+});
+
+test('a signup becomes a request for the member list', () => {
+  const r = fn.buildMemberRequest('hero-club-lead', Object.assign({ 'size-choice': 's', quote: 'abcdefgh23' }, SIGNUP));
+  assert.deepStrictEqual(r, {
+    address: '1 Test Lane', city: 'Raleigh', state: 'NC', zip: '27601', size: 's', price: '$80/month after $108 down payment',
+    form: 'lead', plan: 'Silver', name: 'Pat Example', phone: '919 555 0100', email: 'pat@example.com', quote: 'ABCDEFGH23',
+    note: 'Add-ons: Skylight Cleaning, Sill Detailing / Gate code 12',
+  });
+  // No size radio sent: the size comes from the home-size words.
+  assert.strictEqual(fn.buildMemberRequest('hero-club-lead', SIGNUP).size, 's');
+  assert.strictEqual(fn.buildMemberRequest('hero-club-lead', { 'home-size': '2,501 to 3,500 sq ft' }).size, 'm');
+  assert.strictEqual(fn.buildMemberRequest('hero-club-lead', { 'home-size': 'over 3,500 sq ft' }).size, 'l');
+});
+
+test('a gift order names the recipient as the member and holds until the gift day', () => {
+  const r = fn.buildMemberRequest('hero-club-gift', GIFT);
+  assert.strictEqual(r.form, 'gift'); assert.strictEqual(r.own_home, false);
+  assert.strictEqual(r.name, 'Sam Parent'); assert.strictEqual(r.phone, '919-555-0199'); assert.strictEqual(r.email, '');
+  assert.strictEqual(r.gift_from, 'Pat Buyer'); assert.strictEqual(r.gift_contact, '(919) 555-0100, pat@example.com');
+  assert.strictEqual(r.hold_until, '2026-12-25'); assert.strictEqual(r.plan, 'Silver'); assert.strictEqual(r.size, 's');
+  assert.strictEqual(r.note, 'Card message: Merry Christmas, Mom! / Call me first');
+  assert.strictEqual(fn.buildMemberRequest('hero-club-gift', Object.assign({}, GIFT, { 'recipient-contact': 'sam@example.com' })).email, 'sam@example.com');
+});
+
+test('an order for the buyer\'s own home is the buyer, with no hold', () => {
+  const r = fn.buildMemberRequest('hero-club-gift', Object.assign({}, GIFT, { 'order-for': 'For me', 'recipient-name': 'Pat Buyer' }));
+  assert.strictEqual(r.own_home, true); assert.strictEqual(r.name, 'Pat Buyer');
+  assert.strictEqual(r.phone, '(919) 555-0100'); assert.strictEqual(r.email, 'pat@example.com');
+  assert.strictEqual(r.gift_from, ''); assert.strictEqual(r.hold_until, ''); assert.strictEqual(r.note, 'Call me first');
 });
