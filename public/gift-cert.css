@@ -138,7 +138,7 @@
    from the card's own width (cqw), so the page, the PNG and the print are one picture. */
 .gift-card.gc-tall { --gc-night: #003b64; container-type: inline-size; position: relative; max-width: 400px; aspect-ratio: 4 / 6; display: flex; flex-direction: column; border-radius: 1cqw; background: #fffdf8; }
 .gift-card.gc-tall.gc-holiday::after { content: none; }
-.gift-card.gc-tall .gc-top { flex: none; position: relative; height: 39cqw; display: flex; flex-direction: column; align-items: center; padding: 9.6cqw 5cqw 0; border: 0; box-shadow: none;
+.gift-card.gc-tall .gc-top { flex: none; position: relative; height: 35cqw; display: flex; flex-direction: column; align-items: center; padding: 8.9cqw 5cqw 0; border: 0; box-shadow: none;
   background:
     radial-gradient(circle at 7% 34%, rgba(255,255,255,0.70) 0 0.28cqw, transparent 0.34cqw),
     radial-gradient(circle at 15% 62%, rgba(255,255,255,0.45) 0 0.22cqw, transparent 0.28cqw),
@@ -152,42 +152,42 @@
 .gift-card.gc-tall .gc-lights { position: absolute; top: 0; left: 0; width: 100%; max-width: none; height: auto; margin: 0; }
 .gift-card.gc-tall .gc-brand { display: block; position: relative; }
 .gift-card.gc-tall .gc-brand::before, .gift-card.gc-tall .gc-brand::after { content: none; }
-.gift-card.gc-tall .gc-brand img { display: block; width: 23cqw; max-width: none; }
-.gift-card.gc-tall .gc-kind { position: relative; margin: 1.9cqw 0 0; font-size: 3.9cqw; line-height: 1.2; letter-spacing: 0.34em; text-indent: 0.34em; white-space: nowrap; }
-.gift-card.gc-tall .gc-greet { position: relative; display: block; width: 31cqw; max-width: none; height: auto; margin-top: 0.9cqw; }
+.gift-card.gc-tall .gc-brand img { display: block; width: 20cqw; max-width: none; }
+.gift-card.gc-tall .gc-kind { position: relative; margin: 1.5cqw 0 0; font-size: 3.8cqw; line-height: 1.2; letter-spacing: 0.34em; text-indent: 0.34em; white-space: nowrap; }
+.gift-card.gc-tall .gc-greet { position: relative; display: block; width: 28cqw; max-width: none; height: auto; margin-top: 0.6cqw; }
 /* The ribbon: its middle line sits on the edge between header and body. */
-.gift-card.gc-tall .gc-ribbon { position: absolute; left: 0; right: 0; top: 32.2cqw; height: 13.6cqw; pointer-events: none;
+.gift-card.gc-tall .gc-ribbon { position: absolute; left: 0; right: 0; top: 28.9cqw; height: 12.2cqw; pointer-events: none;
   background: url(email/gift-holiday-bow.png) center / auto 100% no-repeat, url(email/gift-holiday-ribbon.png) left top / auto 100% repeat-x; }
-.gift-card.gc-tall .gc-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 2.6cqw; padding: 7.5cqw 7cqw 2cqw; }
+.gift-card.gc-tall .gc-body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 2.2cqw; padding: 6.6cqw 5.5cqw 1.4cqw; }
 .gift-card.gc-tall .gc-body > * { margin-top: 0; margin-bottom: 0; }
-.gift-card.gc-tall .gc-lead { font-size: 3.7cqw; line-height: 1.2; margin-bottom: -2.2cqw; }
-.gift-card.gc-tall .gc-plan { font-size: 8.4cqw; white-space: nowrap; }
+.gift-card.gc-tall .gc-lead { font-size: 4cqw; line-height: 1.2; margin-bottom: -2.2cqw; }
+.gift-card.gc-tall .gc-plan { font-size: 9.2cqw; white-space: nowrap; }
 .gift-card.gc-tall .gc-who { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 5cqw; }
 .gift-card.gc-tall .gc-who > div { display: flex; flex-direction: column; }
 .gift-card.gc-tall .gc-who > div:only-child { grid-column: 1 / -1; }
-.gift-card.gc-tall .gc-who dt { font-size: 2.5cqw; }
-.gift-card.gc-tall .gc-who dd { font-size: 4.3cqw; line-height: 1.25; padding: 0 0 0.7cqw; height: 100%; }
-.gift-card.gc-tall .gc-message { font-size: 3.5cqw; line-height: 1.3; max-width: none; }
-.gift-card.gc-tall .gc-includes { font-size: 3.3cqw; line-height: 1.25; }
-.gift-card.gc-tall .gc-items { padding: 2cqw 0; flex-wrap: nowrap; row-gap: 0; }
-.gift-card.gc-tall .gc-items li { flex: 1 1 0; padding: 0 1cqw; border-left: 1px solid #e6d3a6; }
+.gift-card.gc-tall .gc-who dt { font-size: 2.9cqw; }
+.gift-card.gc-tall .gc-who dd { font-size: 5.1cqw; line-height: 1.25; padding: 0 0 0.7cqw; height: 100%; }
+.gift-card.gc-tall .gc-message { font-size: 4.1cqw; line-height: 1.3; max-width: none; }
+.gift-card.gc-tall .gc-includes { font-size: 3.7cqw; line-height: 1.25; }
+.gift-card.gc-tall .gc-items { padding: 1.8cqw 0; flex-wrap: nowrap; row-gap: 0; }
+.gift-card.gc-tall .gc-items li { flex: 1 1 0; padding: 0 0.6cqw; border-left: 1px solid #e6d3a6; }
 .gift-card.gc-tall .gc-items li:first-child { border-left: 0; }
-.gift-card.gc-tall .gc-items .gc-n { font-size: 7.6cqw; }
-.gift-card.gc-tall .gc-items .gc-l { font-size: 2.7cqw; line-height: 1.2; margin-top: 0.6cqw; }
-.gift-card.gc-tall .gc-perks { font-size: 2.8cqw; line-height: 1.5; gap: 0.2cqw 0; }
-.gift-card.gc-tall .gc-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; background: var(--gc-night); font-size: 2.75cqw; line-height: 1.4; padding: 2.2cqw 3cqw; }
-.gift-card.gc-tall .gc-foot .gc-sprig { display: block; flex: none; width: 13cqw; max-width: none; height: auto; margin: 0; }
-.gift-card.gc-tall .gc-foot .gc-sprig:last-child { transform: scaleX(-1); }
+.gift-card.gc-tall .gc-items .gc-n { font-size: 8.4cqw; }
+.gift-card.gc-tall .gc-items .gc-l { font-size: 3.25cqw; line-height: 1.2; margin-top: 0.6cqw; }
+.gift-card.gc-tall .gc-perks { font-size: 3.15cqw; line-height: 1.45; gap: 0.2cqw 0; }
+.gift-card.gc-tall .gc-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; background: var(--gc-night); font-size: 3.3cqw; line-height: 1.35; padding: 2cqw 3cqw; justify-content: center; text-align: center; }
+/* No sprigs here: the footer line needs the whole width to stay at a readable size on two lines. */
+.gift-card.gc-tall .gc-foot .gc-sprig { display: none; }
 /* Long names or a long message: everything in the body steps down a size so it still fits. */
 .gift-card.gc-tall.gc-dense .gc-body { gap: 1.9cqw; padding-top: 6.6cqw; }
-.gift-card.gc-tall.gc-dense .gc-plan { font-size: 7.4cqw; }
-.gift-card.gc-tall.gc-dense .gc-who dd { font-size: 3.5cqw; }
-.gift-card.gc-tall.gc-dense .gc-message { font-size: 2.9cqw; }
-.gift-card.gc-tall.gc-dense .gc-includes { font-size: 2.9cqw; }
+.gift-card.gc-tall.gc-dense .gc-plan { font-size: 7.8cqw; }
+.gift-card.gc-tall.gc-dense .gc-who dd { font-size: 3.9cqw; }
+.gift-card.gc-tall.gc-dense .gc-message { font-size: 3.3cqw; }
+.gift-card.gc-tall.gc-dense .gc-includes { font-size: 3.2cqw; }
 .gift-card.gc-tall.gc-dense .gc-items { padding: 1.4cqw 0; }
-.gift-card.gc-tall.gc-dense .gc-items .gc-n { font-size: 6.4cqw; }
-.gift-card.gc-tall.gc-dense .gc-items .gc-l { font-size: 2.5cqw; }
-.gift-card.gc-tall.gc-dense .gc-perks { font-size: 2.55cqw; }
+.gift-card.gc-tall.gc-dense .gc-items .gc-n { font-size: 6.8cqw; }
+.gift-card.gc-tall.gc-dense .gc-items .gc-l { font-size: 2.9cqw; }
+.gift-card.gc-tall.gc-dense .gc-perks { font-size: 2.95cqw; }
 /* The very longest names and message a person can type. */
 .gift-card.gc-tall .gc-who dd, .gift-card.gc-tall .gc-message { overflow-wrap: anywhere; }
 .gift-card.gc-tall.gc-dense2 .gc-body { gap: 1.3cqw; padding-top: 6cqw; padding-bottom: 1.2cqw; }

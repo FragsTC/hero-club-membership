@@ -63,12 +63,6 @@
     colA.appendChild(who);
 
     var message = tidy(d.message, 300);
-    // Tall has a fixed height, so long names or a long message step the body text down a size or two.
-    if (tall) {
-      var longest = Math.max(tidy(d.to, 80).length, tidy(d.from, 80).length);
-      if (message.length > 90 || longest > 24) card.classList.add('gc-dense');
-      if (message.length > 160 || longest > 44) card.classList.add('gc-dense2');
-    }
     if (message) colA.appendChild(el('p', 'gc-message', '\u201c' + message + '\u201d'));
     if (plan) {
       colB.appendChild(el('p', 'gc-includes', 'Twelve months of home care, all scheduled for you'));
@@ -95,6 +89,18 @@
     } else foot.textContent = footText;
     card.appendChild(foot);
     target.appendChild(card);
+    // Tall has a fixed height, so text that does not fit steps the body down a size, then one more.
+    // Measured on the page, and again once the fonts have loaded, since they change how lines wrap.
+    if (tall) {
+      var fit = function () {
+        if (!card.isConnected) return;
+        card.classList.remove('gc-dense', 'gc-dense2');
+        if (body.scrollHeight > body.clientHeight + 1) card.classList.add('gc-dense');
+        if (body.scrollHeight > body.clientHeight + 1) card.classList.add('gc-dense2');
+      };
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
   }
 
   root.HeroGift = { render: render, PLANS: PLANS, PHONE: PHONE };
