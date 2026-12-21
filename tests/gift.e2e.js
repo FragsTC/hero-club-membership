@@ -333,7 +333,7 @@ async function fill(page, over = {}, stopAt = 6) {
       assert.strictEqual(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, nofollow');
       assert.strictEqual(await page.locator('#envTo').innerText(), 'Robin <i>Sample</i>', 'the envelope is addressed to the recipient, as text');
       assert.strictEqual(await page.locator('#envFrom').innerText(), 'Casey Sample');
-      assert.strictEqual(await page.locator('#envelope i').count(), 0, 'typed markup stays text');
+      assert.strictEqual(await page.locator('#envTo i').count(), 0, 'typed markup stays text');
       const cert = (await page.locator('#certificate').innerText()).toLowerCase();
       for (const t of ['robin <i>sample</i>', 'casey sample', 'bronze', 'enjoy!']) assert.ok(cert.includes(t), 'the certificate shows ' + t);
       assert.deepStrictEqual(await page.evaluate(() => [...document.images].filter((i) => i.complete && !i.naturalWidth).map((i) => i.src)), [], 'every picture loads from a /g/ address');
@@ -365,7 +365,7 @@ async function fill(page, over = {}, stopAt = 6) {
       await page.waitForSelector('#gone', { state: 'visible' });
       assert.strictEqual(await page.locator('#goneTitle').innerText(), 'This gift link is not available', url);
       assert.strictEqual(st.calls.length, asked, url + ' asks Hero HQ ' + asked + ' time(s)');
-      assert.ok(!(await page.locator('#envelope').isVisible()) && !(await page.locator('#btnRetry').isVisible()), 'no envelope and nothing to retry');
+      assert.ok(!(await page.locator('#env').isVisible()) && !(await page.locator('#btnRetry').isVisible()), 'no envelope and nothing to retry');
       assert.ok((await page.locator('#gone a').getAttribute('href')).startsWith('tel:'), 'a way to reach the office');
       assert.deepStrictEqual(st.errs, []);
       await ctx.close();

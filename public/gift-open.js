@@ -34,7 +34,7 @@
   var scene = $('scene'), rig = $('rig'), floaty = $('floaty'), hov = $('hov'), env = $('env'), ground = $('ground');
   var cert = $('cert'), tilt = $('tilt'), flap = $('flap'), flapShade = $('flapShade'), pocket = $('pocket'), seal = $('seal');
   var liner = env.querySelector('.liner'), front = env.querySelector('.front'), back = env.querySelector('.back'), hint = $('hint'), after = $('after');
-  var G = {}; // sizes, set by layout()
+  var G = {}, RATIO = 6.5 / 4.75; // sizes, set by layout(); the envelope's width over its height
   var state = 'idle'; // idle -> ready -> opening -> shown
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms * K); }); }
@@ -74,10 +74,11 @@
     var vw = window.innerWidth, vh = window.innerHeight;
     // The certificate is a 4 x 6 portrait: as big as fits the screen, so it reads on a phone held upright.
     var cw = Math.max(250, Math.min(vw * 0.9, 460, (vh - 200) * 4 / 6)), ch = cw * 6 / 4;
-    var ew = Math.min(vw * 0.86, 700), eh = ew / 2.3;
+    // The envelope is a card envelope (6.5 x 4.75), the kind a 4 x 6 card is posted in.
+    var ew = Math.min(vw * 0.86, 520, vh * 0.42 * RATIO), eh = ew / RATIO;
     var yc = Math.max(ch / 2 + 28, vh * 0.4);
     // Inside the envelope it lies on its side, as a tall card does in a wide envelope.
-    var s0 = Math.min(ew * 0.94 / ch, eh * 0.88 / cw), y0 = eh * 0.03, y1 = -(eh * 0.5 + cw * s0 * 0.5 + 14), g = -y1 * 0.5;
+    var s0 = Math.min(ew * 0.92 / ch, eh * 0.9 / cw), y0 = eh * 0.03, y1 = -(eh * 0.5 + cw * s0 * 0.5 + 14), g = -y1 * 0.5;
     G = { cw: cw, ch: ch, ew: ew, eh: eh, yc: yc, s0: s0, y0: y0, y1: y1, g: g };
     var st = document.documentElement.style;
     st.setProperty('--cw', cw + 'px'); st.setProperty('--ch', ch + 'px'); st.setProperty('--ew', ew + 'px'); st.setProperty('--eh', eh + 'px'); st.setProperty('--yc', yc + 'px');
