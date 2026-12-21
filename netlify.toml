@@ -17,3 +17,16 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Referrer-Policy = "no-referrer"
+
+# Gift envelope links: /g/<code> is the envelope page, which loads that gift
+# from the Hero Hub. Kept out of search engines.
+[[redirects]]
+  from = "/g/*"
+  to = "/gift-open.html"
+  status = 200
+
+[[headers]]
+  for = "/g/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Referrer-Policy = "no-referrer"

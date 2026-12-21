@@ -68,12 +68,33 @@ FragsTC/Hero-HubV2, `docs/migrations/20261217190000_hero_club_quotes.sql`.
 
 `public/gift.html` takes an order for a prepaid Hero Club year given as a
 gift. `public/gift-certificate.html` is the office's certificate maker (not
-linked from anywhere). Both draw the card with `gift-cert.js` and
+linked from anywhere); it makes a 4 x 6 inch portrait certificate (the default, made to be read on a
+phone) or an 8.5 x 3.5 inch landscape one, and saves it as a PNG (with
+`public/vendor/html-to-image.js`, MIT) or prints it to PDF. Both draw the card with `gift-cert.js` and
 `gift-cert.css`. The terms and office steps are in `docs/gift/`; the terms page
 customers see, `public/gift-terms.html`, is made from the document with
 `python3 scripts/make-gift-terms.py`, so run that after changing the terms. Gift prices
 on the page must be each plan's year total; `scripts/check-agreement.js`
 checks them.
+
+### Gift links
+
+`/g/<code>` is the gift as the recipient opens it: an envelope addressed to
+them, which turns over, opens and presents the portrait certificate (`gift-open.html`,
+`gift-open.js`). The gift is saved in the Hero Hub database (`hub_hc_gifts`)
+with a random 10-character code and holds only the recipient's name, the
+giver's name, the plan and the message. The page loads it with the public RPC
+`hero_club_gift_get`, which also records the first time it was opened. A code
+that is wrong, turned off or past its date shows "This gift link is not
+available" with the office number. Links work as soon as they are made and for
+one year after the give date. `netlify.toml` serves `/g/*` from
+`gift-open.html` and keeps it out of search. `gift-open.html` on its own
+address is a sample with made-up names. The envelope and flap turn in 2D on
+purpose: iPhone Safari drops 3D layers mid-turn. **No customer names in this
+repository**; gifts are made in the database (`hero_club_gift_create`). The
+database side is in FragsTC/Hero-HubV2,
+`docs/migrations/20261218190000_hero_club_gifts.sql`. The design is in
+`docs/superpowers/specs/2026-12-18-gift-envelope-links-design.md`.
 
 ## Membership agreement
 
