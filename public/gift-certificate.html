@@ -38,7 +38,7 @@
   .btn { border-radius: 8px; }
   .btn-2 { background: transparent; color: #fff; border: 1.5px solid var(--line); }
   .btn[disabled] { opacity: 0.6; cursor: progress; }
-  /* Off-screen copy of the certificate at 850 px wide; the PNG is taken from it at three times that, 2550 x 1050 (8.5 x 3.5 inches at 300 dpi). */
+  /* Off-screen copy of the certificate (400 px wide for portrait, 850 for landscape); the PNG is taken from it at three times that, which is 300 dpi. */
   #pngStage { position: fixed; left: -10000px; top: 0; width: 850px; }
 </style>
 </head>
@@ -60,12 +60,17 @@
         <option value="silver" selected>Silver</option>
         <option value="gold">Gold</option>
       </select></label>
+    <label for="certShape">Shape
+      <select class="field" id="certShape">
+        <option value="tall" selected>Portrait, 4 x 6 (best on a phone)</option>
+        <option value="wide">Landscape, 8.5 x 3.5 (fits a business envelope)</option>
+      </select></label>
     <label for="certMessage">Message (optional)
       <textarea class="field" id="certMessage" maxlength="200"></textarea></label>
     <button type="button" class="btn" id="btnPng">Save as PNG</button>
     <button type="button" class="btn btn-2" id="btnPrint">Print or save as PDF</button>
     <p class="hint" id="pngNote" role="status" hidden></p>
-    <p class="hint">The certificate is 8.5 x 3.5 inches, the size that fits a business envelope. "Save as PNG" downloads it as a picture you can attach to an email or text. For a PDF, choose "Save as PDF" as the printer in the print window; it prints at its real size on a landscape page. Copy the names and message from the order in the Hero Hub.</p>
+    <p class="hint">Portrait is 4 x 6 inches and reads well on a phone. Landscape is 8.5 x 3.5 inches, the size that fits a business envelope. "Save as PNG" downloads it as a picture you can attach to an email or text. For a PDF, choose "Save as PDF" as the printer in the print window; it prints at its real size.</p>
   </div>
   <div class="print-keep" id="certificate"></div>
 </main>
@@ -75,13 +80,13 @@
 <script>
 function $(id) { return document.getElementById(id); }
 function drawInto(target) {
-  HeroGift.render(target, { to: $('certTo').value, from: $('certFrom').value, plan: $('certPlan').value, message: $('certMessage').value, kind: 'certificate', theme: 'holiday', size: 'wide' });
+  HeroGift.render(target, { to: $('certTo').value, from: $('certFrom').value, plan: $('certPlan').value, message: $('certMessage').value, kind: 'certificate', theme: 'holiday', size: $('certShape').value });
 }
 function draw() { drawInto($('certificate')); }
-['certTo', 'certFrom', 'certPlan', 'certMessage'].forEach(function(id) { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
+['certTo', 'certFrom', 'certPlan', 'certShape', 'certMessage'].forEach(function(id) { $(id).addEventListener('input', draw); $(id).addEventListener('change', draw); });
 $('btnPrint').addEventListener('click', function() { document.body.classList.add('printing-card'); window.print(); });
 
-// Save as PNG: a 2550 x 1050 picture, which is 8.5 x 3.5 inches at print quality.
+// Save as PNG at print quality: 1200 x 1800 for portrait (4 x 6 inches), 2550 x 1050 for landscape (8.5 x 3.5).
 function pngName() {
   var who = $('certTo').value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
   return 'hero-club-gift-certificate' + (who ? '-' + who : '') + '.png';
@@ -93,9 +98,11 @@ function waitForPictures(node) {
 }
 $('btnPng').addEventListener('click', function() {
   var btn = $('btnPng'), note = $('pngNote'), stage = $('pngStage');
+  var tall = $('certShape').value === 'tall', w = tall ? 400 : 850, h = tall ? 600 : 350;
+  stage.style.width = w + 'px';
   drawInto(stage);
   var card = stage.querySelector('.gift-card');
-  var opts = { pixelRatio: 3, width: 850, height: 350, backgroundColor: '#fffdf8', style: { margin: '0', boxShadow: 'none', borderRadius: '0' } };
+  var opts = { pixelRatio: 3, width: w, height: h, backgroundColor: '#fffdf8', style: { margin: '0', boxShadow: 'none', borderRadius: '0' } };
   btn.disabled = true; btn.textContent = 'Making the picture';
   note.hidden = true;
   Promise.resolve(document.fonts && document.fonts.ready)

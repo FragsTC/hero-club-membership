@@ -68,7 +68,8 @@ FragsTC/Hero-HubV2, `docs/migrations/20261217190000_hero_club_quotes.sql`.
 
 `public/gift.html` takes an order for a prepaid Hero Club year given as a
 gift. `public/gift-certificate.html` is the office's certificate maker (not
-linked from anywhere); it makes an 8.5 x 3.5 inch certificate and saves it as a PNG (with
+linked from anywhere); it makes a 4 x 6 inch portrait certificate (the default, made to be read on a
+phone) or an 8.5 x 3.5 inch landscape one, and saves it as a PNG (with
 `public/vendor/html-to-image.js`, MIT) or prints it to PDF. Both draw the card with `gift-cert.js` and
 `gift-cert.css`. The terms and office steps are in `docs/gift/`; the terms page
 customers see, `public/gift-terms.html`, is made from the document with
@@ -79,7 +80,7 @@ checks them.
 ### Gift links
 
 `/g/<code>` is the gift as the recipient opens it: an envelope addressed to
-them, which turns over, opens and presents the certificate (`gift-open.html`,
+them, which turns over, opens and presents the portrait certificate (`gift-open.html`,
 `gift-open.js`). The gift is saved in the Hero Hub database (`hub_hc_gifts`)
 with a random 10-character code and holds only the recipient's name, the
 giver's name, the plan and the message. The page loads it with the public RPC

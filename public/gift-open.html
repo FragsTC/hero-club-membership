@@ -92,9 +92,9 @@
 
   /* The certificate. Laid out at its final size and scaled down inside the envelope, so it is sharp at the end. */
   .cert { left: 50%; top: 50%; z-index: 2; width: var(--cw); height: var(--ch); margin: calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2); }
-  .tilt { position: relative; width: 100%; height: 100%; transform: perspective(1500px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); border-radius: calc(var(--cw) * 0.005);
+  .tilt { position: relative; width: 100%; height: 100%; transform: perspective(1500px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); border-radius: calc(var(--cw) * 0.01);
     box-shadow: calc(var(--ry, 0deg) / 1deg * -2.2px) calc(26px + var(--rx, 0deg) / 1deg * 2.2px) 60px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.35); }
-  .tilt .gift-card.gc-wide { max-width: none; width: 100%; margin: 0; box-shadow: none; }
+  .tilt .gift-card.gc-tall { max-width: none; width: 100%; margin: 0; box-shadow: none; }
   .sheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--go, 0); transition: opacity 0.4s; mix-blend-mode: soft-light;
     background: radial-gradient(42% 90% at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.9), rgba(255,255,255,0.15) 55%, transparent 75%); }
   .sheen.b { mix-blend-mode: normal; opacity: calc(var(--go, 0) * 0.5);
@@ -120,7 +120,6 @@
   .after { position: absolute; left: 0; right: 0; top: calc(var(--yc) + var(--ch) / 2 + 30px); padding: 0 18px 28px; text-align: center; opacity: 0; transform: translateY(14px); transition: opacity 0.7s, transform 0.7s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
   .after.on { opacity: 1; transform: none; pointer-events: auto; }
   .after .giver { margin: 0; font-family: 'Great Vibes', cursive; font-size: clamp(1.7rem, 3.4vw, 2.3rem); line-height: 1.2; color: #f3cf7a; }
-  .after .turn { margin: 4px 0 0; font-size: 0.85rem; color: #9db3c7; }
   .after .row { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
   .btn { min-height: 50px; padding: 10px 22px; border-radius: 8px; border: 0; background: var(--yellow); color: #00263f; font-family: 'Barlow', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
   .btn.line { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #6f8ba3; }
@@ -128,7 +127,7 @@
   .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
   .btn[disabled] { opacity: 0.6; cursor: progress; }
   .note { margin: 10px 0 0; font-size: 0.85rem; color: #9db3c7; }
-  #pngStage { position: fixed; left: -10000px; top: 0; width: 850px; }
+  #pngStage { position: fixed; left: -10000px; top: 0; width: 400px; }
 </style>
 </head>
 <body>
@@ -172,7 +171,6 @@
   <p class="hint" id="hint">Tap to open</p>
   <div class="after" id="after">
     <p class="giver" id="giver"></p>
-    <p class="turn" id="turn" hidden>Turn your phone sideways for a closer look.</p>
     <div class="row">
       <button type="button" class="btn" id="btnSave">Save the certificate</button>
       <a class="btn line" href="tel:+19197464485">Call or text 919-746-4485</a>

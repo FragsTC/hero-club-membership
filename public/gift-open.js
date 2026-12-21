@@ -55,7 +55,7 @@
     lights();
   }
   function draw(target) {
-    HeroGift.render(target, { to: gift.to, from: gift.from, plan: gift.plan, message: gift.message, kind: 'certificate', theme: 'holiday', size: 'wide' });
+    HeroGift.render(target, { to: gift.to, from: gift.from, plan: gift.plan, message: gift.message, kind: 'certificate', theme: 'holiday', size: 'tall' });
     // A gift with no giver's name leaves the From line off, where the office's maker leaves it blank to write in.
     if (!gift.from) Array.prototype.forEach.call(target.querySelectorAll('dt'), function (dt) { if (dt.textContent === 'From') dt.parentNode.remove(); });
   }
@@ -72,20 +72,21 @@
   // ---------- sizes ----------
   function layout() {
     var vw = window.innerWidth, vh = window.innerHeight;
-    var cw = Math.max(280, Math.min(vw * 0.94, 980, (vh - 250) * 8.5 / 3.5)), ch = cw * 3.5 / 8.5;
-    var ew = Math.min(vw * 0.86, 700, cw / 0.94), eh = ew / 2.3;
+    // The certificate is a 4 x 6 portrait: as big as fits the screen, so it reads on a phone held upright.
+    var cw = Math.max(250, Math.min(vw * 0.9, 460, (vh - 200) * 4 / 6)), ch = cw * 6 / 4;
+    var ew = Math.min(vw * 0.86, 700), eh = ew / 2.3;
     var yc = Math.max(ch / 2 + 28, vh * 0.4);
-    var s0 = ew * 0.94 / cw, y0 = eh * 0.05, y1 = -(eh * 0.5 + ch * s0 * 0.5 + 14), g = -y1 * 0.5;
+    // Inside the envelope it lies on its side, as a tall card does in a wide envelope.
+    var s0 = Math.min(ew * 0.94 / ch, eh * 0.88 / cw), y0 = eh * 0.03, y1 = -(eh * 0.5 + cw * s0 * 0.5 + 14), g = -y1 * 0.5;
     G = { cw: cw, ch: ch, ew: ew, eh: eh, yc: yc, s0: s0, y0: y0, y1: y1, g: g };
     var st = document.documentElement.style;
     st.setProperty('--cw', cw + 'px'); st.setProperty('--ch', ch + 'px'); st.setProperty('--ew', ew + 'px'); st.setProperty('--eh', eh + 'px'); st.setProperty('--yc', yc + 'px');
     scene.style.minHeight = Math.max(vh, yc + ch / 2 + 250) + 'px';
-    $('turn').hidden = !(vw < 560 && vh > vw);
     if (state === 'shown') { clear(cert); cert.style.transform = 'none'; clear(rig); rig.style.transform = 'none'; }
     else if (state !== 'opening') cert.style.transform = tucked();
     sizeCanvas(snow); sizeCanvas(sparks);
   }
-  function tucked() { return 'translateY(' + G.y0 + 'px) scale(' + G.s0 + ')'; }
+  function tucked() { return 'translateY(' + G.y0 + 'px) rotate(-90deg) scale(' + G.s0 + ')'; }
 
   // ---------- snow and sparkles ----------
   var snow = $('snow'), sparks = $('sparks'), flakes = [], bits = [], dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -237,7 +238,7 @@
     .then(function () {
       var r = pocket.getBoundingClientRect(), s = scene.getBoundingClientRect();
       burst(r.left + r.width / 2 - s.left, r.top + r.height * 0.2 - s.top, 70, 620, true);
-      return play(cert, [{ transform: tucked() }, { transform: 'translateY(' + G.y1 + 'px) scale(' + G.s0 + ') rotate(-1.5deg)' }], { duration: 950, easing: 'cubic-bezier(.3, 1.25, .5, 1)' });
+      return play(cert, [{ transform: tucked() }, { transform: 'translateY(' + G.y1 + 'px) rotate(-88deg) scale(' + G.s0 + ')' }], { duration: 950, easing: 'cubic-bezier(.3, 1.25, .5, 1)' });
     })
     // 5. The envelope falls away and the certificate grows into place.
     .then(function () {
@@ -245,7 +246,7 @@
       var fall = { duration: 800, easing: 'cubic-bezier(.5, 0, .9, .4)' };
       [liner, pocket].forEach(function (el) { play(el, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + eh * 2.2 + 'px) rotate(7deg)', opacity: 0 }], fall); });
       play(flap, [{ transform: 'scaleY(-1)', opacity: 1 }, { transform: 'translateY(' + eh * 2.2 + 'px) rotate(7deg) scaleY(-1)', opacity: 0 }], fall);
-      return play(cert, [{ transform: 'translateY(' + G.y1 + 'px) scale(' + G.s0 + ') rotate(-1.5deg)' }, { transform: 'translateY(' + -g + 'px) scale(1)' }], { duration: 1300, easing: SPRING, delay: 120 });
+      return play(cert, [{ transform: 'translateY(' + G.y1 + 'px) rotate(-88deg) scale(' + G.s0 + ')' }, { transform: 'translateY(' + -g + 'px) rotate(0deg) scale(1)' }], { duration: 1300, easing: SPRING, delay: 120 });
     })
     // 6. Lights on, a last sparkle, and it is theirs to look at.
     .then(function () {
@@ -263,13 +264,13 @@
   $('btnAgain').addEventListener('click', function () { window.scrollTo(0, 0); arrive(); });
   if (window.matchMedia && matchMedia('(hover: hover)').matches) hint.textContent = 'Click to open';
 
-  // ---------- save as a picture (the same 2550 x 1050 picture the office maker makes) ----------
+  // ---------- save as a picture (the same 1200 x 1800 picture the office maker makes) ----------
   $('btnSave').addEventListener('click', function () {
     var btn = $('btnSave'), note = $('saveNote'), stage = $('pngStage');
     draw(stage);
     var card = stage.querySelector('.gift-card'), slug = gift.to.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     var name = 'hero-club-gift-certificate' + (slug ? '-' + slug : '') + '.png';
-    var opts = { pixelRatio: 3, width: 850, height: 350, backgroundColor: '#fffdf8', style: { margin: '0', boxShadow: 'none', borderRadius: '0' } };
+    var opts = { pixelRatio: 3, width: 400, height: 600, backgroundColor: '#fffdf8', style: { margin: '0', boxShadow: 'none', borderRadius: '0' } };
     btn.disabled = true; note.hidden = true;
     Promise.resolve(document.fonts && document.fonts.ready)
       .then(function () { return Promise.all(Array.prototype.map.call(card.querySelectorAll('img'), function (i) { return i.complete ? null : new Promise(function (d) { i.addEventListener('load', d); i.addEventListener('error', d); }); })); })

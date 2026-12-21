@@ -284,17 +284,29 @@ async function fill(page, over = {}, stopAt = 6) {
     const text = await cert.locator('#certificate').innerText();
     for (const t of ['Sam Parent', 'Pat <b>Buyer</b>', 'Gold', 'Enjoy a year of a cared-for home.', 'Gift Certificate']) assert.ok(text.toLowerCase().includes(t.toLowerCase()), 'certificate shows ' + t);
     assert.strictEqual(await cert.locator('#certificate b').count(), 0, 'typed markup stays text');
-    // The certificate is a standard 8.5 x 3.5 inch landscape shape, and nothing spills out of it.
-    const box = await cert.locator('#certificate .gift-card').boundingBox();
-    assert.ok(Math.abs(box.width / box.height - 8.5 / 3.5) < 0.02, 'certificate is 8.5 x 3.5');
-    assert.ok(await cert.evaluate(() => { const c = document.querySelector('#certificate .gift-card'); return [c, ...c.querySelectorAll('.gc-body, .gc-col')].every((n) => n.scrollHeight <= n.clientHeight + 1 && n.scrollWidth <= n.clientWidth + 1); }), 'certificate text fits');
-    // Save as PNG downloads a 2550 x 1050 picture named for the recipient.
-    const [dl] = await Promise.all([cert.waitForEvent('download'), cert.click('#btnPng')]);
-    assert.strictEqual(dl.suggestedFilename(), 'hero-club-gift-certificate-sam-parent.png');
-    const png = require('node:fs').readFileSync(await dl.path());
-    assert.strictEqual(png.subarray(1, 4).toString(), 'PNG');
-    assert.deepStrictEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [2550, 1050], 'picture is 8.5 x 3.5 inches at 300 dpi');
-    assert.ok(png.length > 100000, 'picture has the artwork in it');
+    // Portrait (4 x 6) is the default shape and landscape (8.5 x 3.5) is the other. Nothing spills out of either,
+    // and Save as PNG downloads a picture of that shape at 300 dpi, named for the recipient.
+    const fits = () => cert.evaluate(() => { const c = document.querySelector('#certificate .gift-card'); return [c, ...c.querySelectorAll('.gc-body, .gc-col')].every((n) => n.scrollHeight <= n.clientHeight + 1 && n.scrollWidth <= n.clientWidth + 1); });
+    for (const [shape, ratio, size] of [['tall', 4 / 6, [1200, 1800]], ['wide', 8.5 / 3.5, [2550, 1050]]]) {
+      if (shape === 'tall') assert.strictEqual(await cert.locator('#certShape').inputValue(), 'tall', 'portrait is the default');
+      else await cert.selectOption('#certShape', shape);
+      const box = await cert.locator('#certificate .gift-card').boundingBox();
+      assert.ok(Math.abs(box.width / box.height - ratio) < 0.02, shape + ' certificate has the right shape');
+      assert.ok(await fits(), shape + ' certificate text fits');
+      const [dl] = await Promise.all([cert.waitForEvent('download'), cert.click('#btnPng')]);
+      assert.strictEqual(dl.suggestedFilename(), 'hero-club-gift-certificate-sam-parent.png');
+      const png = require('node:fs').readFileSync(await dl.path());
+      assert.strictEqual(png.subarray(1, 4).toString(), 'PNG');
+      assert.deepStrictEqual([png.readUInt32BE(16), png.readUInt32BE(20)], size, shape + ' picture is 300 dpi');
+      assert.ok(png.length > 100000, 'picture has the artwork in it');
+      await cert.waitForSelector('#btnPng:not([disabled])');
+    }
+    // The longest names and message a person can type still fit the portrait shape.
+    await cert.selectOption('#certShape', 'tall');
+    await cert.fill('#certTo', 'Christopher Vandenberghe-Williamson and the whole Vandenberghe-Williamson family');
+    await cert.fill('#certFrom', 'Grandma and Grandpa Montgomery, with Aunt Josephine and Uncle Bartholomew too');
+    await cert.fill('#certMessage', 'W'.repeat(40) + ' ' + 'Wishing you a wonderful year. '.repeat(6));
+    assert.ok(await fits(), 'the longest text fits the portrait certificate');
     await cert.waitForSelector('#pngNote:not([hidden])');
     assert.ok(await cert.locator('#btnPng').isEnabled());
     assert.deepStrictEqual(errs, []);
@@ -330,6 +342,12 @@ async function fill(page, over = {}, stopAt = 6) {
       assert.strictEqual(await page.locator('#giver').innerText(), 'With love from Casey Sample');
       const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#btnSave')]);
       assert.strictEqual(dl.suggestedFilename(), 'hero-club-gift-certificate-robin-i-sample-i.png');
+      const png = require('node:fs').readFileSync(await dl.path());
+      assert.deepStrictEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 1800], 'the saved picture is the 4 x 6 portrait');
+      // The certificate is a 4 x 6 portrait that fits the phone's width, with nothing spilling out.
+      const card = await page.locator('#certificate .gift-card').boundingBox();
+      assert.ok(Math.abs(card.width / card.height - 4 / 6) < 0.02 && card.x >= 0 && card.x + card.width <= 390 && card.width > 300, 'portrait, and as wide as the phone allows');
+      assert.ok(await page.evaluate(() => { const b = document.querySelector('#certificate .gc-body'); return b.scrollHeight <= b.clientHeight + 1; }), 'the text fits');
       assert.deepStrictEqual(st.errs, []);
       await ctx.close();
     }
