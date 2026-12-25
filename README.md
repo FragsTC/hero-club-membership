@@ -90,8 +90,9 @@ available" with the office number. Links work as soon as they are made and for
 one year after the give date. `netlify.toml` serves `/g/*` from
 `gift-open.html` and keeps it out of search. `gift-open.html` on its own
 address is a sample with made-up names. The envelope and flap turn in 2D on
-purpose: iPhone Safari drops 3D layers mid-turn. **No customer names in this
-repository**; gifts are made in the database (`hero_club_gift_create`). The
+purpose: iPhone Safari drops 3D layers mid-turn. Raise the `?v=` on the `gift-*.js` and `gift-cert.css`
+links when those files change, so no browser opens a gift with an old copy.
+**No customer names in this repository**; gifts are made in the database (`hero_club_gift_create`). The
 database side is in FragsTC/Hero-HubV2,
 `docs/migrations/20261218190000_hero_club_gifts.sql`. The design is in
 `docs/superpowers/specs/2026-12-18-gift-envelope-links-design.md`.

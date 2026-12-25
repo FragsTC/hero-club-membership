@@ -393,6 +393,30 @@ async function fill(page, over = {}, stopAt = 6) {
       await ctx.close();
     }
     console.log('ok   gift link opens the envelope');
+
+    {
+      // A browser that used the site before may hold old copies of the certificate files.
+      // The gift link must still open with today's.
+      const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      await ctx.route('**/rest/v1/rpc/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ to: 'Robin Sample', from: 'Casey Sample', plan: 'silver', message: '' }) }));
+      const page = await ctx.newPage();
+      await page.goto(server.origin + '/');
+      await page.evaluate(async () => {
+        await navigator.serviceWorker.ready;
+        const html = await (await fetch('/gift-open.html')).text();
+        const c = await caches.open((await caches.keys())[0]);
+        for (const m of html.matchAll(/(?:src|href)="(\/gift-[^"]+\.(?:js|css)[^"]*)"/g)) {
+          for (const u of [m[1], m[1].split('?')[0]]) await c.put(u, new Response('', { headers: { 'Content-Type': u.includes('.css') ? 'text/css' : 'text/javascript' } }));
+        }
+      });
+      await page.waitForFunction(() => navigator.serviceWorker.controller);
+      await page.goto(server.origin + '/g/8T3PTMZ2GX');
+      await page.waitForSelector('#hint.on');
+      assert.strictEqual(await page.locator('#envTo').innerText(), 'Robin Sample');
+      assert.strictEqual(await page.locator('#certificate .gc-tall').count(), 1, 'today\'s portrait certificate');
+      await ctx.close();
+      console.log('ok   gift link ignores old saved files');
+    }
   } finally {
     await browser.close();
     server.close();

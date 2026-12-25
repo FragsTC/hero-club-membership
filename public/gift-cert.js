@@ -80,7 +80,7 @@
     // non-breaking hyphens, so the phone number never splits across two lines
     var NB_PHONE = PHONE.replace(/-/g, '\u2011');
     var foot = el('div', 'gc-foot'), footText = isCert
-      ? 'To set up your first visit, call or text Window Hero at ' + NB_PHONE + '. There is no deadline to start.'
+      ? 'After the holidays, I will reach out personally to set up your plan and visits! Tim, Window Hero'
       : 'Your official certificate follows by email. Questions? Call or text Window Hero at ' + NB_PHONE + '.';
     if (holiday && fixed) {
       foot.appendChild(pic('email/gift-holiday-sprig.png', 'gc-sprig', 180, 39));
